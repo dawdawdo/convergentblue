@@ -369,6 +369,7 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
 .bot .tag i { width: 0.6rem; height: 0.6rem; border-radius: 50%; flex: none; display: inline-block; }
 .bot .r-ok { color: var(--ok); } .bot .r-ok i { background: currentColor; }
 .bot .r-chicken i { border: 2px solid currentColor; }
+.bot .r-miss { color: var(--mute); } .bot .r-miss i { border: 2px dashed currentColor; }  /* ran fine, boss not killed */
 .bot .r-fail { color: var(--bad); }
 .bot .err { color: var(--muted); font-size: 0.85rem; }
 /* owner sign-in */
@@ -560,7 +561,7 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
   </section>
 
   <h2>Last 24 hours <small id="statsub"></small></h2>
-  <div class="tbl tasks24"><table><thead><tr><th>Task</th><th class="n">Runs</th><th class="n">Ok</th><th class="n">Chicken</th><th class="n">Died</th><th class="n">Fail</th><th class="n">Clean</th><th class="n">Avg time</th><th class="n">Chests/run</th></tr></thead><tbody id="tasks24"></tbody></table></div>
+  <div class="tbl tasks24"><table><thead><tr><th>Task</th><th class="n">Runs</th><th class="n">Ok</th><th class="n">Miss</th><th class="n">Chicken</th><th class="n">Died</th><th class="n">Fail</th><th class="n">Clean</th><th class="n">Avg time</th><th class="n">Chests/run</th></tr></thead><tbody id="tasks24"></tbody></table></div>
   <p class="gnote">Clean = ok runs ÷ all runs; under 50 % is marked <b>low</b>. Chicken = saved out on low life. Fail includes timeouts. Runs stopped by hand (F12) aren't counted.</p>
 
   <h2>Loot <small>last 24 hours</small></h2>
@@ -1235,10 +1236,11 @@ renderFresh(); renderNews(); renderLedger(); renderCube(); initCubeFolds(); rend
     const counted = day.filter((r) => r.result !== 'stopped');
     const rows = {};
     for (const r of counted) {
-      const t = rows[r.task || '?'] ||= { task: r.task || '?', runs: 0, ok: 0, chicken: 0, died: 0, fail: 0, secs: 0, chests: 0 };
+      const t = rows[r.task || '?'] ||= { task: r.task || '?', runs: 0, ok: 0, miss: 0, chicken: 0, died: 0, fail: 0, secs: 0, chests: 0 };
       t.runs++; t.secs += Number(r.duration) || 0; t.chests += Number(r.chests) || 0;
       const res = r.result;
-      if (res === 'ok' || res === 'chicken' || res === 'died') t[res]++; else t.fail++;
+      // miss: the run went fine but the boss wasn't killed (Andariel: ok = a kill)
+      if (res === 'ok' || res === 'miss' || res === 'chicken' || res === 'died') t[res]++; else t.fail++;
     }
     const mmss = (s) => { const x = Math.round(s); return `${Math.floor(x / 60)}:${String(x % 60).padStart(2, "0")}`; };
     const num = (n, label) => `<td class="n${n ? '' : ' z'}" data-l="${label}">${n}</td>`;
@@ -1247,11 +1249,11 @@ renderFresh(); renderNews(); renderLedger(); renderCube(); initCubeFolds(); rend
     $('tasks24').innerHTML = Object.values(rows).sort((a, b) => b.runs - a.runs).map((t) => {
       const clean = Math.round((100 * t.ok) / t.runs);
       return `<tr><td class="task">${esc(TASK_NAME[t.task] || t.task)}</td>${num(t.runs, 'Runs')}${num(t.ok, 'Ok')}`
-        + `${num(t.chicken, 'Chicken')}${num(t.died, 'Died')}${num(t.fail, 'Fail')}`
+        + `${num(t.miss, 'Miss')}${num(t.chicken, 'Chicken')}${num(t.died, 'Died')}${num(t.fail, 'Fail')}`
         + `<td class="n clean" data-l="Clean">${clean}%${clean < 50 ? '<span class="low">low</span>' : ''}</td>`
         + `<td class="n" data-l="Avg">${mmss(t.secs / t.runs)}</td>`
         + `<td class="n${t.chests ? '' : ' z'}" data-l="Chests/run">${t.chests ? (t.chests / t.runs).toFixed(1) : '–'}</td></tr>`;
-    }).join('') || '<tr><td colspan="9" class="muted">No runs in the last 24 hours.</td></tr>';
+    }).join('') || '<tr><td colspan="10" class="muted">No runs in the last 24 hours.</td></tr>';
 
     const counts = {};
     for (const r of day) for (const w of String(r.picked || '').split(/\s+/).filter(Boolean)) counts[w] = (counts[w] || 0) + 1;
