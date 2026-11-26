@@ -683,7 +683,7 @@ const conflict = n => { if (WANT[n] && !made(n)) return ''; const nd = need(n);
 const hasRW = (n, who) => D.items.some(i => i.rw && i.n === n && (!who || i.l.startsWith(who)));
 const GOALS = [
   { id: 'trist', ch: ['ThroatCutter'], title: 'ThroatCutter: Ubers and Diablo Clone', who: 'Mosaic martial-arts Assassin', ctx: 'Estimated Hell resists now: fire ~4 · lightning ~31 · cold ~18 · poison ~−7. Target 75 each.', steps: [
-    { id: 'respec', t: 'Respec Tiger Strike (10) and Dragon Talon (9) into Fade', h: () => `Fade adds all resists and physical damage reduction. Tokens of Absolution: ${M('toa')}.`, st: 'now' },
+    { id: 'respec', t: 'Respec Tiger Strike into Fists of Fire; keep Dragon Talon', h: () => `Two Mosaics = charges never consumed, so every Dragon Talon kick releases all of them (kicks = level / 6 + 1: keep 5). Fists of Fire charges once and fires on every kick (Phoenix Strike gives it 12% per level); Tiger Strike only adds physical. Tokens of Absolution: ${M('toa')}.`, st: 'now' },
     { id: 'hlw', t: "Move Highlord's Wrath from Damon to ThroatCutter", h: 'Her amulet slot is empty. +1 skills, 20 IAS, 35 lightning res.', st: () => has("Highlord's Wrath", 'ThroatCutter') ? 'done' : 'now' },
     { id: 'coh', t: 'Cube Chains of Honor into a 4-socket armor; replaces Vipermagi', h: '+65 all res, +2 skills, 8% DR. Uses your only Ber. Pick a base under 115 Str (Archon Plate is 103).', rw: 'Chains of Honor', st: () => made('Chains of Honor') ? 'done' : gap('Chains of Honor') ? 'farm' : 'now', farm: 'runes' },
     { id: 'charms', t: "Swap Gheed's for the four all-res small charms in shared tab 4", h: "+19 to every resist. With CoH and Highlord's, all four resists clear 75.", st: 'now' },
