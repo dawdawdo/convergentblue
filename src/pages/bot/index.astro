@@ -252,6 +252,9 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
 .armory .sg .ti.q-Unique{color:var(--gu)} .armory .sg .ti.q-Set{color:var(--gs)} .armory .sg .ti.q-Rare{color:var(--gr)}
 .armory .sg .ti.q-Magic{color:var(--gm)} .armory .sg .ti.q-RW{color:var(--gw)} .armory .sg .ti.q-Normal,.armory .sg .ti.q-Superior{color:var(--gn)}
 .armory .sg .ti.eth{border-style:dashed}
+.armory .sg .ti img{position:absolute;inset:0;width:100%;height:100%;padding:2px;box-sizing:border-box;object-fit:contain;pointer-events:none}
+.armory .sg .ti img+.tn{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.armory .sg .ti.eth img{opacity:.55}
 .armory .sg .ti.minor{color:#8a8276;border-color:#3a352c;font-weight:400}
 .armory .sg .ti .dot{position:absolute;top:3px;right:3px;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 1px #0b0a09}
 .armory .sg .ti.ditch .dot{background:#e5534b} .armory .sg .ti.move .dot{background:#4aa3ff} .armory .sg .ti.new .dot{background:#f0f0f0}
@@ -983,6 +986,8 @@ function gridLocs() {
     return ((ord.indexOf(who(a)) + 1 || 99) - (ord.indexOf(who(b)) + 1 || 99)) || ['stash', 'inventory', 'cube'].indexOf(pg(a)) - ['stash', 'inventory', 'cube'].indexOf(pg(b));
   });
 }
+// item pictures: the game's own art (Stephen OK'd 2026-11-27), extracted by the bot repo's armory/icons.py
+const icimg = ic => ic ? `<img src="/bot/items/${esc(ic)}.webp" alt="">` : '';
 const gloclabel = l => { const [w, p] = l.split(':'); return w === 'Shared' ? 'Shared ' + p.replace('tab', '') : w + ' ' + p; };
 function renderGrid() {
   const locs = gridLocs();
@@ -993,10 +998,10 @@ function renderGrid() {
   const pos = (x, y, w, h) => `grid-column:${x + 1}/span ${w};grid-row:${y + 1}/span ${h}`;
   const cells = Array.from({ length: cols * rows }, (_, k) => `<div class="c" style="${pos(k % cols, Math.floor(k / cols), 1, 1)}"></div>`).join('');
   const minor = (D.minor || []).map((m, k) => [m, k]).filter(([m]) => m[0] === state.gloc)
-    .map(([m, k]) => `<div class="ti minor" tabindex="0" data-mi="${k}" style="${pos(m[1], m[2], m[3], m[4])}">${esc(m[5])}</div>`).join('');
+    .map(([m, k]) => `<div class="ti minor" tabindex="0" data-mi="${k}" style="${pos(m[1], m[2], m[3], m[4])}">${icimg(m[6])}<span class="tn">${esc(m[5])}</span></div>`).join('');
   const tiles = D.items.map((i, ix) => [i, ix]).filter(([i]) => i.l === state.gloc && i.gx !== undefined);
   const items = tiles.map(([i, ix]) => { const sk = status(i)[0], nw = NEW.has(ix);
-    return `<div class="ti q-${qkey(i)}${i.e ? ' eth' : ''} ${sk}${nw ? ' new' : ''}" tabindex="0" data-ix="${ix}" style="${pos(i.gx, i.gy, i.gw || 1, i.gh || 1)}">${esc(i.n)}${sk === 'move' || sk === 'ditch' || nw ? '<i class="dot"></i>' : ''}</div>`; }).join('');
+    return `<div class="ti q-${qkey(i)}${i.e ? ' eth' : ''} ${sk}${nw ? ' new' : ''}" tabindex="0" data-ix="${ix}" style="${pos(i.gx, i.gy, i.gw || 1, i.gh || 1)}">${icimg(i.ic)}<span class="tn">${esc(i.n)}</span>${sk === 'move' || sk === 'ditch' || nw ? '<i class="dot"></i>' : ''}</div>`; }).join('');
   $('#sgrid').innerHTML = `<div class="sg" style="--cols:${cols};--rows:${rows}">${cells}${minor}${items}</div>`;
   $('#gsub').textContent = `${plural(tiles.length, 'item')} · ${gloclabel(state.gloc)}`;
 }
@@ -1023,6 +1028,7 @@ function initGrid() {
   g.addEventListener('mouseout', e => { const rt = e.relatedTarget; if (e.target.closest('.ti') && !(rt && rt.closest && rt.closest('.ti'))) gtipHide(); });
   g.addEventListener('focusin', e => { const el = e.target.closest('.ti'); if (el) gtipShow(el); });
   g.addEventListener('focusout', gtipHide);
+  g.addEventListener('error', e => { if (e.target.tagName === 'IMG') e.target.remove(); }, true);  // no picture: the name shows
   g.addEventListener('click', e => { const el = e.target.closest('.ti'); if (el) { $('#gtip').hidden ? gtipShow(el) : gtipHide(); } });
   addEventListener('scroll', gtipHide, { passive: true });
 }
