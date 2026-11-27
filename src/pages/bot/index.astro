@@ -654,8 +654,26 @@ const CHARS = D.chars || [];
 const MULES = CHARS.filter(c => c.lv <= 1).map(c => c.n);
 const PLAYERS = CHARS.filter(c => c.lv > 1).sort((a, b) => b.lv - a.lv);
 const CH = D.chron || { u: [0, 1], s: [0, 1], rw: [], rwn: 99, mug: [], msg: [] };
-const DL = D.delta || null;
-const NEW = new Set(DL ? DL.items : []);
+// What's new since this viewer's last "Got it" (seenT): items carry `nt` (first seen, ms) and D.news logs Chronicle finds
+// and rune changes with times (d2r-bot armory/build.py; the data is rebuilt on every save change since 2026-11-27).
+// Older data without them falls back to the last build's delta.
+function computeNews() {
+  if (!D.news) {
+    const dl = D.delta || null;
+    return store.get('seen', 0) === D.snap ? [null, new Set()] : [dl, new Set(dl ? dl.items : [])];
+  }
+  const seen = store.get('seenT', 0);
+  const items = D.items.map((i, ix) => ((i.nt || 0) > seen ? ix : -1)).filter(ix => ix >= 0);
+  const ev = D.news.filter(e => e.t > seen);
+  const runes = {};
+  ev.forEach(e => Object.entries(e.runes || {}).forEach(([r, n]) => { runes[r] = (runes[r] || 0) + n; }));
+  Object.keys(runes).forEach(r => { if (!runes[r]) delete runes[r]; });
+  const cat = k => [...new Set(ev.flatMap(e => e[k] || []))];
+  const times = [...items.map(ix => D.items[ix].nt), ...ev.map(e => e.t)];
+  if (!times.length) return [null, new Set()];
+  return [{ since: seen || Math.min(...times), items, runes, u: cat('u'), s: cat('s'), rw: cat('rw') }, new Set(items)];
+}
+let [DL, NEW] = computeNews();
 const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 const fmtTime = ms => new Date(ms).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 const ago = ms => { const m = Math.round((Date.now() - ms) / 60000); return m < 2 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
@@ -861,7 +879,7 @@ function renderPlan() {
 }
 function renderNews() {
   const el = $('#news');
-  if (!DL || store.get('seen', 0) === D.snap) { el.innerHTML = ''; return; }
+  if (!DL) { el.innerHTML = ''; return; }
   const parts = [];
   const cu = DL.u.length, cs = DL.s.length, cr = DL.rw.length;
   if (cu + cs + cr) parts.push(`<div class="row"><b>Chronicle</b> ${[...DL.u.map(n => `<span class="q-Unique nm">${esc(n)}</span>`), ...DL.s.map(n => `<span class="q-Set nm">${esc(n)}</span>`), ...DL.rw.map(n => `<span class="q-RW nm">${esc(n)}</span>`)].join(' · ')}</div>`);
@@ -1127,7 +1145,7 @@ document.addEventListener('click', e => {
   else if (t.matches('#iqual button')) { state.iqual = t.dataset.q; renderStash(); }
   else if (t.matches('#gloc button')) { state.gloc = t.dataset.gl; store.set('gloc', state.gloc); gtipHide(); renderGrid(); }
   else if (t.id === 'clearf') { Object.assign(state, { ch: 'all', iqual: 'all', ist: null, iq: '' }); $('#iq').value = ''; renderStash(); }
-  else if (t.id === 'dismiss') { store.set('seen', D.snap); renderNews(); }
+  else if (t.id === 'dismiss') { store.set('seen', D.snap); store.set('seenT', D.built || Date.now()); [DL, NEW] = computeNews(); renderNews(); renderStash(); renderChron(); }
   else if (t.matches('[data-shownew]')) { e.preventDefault(); Object.assign(state, { ch: 'all', iqual: 'all', ist: 'new', iq: '' }); $('#iq').value = ''; go('stash'); renderStash(); window.scrollTo({ top: $('#hk').getBoundingClientRect().top + scrollY - 90 }); }
   else if (t.matches('.results button')) pick(+t.dataset.j);
   else if (t.matches('[data-farm]')) { const f = RAILMAP[t.dataset.farm]; if (f) { state.mode = 'farm'; saveState(); renderPlan(); const el = $(`#st-${f.g.id}-${f.s.id}`); if (el) { const h = $('details.how', el); if (h) h.open = true; flash(el); } } }
