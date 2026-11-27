@@ -240,6 +240,34 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
 .armory .it .ist{font-size:15px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .armory .it.open .ist{display:block;color:var(--fg)}
 .armory .it .st{display:grid;gap:3px;justify-items:start;font-size:14px}
+/* stash view: the game's grid, dark in both themes, item-quality colours as in the game */
+.armory .sgwrap{overflow-x:auto;padding-bottom:4px}
+.armory .sg{--cell:46px;display:grid;grid-template-columns:repeat(var(--cols),var(--cell));grid-template-rows:repeat(var(--rows),var(--cell));gap:2px;
+  background:#0b0a09;border:1px solid #3a3226;border-radius:6px;padding:6px;width:max-content;
+  --gu:#c8ad78;--gs:#4fd04c;--gr:#e8d84f;--gm:#8796ff;--gw:#e3a04e;--gn:#d9d4c8}
+.armory .sg .c{background:#15130f;border:1px solid #221e17;border-radius:2px}
+.armory .sg .ti{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;
+  border:1px solid currentColor;border-radius:3px;background:#1d1a14;padding:2px;font:600 10px/1.15 var(--sans);cursor:pointer;word-break:break-word}
+.armory .sg .ti:hover,.armory .sg .ti:focus-visible{background:#2b261d;outline:2px solid currentColor;outline-offset:-2px}
+.armory .sg .ti.q-Unique{color:var(--gu)} .armory .sg .ti.q-Set{color:var(--gs)} .armory .sg .ti.q-Rare{color:var(--gr)}
+.armory .sg .ti.q-Magic{color:var(--gm)} .armory .sg .ti.q-RW{color:var(--gw)} .armory .sg .ti.q-Normal,.armory .sg .ti.q-Superior{color:var(--gn)}
+.armory .sg .ti.eth{border-style:dashed}
+.armory .sg .ti.minor{color:#8a8276;border-color:#3a352c;font-weight:400}
+.armory .sg .ti .dot{position:absolute;top:3px;right:3px;width:8px;height:8px;border-radius:50%;box-shadow:0 0 0 1px #0b0a09}
+.armory .sg .ti.ditch .dot{background:#e5534b} .armory .sg .ti.move .dot{background:#4aa3ff} .armory .sg .ti.new .dot{background:#f0f0f0}
+.armory .gtip{position:fixed;z-index:60;max-width:330px;background:#0c0b09ee;border:1px solid #5a4c36;border-radius:6px;padding:10px 14px;
+  text-align:center;font:14px/1.45 var(--sans);color:#d9d4c8;box-shadow:0 6px 24px #0008;pointer-events:none;
+  --gu:#c8ad78;--gs:#4fd04c;--gr:#e8d84f;--gm:#8796ff;--gw:#e3a04e;--gn:#d9d4c8}
+.armory .gtip .nm{font-weight:700;font-size:15px} .armory .gtip .q-Unique{color:var(--gu)} .armory .gtip .q-Set{color:var(--gs)}
+.armory .gtip .q-Rare{color:var(--gr)} .armory .gtip .q-Magic{color:var(--gm)} .armory .gtip .q-RW{color:var(--gw)}
+.armory .gtip .q-Normal,.armory .gtip .q-Superior{color:var(--gn)}
+.armory .gtip .meta{color:#9a9285;font-size:13px;margin:2px 0 6px} .armory .gtip .sl{color:#8796ff}
+.armory .gtip .tags{margin-top:8px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.armory .gtip .tg{border-radius:99px;padding:1px 9px;font-size:12px;font-weight:700;color:#0b0a09}
+.armory .gtip .tg.ditch{background:#e5534b} .armory .gtip .tg.move{background:#4aa3ff} .armory .gtip .tg.new{background:#f0f0f0}
+.armory .sglegend{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0 0;color:var(--mute);font-size:13px}
+.armory .sglegend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+@media (max-width:620px){.armory .sg{--cell:30px}.armory .sg .ti{font-size:8px}}
 .armory .it .st .pl{color:var(--mute)}
 @media (max-width:760px){.armory .it{grid-template-columns:1fr auto}
 .armory .it .ist{grid-column:1/-1;grid-row:2}
@@ -519,6 +547,11 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
   <h2 class="first">Runes <small>all characters and the shared stash</small></h2>
   <div class="runegrid" id="runegrid"></div>
   <details class="pnl fold" id="matfold" style="margin-top:12px"><summary>Gems and endgame materials <span id="matsum"></span></summary><div class="ledger2" id="ledger2"></div></details>
+  <h2>Stash view <small id="gsub"></small></h2>
+  <div class="controls"><div class="seg" id="gloc" aria-label="Stash tab"></div></div>
+  <div class="sgwrap" id="sgrid"></div>
+  <div class="sglegend"><span><i style="background:#e5534b"></i>Ditch</span><span><i style="background:#4aa3ff"></i>Move</span><span><i style="background:#f0f0f0"></i>New</span><span>Dashed border: ethereal · grey: potions, gems, keys, tomes</span></div>
+  <div class="gtip" id="gtip" hidden></div>
   <h2>Items <small id="icount"></small></h2>
   <div class="controls"><div class="hk" id="hk"></div><div class="seg" id="iqual" aria-label="Quality"></div><input class="filter" id="iq" type="search" placeholder="Filter by name, base or stat" aria-label="Filter items"></div>
   <div id="items"></div>
@@ -623,7 +656,7 @@ const NEW = new Set(DL ? DL.items : []);
 const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 const fmtTime = ms => new Date(ms).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 const ago = ms => { const m = Math.round((Date.now() - ms) / 60000); return m < 2 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
-const state = { tab: 'bot', ch: store.get('ch', 'all'), mode: store.get('mode', 'now'), rwmode: store.get('rwmode', 'ready'), iqual: 'all', ist: null, iq: '' };
+const state = { tab: 'bot', ch: store.get('ch', 'all'), mode: store.get('mode', 'now'), rwmode: store.get('rwmode', 'ready'), iqual: 'all', ist: null, iq: '', gloc: store.get('gloc', null) };
 const saveState = () => { store.set('ch', state.ch); store.set('mode', state.mode); store.set('rwmode', state.rwmode); };
 
 /* ---------- item status ---------- */
@@ -936,6 +969,64 @@ function renderStash() {
   const nn = NEW.size; $('#tc-stash').textContent = nn ? nn + ' new' : '';
 }
 
+/* ---------- stash view (grid) ---------- */
+const GDIM = { stash: [10, 10], inventory: [10, 4], cube: [3, 4] };
+const gdims = l => l.startsWith('Shared') ? [10, 10] : GDIM[l.split(':')[1]] || [10, 10];
+function gridLocs() {
+  const has = new Set([...D.items.filter(i => i.gx !== undefined).map(i => i.l), ...(D.minor || []).map(m => m[0])]);
+  const who = l => l.split(':')[0], pg = l => l.split(':')[1] || '';
+  const ord = [...PLAYERS.map(c => c.n), ...MULES];
+  return [...has].sort((a, b) => {
+    const sa = who(a) === 'Shared', sb = who(b) === 'Shared';
+    if (sa !== sb) return sa ? -1 : 1;
+    if (sa) return pg(a).localeCompare(pg(b), undefined, { numeric: true });
+    return ((ord.indexOf(who(a)) + 1 || 99) - (ord.indexOf(who(b)) + 1 || 99)) || ['stash', 'inventory', 'cube'].indexOf(pg(a)) - ['stash', 'inventory', 'cube'].indexOf(pg(b));
+  });
+}
+const gloclabel = l => { const [w, p] = l.split(':'); return w === 'Shared' ? 'Shared ' + p.replace('tab', '') : w + ' ' + p; };
+function renderGrid() {
+  const locs = gridLocs();
+  if (!locs.length) { $('#sgrid').innerHTML = '<div class="pnl empty">No stash positions in this snapshot yet.</div>'; return; }
+  if (!locs.includes(state.gloc)) state.gloc = locs[0];
+  $('#gloc').innerHTML = locs.map(l => `<button data-gl="${esc(l)}" aria-pressed="${state.gloc === l}">${esc(gloclabel(l))}</button>`).join('');
+  const [cols, rows] = gdims(state.gloc);
+  const pos = (x, y, w, h) => `grid-column:${x + 1}/span ${w};grid-row:${y + 1}/span ${h}`;
+  const cells = Array.from({ length: cols * rows }, (_, k) => `<div class="c" style="${pos(k % cols, Math.floor(k / cols), 1, 1)}"></div>`).join('');
+  const minor = (D.minor || []).map((m, k) => [m, k]).filter(([m]) => m[0] === state.gloc)
+    .map(([m, k]) => `<div class="ti minor" tabindex="0" data-mi="${k}" style="${pos(m[1], m[2], m[3], m[4])}">${esc(m[5])}</div>`).join('');
+  const tiles = D.items.map((i, ix) => [i, ix]).filter(([i]) => i.l === state.gloc && i.gx !== undefined);
+  const items = tiles.map(([i, ix]) => { const sk = status(i)[0], nw = NEW.has(ix);
+    return `<div class="ti q-${qkey(i)}${i.e ? ' eth' : ''} ${sk}${nw ? ' new' : ''}" tabindex="0" data-ix="${ix}" style="${pos(i.gx, i.gy, i.gw || 1, i.gh || 1)}">${esc(i.n)}${sk === 'move' || sk === 'ditch' || nw ? '<i class="dot"></i>' : ''}</div>`; }).join('');
+  $('#sgrid').innerHTML = `<div class="sg" style="--cols:${cols};--rows:${rows}">${cells}${minor}${items}</div>`;
+  $('#gsub').textContent = `${plural(tiles.length, 'item')} · ${gloclabel(state.gloc)}`;
+}
+function gtipHTML(el) {
+  if (el.dataset.mi !== undefined) { const m = D.minor[+el.dataset.mi]; return `<div class="nm q-Normal">${esc(m[5])}</div>`; }
+  const ix = +el.dataset.ix, i = D.items[ix], [sk, , sn] = status(i);
+  const meta = [qlabel(i), TIER[i.t] || '', i.e ? 'Ethereal' : '', i.il ? 'Item level ' + i.il : ''].filter(Boolean).join(' · ');
+  const tags = [NEW.has(ix) ? '<span class="tg new">New</span>' : '', sk === 'move' ? `<span class="tg move">Move ${esc(sn)}</span>` : '', sk === 'ditch' ? '<span class="tg ditch">Ditch</span>' : ''].join('');
+  return `<div class="nm q-${qkey(i)}">${esc(i.n)}</div>${i.n !== i.b ? `<div>${esc(i.b)}</div>` : ''}${i.set && i.q === 'Set' ? `<div class="q-Set">${esc(i.set)}</div>` : ''}`
+    + `<div class="meta">${esc(meta)}</div>${i.st.map(x => `<div class="sl">${esc(x)}</div>`).join('') || '<div class="meta">No magic properties</div>'}`
+    + `${!i.rw && i.s.length ? `<div class="meta">Socketed: ${esc(i.s.join(', '))}</div>` : ''}${tags ? `<div class="tags">${tags}</div>` : ''}`;
+}
+function gtipShow(el) {
+  const tip = $('#gtip'); tip.innerHTML = gtipHTML(el); tip.hidden = false;
+  const r = el.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight, vw = innerWidth, vh = innerHeight;
+  let x = r.right + 10; if (x + tw > vw - 8) x = r.left - tw - 10; if (x < 8) x = Math.max(8, Math.min(vw - tw - 8, r.left + r.width / 2 - tw / 2));
+  let y = Math.max(8, Math.min(vh - th - 8, r.top + r.height / 2 - th / 2)); if (x === Math.max(8, Math.min(vw - tw - 8, r.left + r.width / 2 - tw / 2)) && r.bottom + th + 10 < vh) y = r.bottom + 10;
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+const gtipHide = () => { $('#gtip').hidden = true; };
+function initGrid() {
+  const g = $('#sgrid');
+  g.addEventListener('mouseover', e => { const el = e.target.closest('.ti'); if (el) gtipShow(el); });
+  g.addEventListener('mouseout', e => { const rt = e.relatedTarget; if (e.target.closest('.ti') && !(rt && rt.closest && rt.closest('.ti'))) gtipHide(); });
+  g.addEventListener('focusin', e => { const el = e.target.closest('.ti'); if (el) gtipShow(el); });
+  g.addEventListener('focusout', gtipHide);
+  g.addEventListener('click', e => { const el = e.target.closest('.ti'); if (el) { $('#gtip').hidden ? gtipShow(el) : gtipHide(); } });
+  addEventListener('scroll', gtipHide, { passive: true });
+}
+
 /* ---------- cube ---------- */
 function renderCube() {
   const G = D.gems || {};
@@ -1028,6 +1119,7 @@ document.addEventListener('click', e => {
   else if (t.matches('#rwmode button')) { state.rwmode = t.dataset.rw; saveState(); renderChron(); }
   else if (t.matches('#hk .chip')) { state.ist = state.ist === t.dataset.st ? null : t.dataset.st; renderStash(); }
   else if (t.matches('#iqual button')) { state.iqual = t.dataset.q; renderStash(); }
+  else if (t.matches('#gloc button')) { state.gloc = t.dataset.gl; store.set('gloc', state.gloc); gtipHide(); renderGrid(); }
   else if (t.id === 'clearf') { Object.assign(state, { ch: 'all', iqual: 'all', ist: null, iq: '' }); $('#iq').value = ''; renderStash(); }
   else if (t.id === 'dismiss') { store.set('seen', D.snap); renderNews(); }
   else if (t.matches('[data-shownew]')) { e.preventDefault(); Object.assign(state, { ch: 'all', iqual: 'all', ist: 'new', iq: '' }); $('#iq').value = ''; go('stash'); renderStash(); window.scrollTo({ top: $('#hk').getBoundingClientRect().top + scrollY - 90 }); }
@@ -1091,7 +1183,7 @@ let tc; $('#cq').addEventListener('input', e => { clearTimeout(tc); tc = setTime
 let tq; $('#iq').addEventListener('input', e => { clearTimeout(tq); tq = setTimeout(() => { state.iq = e.target.value.trim(); renderStash(); }, 120); });
 addEventListener('hashchange', show); addEventListener('popstate', show);
 
-renderFresh(); renderNews(); renderLedger(); renderCube(); initCubeFolds(); renderChron(); renderPlan(); renderStash(); renderGear(); show();
+renderFresh(); renderNews(); renderLedger(); renderCube(); initCubeFolds(); renderChron(); renderPlan(); renderStash(); renderGrid(); initGrid(); renderGear(); show();
 
 })();
 </script>
