@@ -489,6 +489,70 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
 .bot .state{font-family:var(--display);font-weight:600;letter-spacing:.04em}
 .bot .mt .k,.bot .tbl th{font-family:var(--display);letter-spacing:.11em}
 .bot .mt .v{letter-spacing:0}
+/* 2026-11-28: Chronicle tabs, Plan focus, stash view by shared / character */
+.armory .cgrp{padding:12px 16px 14px;margin:0 0 10px}
+.armory .cgh{display:flex;gap:12px;align-items:baseline;margin:0 0 8px}
+.armory .cgh b{font-size:16px}
+.armory .cgrp .list{display:flex;flex-wrap:wrap;gap:6px}
+.armory .cgrp.allgot .cgh b::after{content:" ✓";color:var(--fg)}
+.armory .ci{display:inline-block;border:1px solid var(--line2);border-radius:6px;padding:3px 10px;font-size:15px;background:var(--bg);color:var(--fg)}
+.armory .ci span{color:var(--mute);font-size:14px}
+.armory .ci.got{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:600}
+.armory .ci.got span{color:#3d4250}
+.armory .ci.got::before,.armory .bdg.got::before{content:"✓ "}
+.armory .bdg{display:inline-flex;align-items:center;border-radius:99px;padding:1px 10px;font-size:13px;font-weight:700;white-space:nowrap;line-height:1.5}
+.armory .bdg.got{background:var(--fg);color:var(--bg);border:2px solid var(--fg)}
+.armory .bdg.mk{border:2px solid var(--fg);color:var(--fg)}
+.armory .bdg.mk::before{content:"⚒ "}
+.armory .bdg.sm{font-size:12px;padding:0 7px}
+.armory .bdgs{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.armory .rw.mkrow{border:2px solid var(--fg)}
+.armory .rw.gotrow:not(.mkrow) .nm{opacity:.75}
+.armory .ctab button{font-size:16px;padding:8px 16px}
+.armory .gstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.armory .gs{padding:12px 14px;position:relative}
+.armory .gs .k{position:absolute;top:10px;right:12px;font-size:13px;color:var(--faint);font-weight:700}
+.armory .gs .t{font-weight:700;font-size:15px;padding-right:16px}
+.armory .gs .v{font-size:24px;font-weight:700;line-height:1.2;margin:4px 0;font-variant-numeric:tabular-nums}
+.armory .gs .d{font-size:14px;color:var(--mute)}
+.armory .gs .d b{color:var(--fg)}
+.armory .upnext{display:grid;gap:8px}
+.armory .un{display:grid;grid-template-columns:90px 1fr auto;gap:4px 16px;align-items:baseline;padding:12px 16px}
+.armory .un .k{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.armory .un .t{font-weight:700;font-size:16px}
+.armory .un .d{color:var(--mute);font-size:15px}
+.armory .un a{font-weight:700;white-space:nowrap}
+@media (max-width:620px){.armory .un{grid-template-columns:1fr}}
+.armory .rerolls{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.armory .rr{padding:12px 14px}
+.armory .rr .t{font-weight:700;color:var(--rw)}
+.armory .rr .v{font-size:26px;font-weight:700;line-height:1.2;margin:2px 0 4px;font-variant-numeric:tabular-nums}
+.armory .rr .v small{font-size:14px;font-weight:400;color:var(--mute)}
+.armory .rr .d{font-size:14px;color:var(--mute);margin-top:2px}
+.armory .rr.top{border:2px solid var(--fg)}
+.armory .shpages{display:flex;flex-wrap:wrap;gap:18px 22px}
+.armory .shpages.all .sg{--cell:30px}
+.armory .shp h3,.armory .cv h3{margin:0 0 8px;font-size:15px;font-weight:700;letter-spacing:.04em}
+.armory .shp h3 small,.armory .cv h3 small{font-weight:400;color:var(--mute);letter-spacing:0;font-size:14px}
+.armory .cv{display:grid;gap:22px 30px;grid-template-columns:minmax(0,1fr);grid-template-areas:"doll" "merc" "inv" "stats" "stash"}
+@media (min-width:1000px){.armory .cv{grid-template-columns:max-content minmax(0,1fr);grid-template-areas:"doll merc" "inv stash" "stats stash"}}
+.armory .cv-doll{grid-area:doll} .armory .cv-merc{grid-area:merc} .armory .cv-inv{grid-area:inv} .armory .cv-stats{grid-area:stats;max-width:560px} .armory .cv-stash{grid-area:stash}
+.armory .cv h3+.sg,.armory .cv .sg+h3{margin-top:0}
+.armory .cv .sg+h3{margin-top:14px}
+.armory .sg.doll{--cell:40px;background:#0f0d0a}
+.armory .sg.doll .c.slot{background:#1a1712;border-color:#2e281f}
+.armory .sg.doll .c.swapc{opacity:.6}
+.armory .sg .ti.swap{opacity:.7}
+.armory .sg .swaplab{display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:#8a8276;line-height:1.3}
+.armory .cstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.armory .ccard{padding:10px 14px}
+.armory .ccard h4{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.armory .ccard table{width:100%;border-collapse:collapse;font-size:15px}
+.armory .ccard td{padding:2px 0;vertical-align:baseline}
+.armory .ccard td.v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;padding-left:10px;overflow-wrap:anywhere}
+.armory .ccard .nt,.armory .ccard .cn{font-size:13px;color:var(--mute);margin:0}
+.armory .cnote{margin:8px 0 0}
+@media (max-width:620px){.armory .shpages.all .sg{--cell:28px}.armory .sg.doll{--cell:34px}}
 </style>
 <div class="wide armory">
 <header class="top">
@@ -524,34 +588,35 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
 </div></div>
 
 <div class="amain">
-<section id="v-plan" hidden><div class="plangrid"><div class="planmain">
+<section id="v-plan" hidden>
   <div id="news"></div>
-  <div class="controls"><div class="chips" id="chP" aria-label="Character"></div><div class="seg" id="mode" aria-label="Show"></div></div>
-  <div id="tips"></div>
-  <div id="goals"></div>
-</div><aside class="rail" id="rail" aria-label="At a glance"></aside></div>
+  <h2 class="first">Goals <small>the big ones, in order</small></h2>
+  <div class="gstrip" id="gstrip"></div>
+  <h2>Up next <small>a few things you can do right now</small></h2>
+  <div class="upnext" id="upnext"></div>
+  <h2>Rerolls <small>Insight, Spirit and Call to Arms: best roll so far</small></h2>
+  <div class="rerolls" id="rerolls"></div>
+  <details class="pnl fold" id="oldplan" style="margin-top:34px"><summary>The full plan <span>every goal and step, written by hand earlier; some are out of date</span></summary>
+  <div class="plangrid" style="padding:4px 16px 16px"><div class="planmain">
+    <div class="controls"><div class="chips" id="chP" aria-label="Character"></div><div class="seg" id="mode" aria-label="Show"></div></div>
+    <div id="tips"></div>
+    <div id="goals"></div>
+  </div><aside class="rail" id="rail" aria-label="At a glance"></aside></div>
+  </details>
 </section>
 
 <section id="v-chronicle" hidden>
-  <div class="controls"><input class="filter" id="cq" type="search" autocomplete="off" placeholder="Search the Chronicle: unique, set, runeword, rune, stat" aria-label="Search the Chronicle"></div>
-  <div class="meters" id="meters"></div>
-  <div id="recwrap" hidden><h2>Already recorded <small id="recsub"></small></h2><div class="pnl"><div class="list" id="reclist"></div></div></div>
-  <h2>Runewords <small id="rwsub"></small></h2>
-  <div class="controls"><div class="seg" id="rwmode" aria-label="Runeword list"></div></div>
-  <p class="lede" id="rwlede"></p>
-  <div class="rwl" id="rwlist"></div>
-  <h2>Uniques not found yet <small id="musub"></small></h2>
-  <div class="groups" id="mulist"></div>
-  <h2>Set items not found yet <small id="mssub"></small></h2>
-  <div class="groups" id="mslist"></div>
+  <div class="controls"><div class="seg ctab" id="ctab" aria-label="Chronicle"></div></div>
+  <div class="controls"><div class="chips" id="cfilt"></div><input class="filter" id="cq" type="search" autocomplete="off" placeholder="Search this tab: name, base, set, rune, stat" aria-label="Search this Chronicle tab"></div>
+  <p class="lede" id="clede"></p>
+  <div id="clist"></div>
 </section>
 
 <section id="v-stash" hidden>
-  <h2 class="first">Runes <small>all characters and the shared stash</small></h2>
-  <div class="runegrid" id="runegrid"></div>
+  <details class="pnl fold" id="runefold"><summary>Runes <span id="runesum"></span></summary><div class="runegrid" id="runegrid" style="padding:4px 16px 16px"></div></details>
   <details class="pnl fold" id="matfold" style="margin-top:12px"><summary>Gems and endgame materials <span id="matsum"></span></summary><div class="ledger2" id="ledger2"></div></details>
   <h2>Stash view <small id="gsub"></small></h2>
-  <div class="controls"><div class="seg" id="gloc" aria-label="Stash tab"></div></div>
+  <div class="controls"><div class="seg" id="gtop" aria-label="Show"></div><div class="seg" id="gsec" aria-label="Page or character"></div></div>
   <div class="sgwrap" id="sgrid"></div>
   <div class="sglegend"><span><i style="background:#e5534b"></i>Ditch</span><span><i style="background:#4aa3ff"></i>Move</span><span><i style="background:#f0f0f0"></i>New</span><span>Dashed border: ethereal · grey: potions, gems, keys, tomes</span></div>
   <div class="gtip" id="gtip" hidden></div>
@@ -869,13 +934,72 @@ function renderPlan() {
   const farmFor = {};
   for (const [g, S] of rows) for (const [s, k] of S) if (k === 'farm') { const key = s.farm || s.id, lab = s.farm ? FARMS[s.farm][0] : s.fl || s.t;
     (farmFor[key] = farmFor[key] || { lab, who: new Set(), g, s }).who.add(g.ch.join(' / ')); }
-  const ready = RWN.filter(n => rwState(n) === 'ready').length;
+  const ready = RWN.filter(n => canMake(n) && !inChron.has(n)).length;
   $('#rail').innerHTML = `<div class="pnl"><h4>Farming for</h4>${Object.keys(farmFor).length ? `<ul>${Object.entries(farmFor).map(([k, f]) =>
       `<li><button data-farm="${esc(k)}">${esc(f.lab)}<span>${esc([...f.who].join(', '))}</span></button></li>`).join('')}</ul>` : '<p class="small" style="margin:0">Nothing to farm right now.</p>'}</div>
-    <div class="pnl"><h4>Chronicle quick wins</h4><div class="big">${ready}</div><p class="small" style="margin:2px 0 8px">runewords you have every rune for</p><a href="#chronicle" data-rwready>See them</a></div>`;
+    <div class="pnl"><h4>Chronicle quick wins</h4><div class="big">${ready}</div><p class="small" style="margin:2px 0 8px">runewords you have a base and every rune for</p><a href="#chronicle" data-rwready>See them</a></div>`;
   RAILMAP = farmFor;
+  renderFocus();
   const allNow = GOALS.reduce((a, g) => a + g.steps.filter(s => stepState(g, s, ticks) === 'now').length, 0);
   $('#tc-plan').textContent = allNow ? allNow + ' now' : '';
+}
+// Stephen 2026-11-28: the plan was too busy. The top of the tab is now: his goals with progress, at most five things he
+// can do right now (worked out from the scan), and the reroll status of Insight, Spirit and Call to Arms. The hand-
+// written goal lists moved into a fold below.
+const TORCH_ORDER = ['Assassin', 'Paladin', 'Sorceress', 'Barbarian', 'Warlock', 'Amazon', 'Necromancer', 'Druid'];
+const torchClass = i => { const m = i.st.map(x => /\+\d+ (\w+) skills/.exec(x)).find(m => m && TORCH_ORDER.includes(m[1])); return m ? m[1] : '?'; };
+// rolls worth chasing (D2R runes.txt ranges)
+const REROLL = [
+  { n: 'Insight', key: 'Meditation', re: /Level (\d+) Meditation aura/, lo: 12, hi: 17, base: 'a 4-socket polearm, staff or bow' },
+  { n: 'Spirit', key: 'FCR', re: /(\d+)% FCR/, lo: 25, hi: 35, base: 'a 4-socket sword or shield' },
+  { n: 'Call to Arms', key: 'Battle Orders', re: /\+(\d+) Battle Orders/, lo: 1, hi: 6, base: 'a 5-socket weapon (Flail)' },
+];
+const copiesFor = n => { const nd = need(n); return Math.min(...Object.entries(nd).map(([r, c]) => Math.floor(R(r) / c))); };
+function rerollInfo(x) {
+  const own = D.items.filter(i => i.rw && i.n === x.n).map(i => { const v = i.st.map(t => x.re.exec(t)).find(Boolean); return [i, v ? +v[1] : null]; });
+  const best = own.reduce((a, [, v]) => v !== null && (a === null || v > a) ? v : a, null);
+  return { own, best, runes: D.rwdb[x.n] ? copiesFor(x.n) : 0, bases: rwBases(x.n) };
+}
+function renderFocus() {
+  const has1 = n => D.items.filter(i => i.n === n);
+  // goals strip
+  const tAll = has1('Hellfire Torch').map(torchClass), torches = [...new Set(tAll)];
+  const nextT = TORCH_ORDER.find(c => !torches.includes(c));
+  const tList = torches.map(c => { const k = tAll.filter(x => x === c).length; return k > 1 ? `${c} ×${k}` : c; });
+  const keys = [M('pk1'), M('pk2'), M('pk3')], sets = Math.min(...keys), organs = Math.min(M('mbr'), M('dhn'), M('bey'));
+  const soj = has1('The Stone of Jordan').length + has1('Stone of Jordan').length, anni = has1('Annihilus').length;
+  const best = {}; CHARS.forEach(c => { if (c.lv > (best[c.c] || 0)) best[c.c] = c.lv; });
+  const cls = TORCH_ORDER.slice().sort((a, b) => (best[b] || 0) - (best[a] || 0));
+  const pct = Math.round(100 * (CH.u[0] + CH.s[0] + CH.rw.length) / (CH.u[1] + CH.s[1] + CH.rwn));
+  const card = (k, t, v, d) => `<div class="pnl gs"><div class="k">${k}</div><div class="t">${t}</div><div class="v">${v}</div><div class="d">${d}</div></div>`;
+  $('#gstrip').innerHTML = [
+    card(1, 'A torch for every class', `${torches.length} of 8`, `Have: ${tList.join(', ') || 'none'}. Next: <b>${esc(nextT || 'done')}</b>. Keys: Terror ${keys[0]} · Hate ${keys[1]} · Destruction ${keys[2]} (${plural(sets, 'full set')}); organ sets ${organs}.`),
+    card(2, 'Two more SoJ for Annihilus', `${soj} SoJ`, `Annihilus owned: ${anni}. Selling an SoJ in Hell summons Diablo Clone.`),
+    card(3, "Worusk's statue from Baal", M('ua5') ? 'Got it' : 'Not yet', `Statues: Talic ${M('ua1')} · Korlic ${M('ua2')} · Madawc ${M('ua3')} · Bul-Kathos ${M('ua4')} · Worusk ${M('ua5')}.`),
+    card(4, 'Chronicle', `${pct}%`, `Uniques ${CH.u[0]}/${CH.u[1]} · sets ${CH.s[0]}/${CH.s[1]} · runewords ${CH.rw.length}/${CH.rwn}.`),
+    card(5, 'Level 90 of every class', `${cls.filter(c => (best[c] || 0) >= 90).length} of 8`, cls.map(c => `${c} ${best[c] || '–'}`).join(' · ') + '.'),
+  ].join('');
+  // up next: only things doable with what is on hand
+  const ups = [];
+  const mk = RWN.filter(n => canMake(n) && !inChron.has(n));
+  if (mk.length) { const bases = [...new Set(mk.flatMap(n => RWB[n] || []))].map(ix => D.items[ix]);
+    ups.push(['Chronicle', `Make ${mk.length === 1 ? mk[0] : mk.slice(0, -1).join(', ') + ' or ' + mk[mk.length - 1]}`,
+      `You have the runes and ${bases.length === 1 ? 'a base that fits' : 'bases that fit'}: ${bases.map(i => `${i.b} (${where1(i)})`).join(', ')}.${bases.length < mk.length ? ` ${bases.length === 1 ? 'One base' : bases.length + ' bases'}: pick ${bases.length === 1 ? 'one' : bases.length}.` : ''}`,
+      '<a href="#chronicle" data-cmake>See them</a>']); }
+  for (const x of REROLL) { const r = rerollInfo(x);
+    if (r.runes > 0 && r.bases.length && (r.best === null || r.best < x.hi))
+      ups.push(['Reroll', `Make another ${x.n} for a better ${x.key} roll`, `Best so far ${r.best ?? '?'} (range ${x.lo}-${x.hi}). Runes for ${plural(r.runes, 'more copy').replace('copys', 'copies')}; base on hand: ${r.bases.map(i => `${i.b} (${where1(i)})`).join(', ')}.`, '']); }
+  if (sets > 0 && organs === 0) ups.push(['Torch', `Run the mini-Ubers: ${plural(sets, 'key set')} on hand`, 'One key of each type per portal (Matron\'s Den, Forgotten Sands, Furnace of Pain) gives the organs for Uber Tristram.', '']);
+  if (organs > 0) ups.push(['Torch', `Uber Tristram: ${plural(organs, 'organ set')} on hand`, `Next class wanted: ${nextT || 'all done'}. The torch's class is random.`, '']);
+  const sortN = D.items.filter(i => ['move', 'ditch'].includes(status(i)[0])).length;
+  if (sortN) ups.push(['Stash', `Sort ${plural(sortN, 'item')} (move or ditch)`, 'Marked in the stash view with a dot; the Items list has To move / To ditch filters.', '<a href="#stash">Stash</a>']);
+  $('#upnext').innerHTML = ups.slice(0, 5).map(([k, t, d, a]) => `<div class="pnl un"><span class="k">${esc(k)}</span><div><div class="t">${esc(t)}</div><div class="d">${esc(d)}</div></div>${a}</div>`).join('') ||
+    '<div class="pnl empty">Nothing you can do from the stash right now: the bot and your play feed the goals above.</div>';
+  // rerolls
+  $('#rerolls').innerHTML = REROLL.map(x => { const r = rerollInfo(x), top = r.best !== null && r.best >= x.hi;
+    return `<div class="pnl rr${top ? ' top' : ''}"><div class="t">${esc(x.n)}</div><div class="v">${r.best ?? '–'}<small> / ${x.hi} ${esc(x.key)}</small></div>
+      <div class="d">${r.own.length ? 'Yours: ' + r.own.map(([i, v]) => `${v ?? '?'} (${esc(where1(i))})`).join(', ') : 'None made yet.'}</div>
+      <div class="d">${top ? '<b>Top roll already.</b> ' : ''}Runes for ${r.runes} more · ${r.bases.length ? `base: ${r.bases.map(i => esc(i.b)).join(', ')}` : `no base yet (${esc(x.base)})`}</div></div>`; }).join('');
 }
 function renderNews() {
   const el = $('#news');
@@ -892,52 +1016,71 @@ function renderNews() {
 }
 
 /* ---------- chronicle ---------- */
+// Stephen 2026-11-28: one tab per Chronicle (Uniques, Sets, Runewords). Found ones are highlighted (bright fill, check
+// mark) with a toggle to hide them; runewords he could make right now (a base with the right number of empty sockets
+// AND every rune) get their own outlined highlight and filter. Bases: d2r-bot armory/gen.py `rwb` {runeword: [item ix]}.
+// Light/dark carries the meaning, not hue (he reads brightness well, hue poorly).
+const RWB = D.rwb || {};
+const rwBases = n => (RWB[n] || []).map(ix => D.items[ix]).filter(Boolean);
+const canMake = n => !!D.rwdb[n] && !gap(n) && rwBases(n).length > 0;
+const cid = (k, n) => 'cx-' + k + '-' + n.replace(/\W/g, '');
+const CSLOTS = ['Helms', 'Body armor', 'Shields', 'Gloves', 'Boots', 'Belts', 'Amulets', 'Rings', 'Charms', 'Jewels', 'Weapons', 'Other'];
+Object.assign(state, { ctab: store.get('ctab', 'u'), hideGot: store.get('hideGot', false), onlyMake: store.get('onlyMake', false) });
+const where1 = i => { const p = place(i);
+  if (p.o === 'Shared') return 'Shared ' + p.where.toLowerCase();
+  if (p.grp !== p.o) return p.grp;  // a merc's gear
+  return i.eq ? p.o + ' worn' : p.o + "'s " + p.where.toLowerCase(); };
 function renderChron() {
   const cq = (state.cq || '').toLowerCase().split(/\s+/).filter(Boolean), hit = x => cq.every(w => x.toLowerCase().includes(w));
   const pct = (a, b) => Math.round(100 * a / b);
-  const up = k => DL && DL[k] && DL[k].length ? ` <span class="up">+${DL[k].length}</span>` : '';
-  $('#meters').innerHTML = [['Uniques', CH.u[0], CH.u[1], 'u'], ['Set items', CH.s[0], CH.s[1], 's'], ['Runewords', CH.rw.length, CH.rwn, 'rw']].map(([k, a, b, d]) =>
-    `<div class="pnl mt"><div class="k">${k}</div><div class="v">${pct(a, b)}%</div><div class="d">${a} of ${b} recorded${up(d)}</div><span class="meter"><i style="width:${pct(a, b)}%"></i></span></div>`).join('');
   $('#tc-chron').textContent = pct(CH.u[0] + CH.s[0] + CH.rw.length, CH.u[1] + CH.s[1] + CH.rwn) + '%';
-  const st = Object.fromEntries(RWN.map(n => [n, rwState(n)]));
-  const lists = { ready: RWN.filter(n => st[n] === 'ready'), wanted: RWN.filter(n => WANT[n]), close: RWN.filter(n => st[n] === 'short' && gap(n) <= 2),
-                  missing: RWN.filter(n => st[n] !== 'made'), made: RWN.filter(n => st[n] === 'made') };
-  if (!lists[state.rwmode] || (state.rwmode === 'ready' && !lists.ready.length)) state.rwmode = lists.ready.length ? 'ready' : 'missing';
-  $('#rwmode').innerHTML = [['ready', 'Ready to make'], ['wanted', 'Wanted'], ['close', '1-2 runes short'], ['missing', 'All not recorded'], ['made', 'Recorded']].map(([k, l]) =>
-    `<button data-rw="${k}" aria-pressed="${!cq.length && state.rwmode === k}">${l} <b>${lists[k].length}</b></button>`).join('');
-  $('#rwsub').textContent = `${CH.rw.length} of ${CH.rwn} recorded`;
-  $('#rwlede').textContent = { ready: 'You have every rune for these. Making one records it in the Chronicle; you still need a plain base with the right socket count.',
-    wanted: 'The ones your goals call for, made or not.', close: 'Within two runes. Short runes show the cube step that makes them.',
-    missing: 'Everything not yet in the Chronicle: ready ones first, then fewest runes short.', made: 'Already recorded in your Chronicle.' }[state.rwmode];
-  const L = (cq.length ? RWN.filter(n => hit(n + ' ' + D.rwdb[n].runes + ' ' + D.rwdb[n].mods.join(' ') + ' ' + D.rwdb[n].types.join(' '))) : lists[state.rwmode]).slice().sort((a, b) => (WANT[b] ? 1 : 0) - (WANT[a] ? 1 : 0) || gap(a) - gap(b) || topRune(a) - topRune(b) || a.localeCompare(b));
-  $('#rwlist').innerHTML = L.map(n => { const w = D.rwdb[n], rs = w.runes.split(' '), s = st[n], g = gap(n);
-    const lvl = Math.max(...rs.map(r => LVL[RUNES.indexOf(r)]));
-    // in the Ready and Recorded lists every row would carry the same tag, so it is left off there
-    const tg = !cq.length && (state.rwmode === 'ready' || state.rwmode === 'made') ? '' : s === 'made' ? tag('done').replace('Done', 'Recorded') : s === 'ready' ? `<span class="tag t-ready"><i></i>Ready</span>` : `<span class="tag t-short"><i></i>${plural(g, 'rune')} short</span>`;
-    return `<details class="pnl rw" id="rw-${esc(n.replace(/\W/g, ''))}"><summary><span class="nm">${esc(n)}${WANT[n] ? '<span class="star">★ wanted</span>' : ''}</span>${runeChips(n)}${tg}<span class="meta">${rs.length} sockets · ${esc(w.types.map(t => TY[t] || t).join(' / '))} · level ${lvl}${made(n) && s !== 'made' ? ' · you own one (made before it was recorded)' : ''}${s === 'ready' && conflict(n) ? ` · <b class="warn">${esc(conflict(n))}</b>` : ''}</span></summary>
-      <div class="body">${WANT[n] ? `<p><b>Why:</b> ${esc(WANT[n])}</p>` : ''}${g ? `<p>${esc(shortText(n))}</p>` : ''}<p class="mods">${esc(w.mods.join(' · '))}</p></div></details>`; }).join('') || '<div class="pnl empty">Nothing here.</div>';
-  const grp = (list, keyIx, order) => { const m = {}; list.forEach(x => (m[x[keyIx]] = m[x[keyIx]] || []).push(x)); return Object.entries(m).sort((a, b) => order ? order.indexOf(a[0]) - order.indexOf(b[0]) : a[0].localeCompare(b[0])); };
-  const SLOTS = ['Helms', 'Body armor', 'Shields', 'Gloves', 'Boots', 'Belts', 'Amulets', 'Rings', 'Charms', 'Jewels', 'Weapons', 'Other'];
-  const mug = CH.mug || (CH.mu || []).map(n => [n, 'Other', '']);
-  const mugF = cq.length ? mug.filter(([n, sl, b]) => hit(n + ' ' + sl + ' ' + b + ' unique')) : mug;
-  $('#musub').textContent = cq.length ? `${mugF.length} of ${mug.length} left match` : `${mug.length} left · grouped by slot`;
-  $('#mulist').innerHTML = grp(mugF, 1, SLOTS).map(([k, xs]) => `<details class="pnl grp"${cq.length ? ' open' : ''}><summary><b>${esc(k)}</b><span class="small">${xs.length}</span></summary><div class="list">${xs.sort((a, b) => a[0].localeCompare(b[0])).map(([n, , b]) => `<span class="mi" id="mu-${esc(n.replace(/\W/g, ''))}">${esc(n)}${b ? ` <span>${esc(b)}</span>` : ''}</span>`).join('')}</div></details>`).join('');
-  const msg = CH.msg || (CH.ms || []).map(n => [n, 'Set items']);
-  const msgF = cq.length ? msg.filter(([n, set]) => hit(n + ' ' + set + ' set')) : msg;
-  $('#mssub').textContent = cq.length ? `${msgF.length} of ${msg.length} left match` : `${msg.length} left · grouped by set`;
-  $('#mslist').innerHTML = grp(msgF, 1).map(([k, xs]) => `<details class="pnl grp"${cq.length ? ' open' : ''}><summary><b>${esc(k)}</b><span class="small">${xs.length} missing</span></summary><div class="list">${xs.map(([n]) => `<span class="mi" id="mu-${esc(n.replace(/\W/g, ''))}">${esc(n)}</span>`).join('')}</div></details>`).join('');
-  renderRec();
+  const up = k => DL && DL[k] && DL[k].length ? ` <span class="up">+${DL[k].length}</span>` : '';
+  $('#ctab').innerHTML = [['u', 'Uniques', CH.u[0], CH.u[1]], ['s', 'Sets', CH.s[0], CH.s[1]], ['rw', 'Runewords', CH.rw.length, CH.rwn]].map(([k, l, a, b]) =>
+    `<button data-ct="${k}" aria-pressed="${state.ctab === k}">${l} <b>${a} / ${b}</b>${up(k)}</button>`).join('');
+  const isRW = state.ctab === 'rw', nMake = RWN.filter(canMake).length;
+  $('#cfilt').innerHTML = `<button class="chip" data-cf="got" aria-pressed="${state.hideGot}">Hide ${isRW ? 'recorded' : 'found'}</button>` +
+    (isRW ? `<button class="chip" data-cf="make" aria-pressed="${state.onlyMake}"><span class="bdg mk sm">Can make</span> only <small>${nMake}</small></button>` : '');
+  let html = '', shown = 0, total = 0;
+  if (!isRW) {
+    const all = state.ctab === 'u'
+      ? [...(CH.fug || []).map(([n, sl, b]) => [n, sl, b, true]), ...(CH.mug || []).map(([n, sl, b]) => [n, sl, b, false])]
+      : [...(CH.fsg || []).map(([n, set]) => [n, set, '', true]), ...(CH.msg || []).map(([n, set]) => [n, set, '', false])];
+    total = all.length;
+    const groups = {};
+    all.forEach(x => (groups[x[1]] = groups[x[1]] || []).push(x));
+    const order = state.ctab === 'u' ? Object.keys(groups).sort((a, b) => (CSLOTS.indexOf(a) + 1 || 99) - (CSLOTS.indexOf(b) + 1 || 99))
+                                     : Object.keys(groups).sort((a, b) => a.localeCompare(b));
+    for (const g of order) {
+      const xs = groups[g], got = xs.filter(x => x[3]).length;
+      const vis = xs.filter(([n, , b, ok]) => !(state.hideGot && ok) && (!cq.length || hit(`${n} ${g} ${b}`)))
+        .sort((a, b) => state.ctab === 'u' ? a[0].localeCompare(b[0]) : 0);
+      if (!vis.length) continue;
+      shown += vis.length;
+      html += `<div class="pnl cgrp${got === xs.length ? ' allgot' : ''}"><div class="cgh"><b>${esc(g)}</b><span class="small">${got} of ${xs.length} found</span></div><div class="list">${vis.map(([n, , b, ok]) =>
+        `<span class="ci${ok ? ' got' : ''}" id="${cid(state.ctab, n)}">${esc(n)}${b ? ` <span>${esc(b)}</span>` : ''}</span>`).join('')}</div></div>`;
+    }
+    $('#clede').innerHTML = `<span class="ci got">Found</span> is in your Chronicle; <span class="ci">plain</span> is still to find. ${shown === total ? plural(total, 'item') : `${shown} of ${total} shown`}.`;
+  } else {
+    const L = RWN.filter(n => !(state.hideGot && inChron.has(n)) && !(state.onlyMake && !canMake(n)) &&
+      (!cq.length || hit(n + ' ' + D.rwdb[n].runes + ' ' + D.rwdb[n].mods.join(' ') + ' ' + D.rwdb[n].types.map(t => TY[t] || t).join(' '))));
+    const rank = n => (canMake(n) && !inChron.has(n) ? 0 : !inChron.has(n) ? 1 : 2);
+    L.sort((a, b) => rank(a) - rank(b) || (WANT[b] ? 1 : 0) - (WANT[a] ? 1 : 0) || gap(a) - gap(b) || topRune(a) - topRune(b) || a.localeCompare(b));
+    total = RWN.length; shown = L.length;
+    html = '<div class="rwl">' + (L.map(n => {
+      const w = D.rwdb[n], rs = w.runes.split(' '), g = gap(n), got = inChron.has(n), mk = canMake(n), bases = rwBases(n);
+      const lvl = Math.max(...rs.map(r => LVL[RUNES.indexOf(r)]));
+      const badges = (got ? '<span class="bdg got">Recorded</span>' : '') + (mk ? '<span class="bdg mk">Can make now</span>' : '');
+      const state1 = mk ? '' : g && bases.length ? `${plural(g, 'rune')} short · base ready` : g ? plural(g, 'rune') + ' short' : 'runes ready · no base';
+      const baseTxt = bases.length ? `Base: ${bases.slice(0, 3).map(i => `${esc(i.b)} (${esc(where1(i))})`).join(', ')}${bases.length > 3 ? ` +${bases.length - 3}` : ''}` : '';
+      return `<details class="pnl rw${mk ? ' mkrow' : ''}${got ? ' gotrow' : ''}" id="${cid('rw', n)}"><summary><span class="nm">${esc(n)}${WANT[n] ? '<span class="star">★ wanted</span>' : ''}</span>${runeChips(n)}<span class="bdgs">${badges}${state1 ? `<span class="tag t-short">${esc(state1)}</span>` : ''}</span>` +
+        `<span class="meta">${rs.length} sockets · ${esc(w.types.map(t => TY[t] || t).join(' / '))} · level ${lvl}${baseTxt ? ' · ' + baseTxt : ''}${made(n) && !got ? ' · you own one (made before it was recorded)' : ''}${mk && conflict(n) ? ` · <b class="warn">${esc(conflict(n))}</b>` : ''}</span></summary>
+        <div class="body">${WANT[n] ? `<p><b>Why:</b> ${esc(WANT[n])}</p>` : ''}${g ? `<p>${esc(shortText(n))}</p>` : ''}${bases.length > 1 && mk ? `<p>Bases that fit: ${bases.map(i => `${esc(i.b)} (${esc(where1(i))})`).join(', ')}. One base makes one runeword.</p>` : ''}<p class="mods">${esc(w.mods.join(' · '))}</p></div></details>`;
+    }).join('') || '<div class="pnl empty">Nothing matches.</div>') + '</div>';
+    $('#clede').innerHTML = `<span class="bdg got">Recorded</span> is in your Chronicle. <span class="bdg mk">Can make now</span>: a base with the right number of empty sockets and every rune are on hand. ${shown === total ? plural(total, 'runeword') : `${shown} of ${total} shown`}.`;
+  }
+  $('#clist').innerHTML = html || '<div class="pnl empty">Nothing matches.</div>';
 }
 
-function renderRec() {
-  const cq = (state.cq || '').toLowerCase().split(/\s+/).filter(Boolean), hit = x => cq.every(w => x.toLowerCase().includes(w));
-  const rec = cq.length ? [...(CH.fug || []).filter(([n, sl, b]) => hit(n + ' ' + sl + ' ' + b + ' unique')).map(([n, , b]) => [n, 'Unique' + (b ? ' · ' + b : '')]),
-    ...(CH.fsg || []).filter(([n, set]) => hit(n + ' ' + set + ' set')).map(([n, set]) => [n, 'Set · ' + set])] : [];
-  $('#recwrap').hidden = !rec.length;
-  $('#recsub').textContent = rec.length + (rec.length === 1 ? ' match' : ' matches');
-  $('#reclist').innerHTML = rec.sort((a, b) => a[0].localeCompare(b[0])).map(([n, d]) => `<span class="mi" id="rc-${esc(n.replace(/\W/g, ''))}">${tag('done').replace('Done', 'Recorded')} ${esc(n)} <span>${esc(d)}</span></span>`).join('');
-  if (cq.length) $('#rwlede').textContent = 'Search results across every runeword, recorded or not.';
-}
 /* ---------- stash ---------- */
 const GEMT = [['Amethyst', 'v'], ['Topaz', 'y'], ['Sapphire', 'b'], ['Ruby', 'r'], ['Emerald', 'g'], ['Diamond', 'w']];
 const GRD = [['Chipped', 'gc'], ['Flawed', 'gf'], ['Std', 'gs'], ['Flawless', 'gl'], ['Perfect', 'gp']];
@@ -946,6 +1089,9 @@ const MATG = [['Uber keys', [['pk1', 'Terror'], ['pk2', 'Hate'], ['pk3', 'Destru
   ['Colossal statues', [['ua1', 'Talic'], ['ua2', 'Korlic'], ['ua3', 'Madawc'], ['ua4', 'Bul-Kathos'], ['ua5', 'Worusk']]],
   ['Worldstone shards', [['xa1', 'Western'], ['xa2', 'Eastern'], ['xa3', 'Southern'], ['xa4', 'Deep'], ['xa5', 'Northern']]], ['Potions', [['rvl', 'Full rejuv']]]];
 function renderLedger() {
+  const tot = RUNES.reduce((a, r) => a + R(r), 0), hi = RUNES.slice(RUNES.indexOf('Ist')).filter(r => R(r)).reverse();
+  $('#runesum').textContent = `${tot} runes${hi.length ? ' · ' + hi.map(r => `${r} ${R(r)}`).join(' · ') : ''}`;
+  $('#runefold').open = store.get('runefold', false);
   $('#runegrid').innerHTML = RUNES.map(r => `<div class="rn${R(r) ? '' : ' zero'}" title="${r}: ${R(r)}"><b>${r}</b><span>${R(r) || '–'}</span></div>`).join('');
   const G = D.gems || {}, gc = (t, g) => G[g === 'gl' && t === 'v' ? 'gzv' : g + t] || 0;
   const perf = GEMT.reduce((s, [, t]) => s + gc(t, 'gp'), 0);
@@ -991,37 +1137,80 @@ function renderStash() {
 }
 
 /* ---------- stash view (grid) ---------- */
-const GDIM = { stash: [10, 10], inventory: [10, 4], cube: [3, 4] };
-const gdims = l => l.startsWith('Shared') ? [10, 10] : GDIM[l.split(':')[1]] || [10, 10];
-function gridLocs() {
-  const has = new Set([...D.items.filter(i => i.gx !== undefined).map(i => i.l), ...(D.minor || []).map(m => m[0])]);
-  const who = l => l.split(':')[0], pg = l => l.split(':')[1] || '';
-  const ord = [...PLAYERS.map(c => c.n), ...MULES];
-  return [...has].sort((a, b) => {
-    const sa = who(a) === 'Shared', sb = who(b) === 'Shared';
-    if (sa !== sb) return sa ? -1 : 1;
-    if (sa) return pg(a).localeCompare(pg(b), undefined, { numeric: true });
-    return ((ord.indexOf(who(a)) + 1 || 99) - (ord.indexOf(who(b)) + 1 || 99)) || ['stash', 'inventory', 'cube'].indexOf(pg(a)) - ['stash', 'inventory', 'cube'].indexOf(pg(b));
-  });
-}
-// item pictures: the game's own art (Stephen OK'd 2026-11-27), extracted by the bot repo's armory/icons.py
+// Stephen 2026-11-28: one viewing area. Top: Shared stash or Characters. Shared: all five pages at once, or one.
+// A character: worn gear (both weapon sets) and the merc's, inventory, belt, personal stash and cube, and the stat
+// totals d2r-bot's bot/gear.py adds per character as D.cs, under the inventory.
 const icimg = ic => ic ? `<img src="/bot/items/${esc(ic)}.webp" alt="">` : '';
-const gloclabel = l => { const [w, p] = l.split(':'); return w === 'Shared' ? 'Shared ' + p.replace('tab', '') : w + ' ' + p; };
+Object.assign(state, { gtop: store.get('gtop', 'shared'), gpage: store.get('gpage', 'all'), gchar: store.get('gchar', '') });
+const posS = (x, y, w, h) => `grid-column:${x + 1}/span ${w};grid-row:${y + 1}/span ${h}`;
+function tileHTML(i, ix, style, extra = '') {
+  const sk = status(i)[0], nw = NEW.has(ix);
+  return `<div class="ti q-${qkey(i)}${i.e ? ' eth' : ''} ${sk}${nw ? ' new' : ''}${extra}" tabindex="0" data-ix="${ix}" style="${style}">${icimg(i.ic)}<span class="tn">${esc(i.n)}</span>${sk === 'move' || sk === 'ditch' || nw ? '<i class="dot"></i>' : ''}</div>`;
+}
+// a stored-items grid; flipY: the belt's row 0 (the 1-4 hotkeys) is the bottom row
+function gridHTML(loc, cols, rows, flipY) {
+  const Y = (y, h) => flipY ? rows - y - h : y;
+  const cells = Array.from({ length: cols * rows }, (_, k) => `<div class="c" style="${posS(k % cols, Math.floor(k / cols), 1, 1)}"></div>`).join('');
+  const mi = (D.minor || []).map((m, k) => [m, k]).filter(([m]) => m[0] === loc);
+  const its = D.items.map((i, ix) => [i, ix]).filter(([i]) => i.l === loc && i.gx !== undefined);
+  const html = `<div class="sg" style="--cols:${cols};--rows:${rows}">${cells}` +
+    mi.map(([m, k]) => `<div class="ti minor" tabindex="0" data-mi="${k}" style="${posS(m[1], Y(m[2], m[4]), m[3], m[4])}">${icimg(m[6])}<span class="tn">${esc(m[5])}</span></div>`).join('') +
+    its.map(([i, ix]) => tileHTML(i, ix, posS(i.gx, Y(i.gy, i.gh || 1), i.gw || 1, i.gh || 1))).join('') + '</div>';
+  return { n: its.length + mi.length, html };
+}
+// the game's equipment screen: the right-hand slot (weapon) is the LEFT column and the RightRing sits left of the belt
+// (D2R draws the character facing you; checked on Smoked's ring swap 2026-11-28). Weapon sets: d2dump RightHand /
+// LeftHand = set I, RightArm / LeftArm = set II; chars[].ws 1 = set II up.
+const DOLL = { Head: [3, 0, 2, 2], Neck: [5, 1, 1, 1], Torso: [3, 2, 2, 3], Gloves: [0, 5, 2, 2], RightRing: [2, 5, 1, 1],
+  Belt: [3, 5, 2, 1], LeftRing: [5, 5, 1, 1], Feet: [6, 5, 2, 2] };
+const SLOTNAME = { Head: 'Helm', Neck: 'Amulet', Torso: 'Armor', Gloves: 'Gloves', RightRing: 'Ring', Belt: 'Belt', LeftRing: 'Ring', Feet: 'Boots' };
+function dollHTML(loc, ws, merc) {
+  const worn = D.items.map((i, ix) => [i, ix]).filter(([i]) => i.l === loc && i.eq);
+  if (!worn.length) return '';
+  const up = ws ? ['RightArm', 'LeftArm'] : ['RightHand', 'LeftHand'], down = ws ? ['RightHand', 'LeftHand'] : ['RightArm', 'LeftArm'];
+  const box = { ...DOLL, [up[0]]: [0, 0, 2, 4], [up[1]]: [6, 0, 2, 4] };
+  if (!merc) Object.assign(box, { [down[0]]: [0, 7, 2, 2], [down[1]]: [6, 7, 2, 2] });
+  else Object.assign(box, { [down[0]]: [0, 0, 2, 4], [down[1]]: [6, 0, 2, 4] });  // a merc has one pair, whichever slots it uses
+  const rows = merc ? 5 : 9;
+  const slots = Object.entries(box).filter(([k]) => !merc || ['Head', 'Torso', ...up, ...down].includes(k))
+    .map(([k, [x, y, w, h]]) => `<div class="c slot${down.includes(k) && !merc ? ' swapc' : ''}" style="${posS(x, y, w, h)}" title="${esc(SLOTNAME[k] || (k.startsWith('Right') ? 'Weapon' : 'Shield'))}"></div>`).join('');
+  const tiles = worn.filter(([i]) => box[i.sl]).map(([i, ix]) => { const [x, y, w, h] = box[i.sl]; return tileHTML(i, ix, posS(x, y, w, h), down.includes(i.sl) && !merc ? ' swap' : ''); }).join('');
+  const cap = merc ? '' : `<div class="swaplab" style="${posS(2, 7, 4, 2)}">weapon swap<br>(set ${ws ? 'I' : 'II'})</div>`;
+  return `<div class="sg doll" style="--cols:8;--rows:${rows}">${slots}${cap}${tiles}</div>`;
+}
+function statsHTML(cs) {
+  if (!cs) return '<p class="small">No stat totals for this character in this scan.</p>';
+  return `<div class="cstats">${cs.groups.filter(g => g.rows.length).map(g => `<div class="pnl ccard"><h4>${esc(g.name)}</h4><table>` +
+    g.rows.map(([k, v, n]) => `<tr><td>${esc(k)}${n ? `<div class="nt">${esc(n)}</div>` : ''}</td><td class="v">${esc(v)}</td></tr>`).join('') +
+    `</table>${g.note ? `<p class="cn">${esc(g.note)}</p>` : ''}</div>`).join('')}</div><p class="small cnote">${esc(cs.note)} Paladin auras and skills that add resists (Holy Shield, Salvation) aren't in these numbers.</p>`;
+}
+const SHPAGES = [1, 2, 3, 4, 5];
 function renderGrid() {
-  const locs = gridLocs();
-  if (!locs.length) { $('#sgrid').innerHTML = '<div class="pnl empty">No stash positions in this snapshot yet.</div>'; return; }
-  if (!locs.includes(state.gloc)) state.gloc = locs[0];
-  $('#gloc').innerHTML = locs.map(l => `<button data-gl="${esc(l)}" aria-pressed="${state.gloc === l}">${esc(gloclabel(l))}</button>`).join('');
-  const [cols, rows] = gdims(state.gloc);
-  const pos = (x, y, w, h) => `grid-column:${x + 1}/span ${w};grid-row:${y + 1}/span ${h}`;
-  const cells = Array.from({ length: cols * rows }, (_, k) => `<div class="c" style="${pos(k % cols, Math.floor(k / cols), 1, 1)}"></div>`).join('');
-  const minor = (D.minor || []).map((m, k) => [m, k]).filter(([m]) => m[0] === state.gloc)
-    .map(([m, k]) => `<div class="ti minor" tabindex="0" data-mi="${k}" style="${pos(m[1], m[2], m[3], m[4])}">${icimg(m[6])}<span class="tn">${esc(m[5])}</span></div>`).join('');
-  const tiles = D.items.map((i, ix) => [i, ix]).filter(([i]) => i.l === state.gloc && i.gx !== undefined);
-  const items = tiles.map(([i, ix]) => { const sk = status(i)[0], nw = NEW.has(ix);
-    return `<div class="ti q-${qkey(i)}${i.e ? ' eth' : ''} ${sk}${nw ? ' new' : ''}" tabindex="0" data-ix="${ix}" style="${pos(i.gx, i.gy, i.gw || 1, i.gh || 1)}">${icimg(i.ic)}<span class="tn">${esc(i.n)}</span>${sk === 'move' || sk === 'ditch' || nw ? '<i class="dot"></i>' : ''}</div>`; }).join('');
-  $('#sgrid').innerHTML = `<div class="sg" style="--cols:${cols};--rows:${rows}">${cells}${minor}${items}</div>`;
-  $('#gsub').textContent = `${plural(tiles.length, 'item')} · ${gloclabel(state.gloc)}`;
+  const chars = [...PLAYERS, ...CHARS.filter(c => c.lv <= 1)];
+  if (!chars.some(c => c.n === state.gchar)) state.gchar = chars[0] ? chars[0].n : '';
+  $('#gtop').innerHTML = [['shared', 'Shared stash'], ['char', 'Characters']].map(([k, l]) => `<button data-gt="${k}" aria-pressed="${state.gtop === k}">${l}</button>`).join('');
+  let html = '';
+  if (state.gtop === 'shared') {
+    $('#gsec').innerHTML = [['all', 'All pages'], ...SHPAGES.map(p => [String(p), 'Page ' + p])].map(([k, l]) => `<button data-gs="${k}" aria-pressed="${state.gpage === k}">${l}</button>`).join('');
+    const pages = state.gpage === 'all' ? SHPAGES : [+state.gpage];
+    let n = 0;
+    html = `<div class="shpages${pages.length > 1 ? ' all' : ''}">` + pages.map(p => { const g = gridHTML('Shared:tab' + p, 10, 10); n += g.n;
+      return `<div class="shp"><h3>Page ${p} <small>${plural(g.n, 'item')}</small></h3>${g.html}</div>`; }).join('') + '</div>';
+    $('#gsub').textContent = `${plural(n, 'item')} · shared stash${pages.length > 1 ? ', all five pages' : ', page ' + pages[0]}`;
+  } else {
+    $('#gsec').innerHTML = chars.map(c => `<button data-gc="${esc(c.n)}" aria-pressed="${state.gchar === c.n}">${esc(c.n)}${c.lv > 1 ? ` <b>${c.lv}</b>` : ''}</button>`).join('');
+    const c = chars.find(x => x.n === state.gchar) || {}, n = c.n || '';
+    const doll = dollHTML(n + ':equipped', c.ws, false), merc = dollHTML(n + ' merc:equipped', 0, true);
+    const inv = gridHTML(n + ':inventory', 10, 4), belt = gridHTML(n + ':belt', 4, 4, true), st = gridHTML(n + ':stash', 10, 10), cube = gridHTML(n + ':cube', 3, 4);
+    html = `<div class="cv">` +
+      (doll ? `<div class="cv-doll"><h3>Worn <small>set ${c.ws ? 'II' : 'I'} up</small></h3>${doll}</div>` : '') +
+      (merc ? `<div class="cv-merc"><h3>Mercenary</h3>${merc}</div>` : '') +
+      `<div class="cv-inv"><h3>Inventory</h3>${inv.html}${belt.n ? `<h3>Belt</h3>${belt.html}` : ''}</div>` +
+      (c.lv > 1 ? `<div class="cv-stats"><h3>Stats <small>worn gear and inventory charms, Hell</small></h3>${statsHTML(D.cs && D.cs[n])}</div>` : '') +
+      `<div class="cv-stash"><h3>Stash</h3>${st.html}${cube.n ? `<h3>Horadric Cube</h3>${cube.html}` : ''}</div></div>`;
+    $('#gsub').textContent = c.lv > 1 ? `${n} · level ${c.lv} ${c.c}` : `${n} · mule`;
+  }
+  $('#sgrid').innerHTML = html;
 }
 function gtipHTML(el) {
   if (el.dataset.mi !== undefined) { const m = D.minor[+el.dataset.mi]; return `<div class="nm q-Normal">${esc(m[5])}</div>`; }
@@ -1112,11 +1301,13 @@ function pick(j) { const e = hits[j]; if (!e) return; $('#results').hidden = tru
 function flash(el) { if (!el) return; el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
 function go(tab) { if (location.hash !== '#' + tab) { history.pushState(null, '', '#' + tab); } show(); }
 function goItem(ix) { Object.assign(state, { ch: 'all', iqual: 'all', ist: null, iq: D.items[ix].n }); $('#iq').value = D.items[ix].n; renderStash(); go('stash'); const el = $('#it-' + ix); if (el) { el.classList.add('open'); flash(el); } }
-function goRW(n) { const s = rwState(n); state.rwmode = s === 'made' ? 'made' : 'missing'; renderChron(); go('chronicle'); const el = $('#rw-' + n.replace(/\W/g, '')); if (el) { el.open = true; flash(el); } }
-function goMissing(n, list) { go('chronicle'); const el = $('#mu-' + n.replace(/\W/g, ''), $('#' + list)); if (el) { el.closest('details').open = true; flash(el); } }
-function goRec(n) { state.cq = n; $('#cq').value = n; renderChron(); go('chronicle'); flash($('#rc-' + n.replace(/\W/g, ''))); }
+function chronTo(tab, n, open) { Object.assign(state, { ctab: tab, hideGot: false, onlyMake: false, cq: '' }); $('#cq').value = ''; renderChron(); go('chronicle');
+  const el = $('#' + cid(tab, n)); if (el) { if (open) el.open = true; flash(el); } }
+function goRW(n) { chronTo('rw', n, true); }
+function goMissing(n, list) { chronTo(list === 'mslist' ? 's' : 'u', n); }
+function goRec(n) { chronTo((CH.fug || []).some(x => x[0] === n) ? 'u' : 's', n); }
 function goCube(id) { go('cube'); const el = $('#' + id); if (el) { el.closest('details').open = true; flash(el); } }
-function goStep(g, s) { state.ch = 'all'; state.mode = 'all'; store.set('open:' + g.id, true); renderPlan(); go('plan'); const el = $(`#st-${g.id}-${s.id}`); if (el) { const d = el.closest('.donefold'); if (d) d.open = true; flash(el); } }
+function goStep(g, s) { $('#oldplan').open = true; state.ch = 'all'; state.mode = 'all'; store.set('open:' + g.id, true); renderPlan(); go('plan'); const el = $(`#st-${g.id}-${s.id}`); if (el) { const d = el.closest('.donefold'); if (d) d.open = true; flash(el); } }
 
 /* ---------- routing ---------- */
 const ALIAS = { goals: 'plan', farm: 'plan', inventory: 'stash', ref: 'chronicle' };
@@ -1135,21 +1326,24 @@ document.addEventListener('click', e => {
   const sm = e.target.closest('details.goal>summary'); if (sm) store.set('open:' + sm.parentElement.dataset.g, !sm.parentElement.open);
   const cs = e.target.closest('details.csec>summary'); if (cs) store.set('cube:' + cs.parentElement.dataset.c, !cs.parentElement.open);
   if (e.target.id === 'cubeall' || e.target.id === 'cubenone') { setCube(e.target.id === 'cubeall'); return; }
+  const rf = e.target.closest('#runefold>summary'); if (rf) store.set('runefold', !rf.parentElement.open);
   const gs = e.target.closest('details.ig>summary'); if (gs) { const g = gs.parentElement.dataset.grp; gs.parentElement.open ? OPENG.delete(g) : OPENG.add(g); store.set('openg', [...OPENG]); }
   const t = e.target.closest('button, a, .it, input');
   if (!t) return;
   if (t.matches('#chP .chip')) { state.ch = t.dataset.ch; saveState(); renderPlan(); }
   else if (t.matches('#mode button')) { state.mode = t.dataset.mode; saveState(); renderPlan(); }
-  else if (t.matches('#rwmode button')) { state.rwmode = t.dataset.rw; saveState(); renderChron(); }
+  else if (t.matches('#ctab button')) { state.ctab = t.dataset.ct; store.set('ctab', state.ctab); renderChron(); }
+  else if (t.matches('#cfilt .chip')) { const k = t.dataset.cf === 'got' ? 'hideGot' : 'onlyMake'; state[k] = !state[k]; store.set(k, state[k]); renderChron(); }
   else if (t.matches('#hk .chip')) { state.ist = state.ist === t.dataset.st ? null : t.dataset.st; renderStash(); }
   else if (t.matches('#iqual button')) { state.iqual = t.dataset.q; renderStash(); }
-  else if (t.matches('#gloc button')) { state.gloc = t.dataset.gl; store.set('gloc', state.gloc); gtipHide(); renderGrid(); }
+  else if (t.matches('#gtop button')) { state.gtop = t.dataset.gt; store.set('gtop', state.gtop); gtipHide(); renderGrid(); }
+  else if (t.matches('#gsec button')) { if (t.dataset.gs) { state.gpage = t.dataset.gs; store.set('gpage', state.gpage); } else { state.gchar = t.dataset.gc; store.set('gchar', state.gchar); } gtipHide(); renderGrid(); }
   else if (t.id === 'clearf') { Object.assign(state, { ch: 'all', iqual: 'all', ist: null, iq: '' }); $('#iq').value = ''; renderStash(); }
   else if (t.id === 'dismiss') { store.set('seen', D.snap); store.set('seenT', D.built || Date.now()); [DL, NEW] = computeNews(); renderNews(); renderStash(); renderChron(); }
   else if (t.matches('[data-shownew]')) { e.preventDefault(); Object.assign(state, { ch: 'all', iqual: 'all', ist: 'new', iq: '' }); $('#iq').value = ''; go('stash'); renderStash(); window.scrollTo({ top: $('#hk').getBoundingClientRect().top + scrollY - 90 }); }
   else if (t.matches('.results button')) pick(+t.dataset.j);
   else if (t.matches('[data-farm]')) { const f = RAILMAP[t.dataset.farm]; if (f) { state.mode = 'farm'; saveState(); renderPlan(); const el = $(`#st-${f.g.id}-${f.s.id}`); if (el) { const h = $('details.how', el); if (h) h.open = true; flash(el); } } }
-  else if (t.matches('[data-rwready]')) { state.rwmode = 'ready'; saveState(); renderChron(); }
+  else if (t.matches('[data-rwready]') || t.matches('[data-cmake]')) { Object.assign(state, { ctab: 'rw', onlyMake: true, hideGot: false }); renderChron(); }
   else if (t.id === 'freshbtn') { const p = $('#freshpop'); p.hidden = !p.hidden; t.setAttribute('aria-expanded', String(!p.hidden)); }
   else if (t.matches('.it') && !getSelection().toString()) { t.classList.toggle('open'); t.setAttribute('aria-expanded', t.classList.contains('open')); }
 });
