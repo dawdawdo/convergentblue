@@ -508,7 +508,27 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
 .armory .bdgs{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
 .armory .rw.mkrow{border:2px solid var(--fg)}
 .armory .rw.gotrow:not(.mkrow) .nm{opacity:.75}
-.armory .ctab button{font-size:16px;padding:8px 16px}
+.armory .ctabs{margin:0}
+.armory button.mt{display:block;width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.armory button.mt:hover{background:var(--raise)}
+.armory button.mt[aria-selected="true"]{box-shadow:inset 0 0 0 2px var(--fg);background:var(--raise)}
+.armory button.mt[aria-selected="true"] .meter i{background:var(--fg)}
+.armory .cfull{margin:0 0 22px}
+.armory .cfull .cgh{padding:0 2px}
+.armory .urlist{display:grid;gap:6px}
+.armory .ur>summary{list-style:none;cursor:pointer;padding:8px 14px 8px 10px;display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:4px 14px;align-items:center}
+.armory .ur>summary::-webkit-details-marker{display:none}
+.armory .ur .pic{width:58px;height:58px;display:flex;align-items:center;justify-content:center;background:#0b0a09;border:1px solid #3a3226;border-radius:4px}
+.armory .ur .pic img{max-width:52px;max-height:52px;object-fit:contain}
+.armory .ur .nmx{display:grid;gap:2px;min-width:0}
+.armory .ur .nm{font-size:17px;font-weight:600}
+.armory .ur .meta{font-size:14px;color:var(--mute)}
+.armory .ur .meta b{color:var(--fg);font-weight:600}
+.armory .ur.gotrow{box-shadow:inset 4px 0 0 var(--fg)}
+.armory .ur .body{padding:0 16px 12px 82px}
+.armory .ur .props{margin:0;padding:0;list-style:none;columns:2 260px;column-gap:24px;font-size:15px;color:var(--magic)}
+.armory .ur .props li{break-inside:avoid;padding:1px 0}
+@media (max-width:620px){.armory .ur .body{padding-left:16px}}
 .armory .gstrip{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 .armory .gs{padding:12px 14px;position:relative}
 .armory .gs .k{position:absolute;top:10px;right:12px;font-size:13px;color:var(--faint);font-weight:700}
@@ -606,8 +626,8 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
 </section>
 
 <section id="v-chronicle" hidden>
-  <div class="controls"><div class="seg ctab" id="ctab" aria-label="Chronicle"></div></div>
-  <div class="controls"><div class="chips" id="cfilt"></div><input class="filter" id="cq" type="search" autocomplete="off" placeholder="Search this tab: name, base, set, rune, stat" aria-label="Search this Chronicle tab"></div>
+  <div class="meters ctabs" id="ctab" role="tablist" aria-label="Chronicle"></div>
+  <div class="controls" style="margin-top:16px"><div class="chips" id="cfilt"></div><input class="filter" id="cq" type="search" autocomplete="off" placeholder="Search this tab: name, base, set, rune, stat" aria-label="Search this Chronicle tab"></div>
   <p class="lede" id="clede"></p>
   <div id="clist"></div>
 </section>
@@ -1025,7 +1045,18 @@ const rwBases = n => (RWB[n] || []).map(ix => D.items[ix]).filter(Boolean);
 const canMake = n => !!D.rwdb[n] && !gap(n) && rwBases(n).length > 0;
 const cid = (k, n) => 'cx-' + k + '-' + n.replace(/\W/g, '');
 const CSLOTS = ['Helms', 'Body armor', 'Shields', 'Gloves', 'Boots', 'Belts', 'Amulets', 'Rings', 'Charms', 'Jewels', 'Weapons', 'Other'];
-Object.assign(state, { ctab: store.get('ctab', 'u'), hideGot: store.get('hideGot', false), onlyMake: store.get('onlyMake', false) });
+Object.assign(state, { ctab: store.get('ctab', 'u'), hideGot: store.get('hideGot', false), onlyMake: store.get('onlyMake', false), cview: store.get('cview', 'compact') });
+// full list (Stephen 2026-11-28): every unique / set item with its picture, base, level and properties
+// (d2r-bot armory/chron.py du / ds = {name: [icon, level req, [lines], base]})
+const owned = n => D.items.filter(i => i.n === n && (i.q === 'Unique' || i.q === 'Set') && !i.rw);
+function urRow(kind, n, grp, base, got) {
+  const d = (kind === 'u' ? CH.du : CH.ds || {}) || {}, x = d[n] || [], own = owned(n), b = x[3] || base;
+  const meta = [b, kind === 's' ? grp : '', x[1] ? 'level ' + x[1] : ''].filter(Boolean).join(' · ');
+  const have = own.length ? ` · <b>you have ${own.length > 1 ? own.length + ': ' : 'one: '}${own.map(i => esc(where1(i))).join(', ')}</b>` : '';
+  return `<details class="pnl ur${got ? ' gotrow' : ''}" id="${cid(kind, n)}"><summary><span class="pic">${x[0] ? `<img src="/bot/items/${esc(x[0])}.webp" alt="" loading="lazy">` : ''}</span>` +
+    `<span class="nmx"><span class="nm q-${kind === 'u' ? 'Unique' : 'Set'}">${esc(n)}</span><span class="meta">${esc(meta)}${have}</span></span><span class="bdgs">${got ? '<span class="bdg got">Found</span>' : ''}</span></summary>` +
+    `<div class="body"><ul class="props">${(x[2] || []).map(l => `<li>${esc(l)}</li>`).join('') || '<li class="faint">No properties listed</li>'}</ul></div></details>`;
+}
 const where1 = i => { const p = place(i);
   if (p.o === 'Shared') return 'Shared ' + p.where.toLowerCase();
   if (p.grp !== p.o) return p.grp;  // a merc's gear
@@ -1035,10 +1066,12 @@ function renderChron() {
   const pct = (a, b) => Math.round(100 * a / b);
   $('#tc-chron').textContent = pct(CH.u[0] + CH.s[0] + CH.rw.length, CH.u[1] + CH.s[1] + CH.rwn) + '%';
   const up = k => DL && DL[k] && DL[k].length ? ` <span class="up">+${DL[k].length}</span>` : '';
-  $('#ctab').innerHTML = [['u', 'Uniques', CH.u[0], CH.u[1]], ['s', 'Sets', CH.s[0], CH.s[1]], ['rw', 'Runewords', CH.rw.length, CH.rwn]].map(([k, l, a, b]) =>
-    `<button data-ct="${k}" aria-pressed="${state.ctab === k}">${l} <b>${a} / ${b}</b>${up(k)}</button>`).join('');
-  const isRW = state.ctab === 'rw', nMake = RWN.filter(canMake).length;
-  $('#cfilt').innerHTML = `<button class="chip" data-cf="got" aria-pressed="${state.hideGot}">Hide ${isRW ? 'recorded' : 'found'}</button>` +
+  // the original percentage cards, now the tabs (Stephen 2026-11-28)
+  $('#ctab').innerHTML = [['u', 'Uniques', CH.u[0], CH.u[1]], ['s', 'Set items', CH.s[0], CH.s[1]], ['rw', 'Runewords', CH.rw.length, CH.rwn]].map(([k, l, a, b]) =>
+    `<button class="pnl mt" data-ct="${k}" role="tab" aria-selected="${state.ctab === k}"><div class="k">${l}</div><div class="v">${pct(a, b)}%</div><div class="d">${a} of ${b} recorded${up(k)}</div><span class="meter"><i style="width:${pct(a, b)}%"></i></span></button>`).join('');
+  const isRW = state.ctab === 'rw', nMake = RWN.filter(canMake).length, full = !isRW && state.cview === 'full';
+  $('#cfilt').innerHTML = (isRW ? '' : `<div class="seg" id="cview" aria-label="View">${[['compact', 'Compact'], ['full', 'Full list with pictures']].map(([k, l]) => `<button data-cv="${k}" aria-pressed="${state.cview === k}">${l}</button>`).join('')}</div>`) +
+    `<button class="chip" data-cf="got" aria-pressed="${state.hideGot}">Hide ${isRW ? 'recorded' : 'found'}</button>` +
     (isRW ? `<button class="chip" data-cf="make" aria-pressed="${state.onlyMake}"><span class="bdg mk sm">Can make</span> only <small>${nMake}</small></button>` : '');
   let html = '', shown = 0, total = 0;
   if (!isRW) {
@@ -1056,10 +1089,12 @@ function renderChron() {
         .sort((a, b) => state.ctab === 'u' ? a[0].localeCompare(b[0]) : 0);
       if (!vis.length) continue;
       shown += vis.length;
+      if (full) { html += `<div class="cfull"><div class="cgh"><b>${esc(g)}</b><span class="small">${got} of ${xs.length} found</span></div><div class="urlist">${vis.map(([n, , b, ok]) => urRow(state.ctab, n, g, b, ok)).join('')}</div></div>`; continue; }
       html += `<div class="pnl cgrp${got === xs.length ? ' allgot' : ''}"><div class="cgh"><b>${esc(g)}</b><span class="small">${got} of ${xs.length} found</span></div><div class="list">${vis.map(([n, , b, ok]) =>
         `<span class="ci${ok ? ' got' : ''}" id="${cid(state.ctab, n)}">${esc(n)}${b ? ` <span>${esc(b)}</span>` : ''}</span>`).join('')}</div></div>`;
     }
-    $('#clede').innerHTML = `<span class="ci got">Found</span> is in your Chronicle; <span class="ci">plain</span> is still to find. ${shown === total ? plural(total, 'item') : `${shown} of ${total} shown`}.`;
+    $('#clede').innerHTML = (full ? `<span class="bdg got">Found</span> and a bright left edge: in your Chronicle. Click a row for its properties. `
+      : `<span class="ci got">Found</span> is in your Chronicle; <span class="ci">plain</span> is still to find. `) + `${shown === total ? plural(total, 'item') : `${shown} of ${total} shown`}.`;
   } else {
     const L = RWN.filter(n => !(state.hideGot && inChron.has(n)) && !(state.onlyMake && !canMake(n)) &&
       (!cq.length || hit(n + ' ' + D.rwdb[n].runes + ' ' + D.rwdb[n].mods.join(' ') + ' ' + D.rwdb[n].types.map(t => TY[t] || t).join(' '))));
@@ -1333,6 +1368,7 @@ document.addEventListener('click', e => {
   if (t.matches('#chP .chip')) { state.ch = t.dataset.ch; saveState(); renderPlan(); }
   else if (t.matches('#mode button')) { state.mode = t.dataset.mode; saveState(); renderPlan(); }
   else if (t.matches('#ctab button')) { state.ctab = t.dataset.ct; store.set('ctab', state.ctab); renderChron(); }
+  else if (t.matches('#cview button')) { state.cview = t.dataset.cv; store.set('cview', state.cview); renderChron(); }
   else if (t.matches('#cfilt .chip')) { const k = t.dataset.cf === 'got' ? 'hideGot' : 'onlyMake'; state[k] = !state[k]; store.set(k, state[k]); renderChron(); }
   else if (t.matches('#hk .chip')) { state.ist = state.ist === t.dataset.st ? null : t.dataset.st; renderStash(); }
   else if (t.matches('#iqual button')) { state.iqual = t.dataset.q; renderStash(); }
