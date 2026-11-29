@@ -542,6 +542,9 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
 .armory .un .t{font-weight:700;font-size:16px}
 .armory .un .d{color:var(--mute);font-size:15px}
 .armory .un a{font-weight:700;white-space:nowrap}
+.armory .un.short{opacity:.62}
+.armory .un .d ol{margin:6px 0 0;padding-left:20px}
+.armory .un .runes{margin-top:6px}
 @media (max-width:620px){.armory .un{grid-template-columns:1fr}}
 .armory .rerolls{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
 .armory .rr{padding:12px 14px}
@@ -614,6 +617,8 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
   <div class="gstrip" id="gstrip"></div>
   <h2>Up next <small>a few things you can do right now</small></h2>
   <div class="upnext" id="upnext"></div>
+  <h2>Make right now <small>runewords the runes and bases on hand allow, and Chronicle remakes</small></h2>
+  <div class="upnext" id="makenow"></div>
   <h2>Rerolls <small>Insight, Spirit and Call to Arms: best roll so far</small></h2>
   <div class="rerolls" id="rerolls"></div>
   <details class="pnl fold" id="oldplan" style="margin-top:34px"><summary>The full plan <span>every goal and step, written by hand earlier; some are out of date</span></summary>
@@ -985,6 +990,33 @@ function rerollInfo(x) {
   const best = own.reduce((a, [, v]) => v !== null && (a === null || v > a) ? v : a, null);
   return { own, best, runes: D.rwdb[x.n] ? copiesFor(x.n) : 0, bases: rwBases(x.n) };
 }
+// Stephen 2026-11-29: "include things I can make right now with current items. For instance, I could make edge if I
+// wipe the runes from the existing bow and re-add them." A runeword he owns that the Chronicle never recorded (made before
+// it existed) counts once remade: cube Hel + Town Portal scroll + the item clears its sockets (cubemain.txt "Clear Sockets
+// on Item"; the runes in them are lost), then socket the same runes again. A missing Hel is cubed up from lower runes.
+function cubeFor(r, k, pool, gpool, steps, depth = 0) {
+  const i = RUNES.indexOf(r);
+  while ((pool[r] || 0) < k) {
+    if (i < 1 || depth > 8) return false;
+    const lo = RUNES[i - 1], n = i <= 20 ? 3 : 2, g = GEM[i] ? GEMC(GEM[i]) : null;
+    if (!cubeFor(lo, n, pool, gpool, steps, depth + 1)) return false;
+    if (g && !((gpool[g] || 0) > 0)) return false;
+    pool[lo] -= n; if (g) gpool[g]--; pool[r] = (pool[r] || 0) + 1;
+    steps.push(`${n} ${lo}${GEM[i] ? ' + ' + GEM[i] : ''} → ${r}`);
+  }
+  return true;
+}
+function remakes() {
+  const own = D.items.filter(i => i.rw && D.rwdb[i.n] && !inChron.has(i.n));
+  const seen = new Set();
+  return own.filter(i => !seen.has(i.n) && seen.add(i.n)).map(i => {
+    const pool = { ...D.runes }, gpool = { ...(D.gems || {}) }, steps = [];
+    let short = Object.entries(need(i.n)).filter(([r, c]) => (pool[r] = (pool[r] || 0) - c) < 0).map(([r]) => r);
+    const hel = !short.length && cubeFor('Hel', 1, pool, gpool, steps);
+    const fresh = i.nt && Date.now() - i.nt < 2 * 864e5;
+    return { i, n: i.n, ok: !short.length && hel, short, steps, fresh };
+  });
+}
 function renderFocus() {
   const has1 = n => D.items.filter(i => i.n === n);
   // goals strip
@@ -1011,6 +1043,9 @@ function renderFocus() {
     ups.push(['Chronicle', `Make ${mk.length === 1 ? mk[0] : mk.slice(0, -1).join(', ') + ' or ' + mk[mk.length - 1]}`,
       `You have the runes and ${bases.length === 1 ? 'a base that fits' : 'bases that fit'}: ${bases.map(i => `${i.b} (${where1(i)})`).join(', ')}.${bases.length < mk.length ? ` ${bases.length === 1 ? 'One base' : bases.length + ' bases'}: pick ${bases.length === 1 ? 'one' : bases.length}.` : ''}`,
       '<a href="#chronicle" data-cmake>See them</a>']); }
+  const RM = remakes(), rmOk = RM.filter(x => x.ok && !x.fresh);
+  if (rmOk.length) ups.push(['Chronicle', `Remake ${rmOk.map(x => x.n).join(' and ')} so the Chronicle records ${rmOk.length === 1 ? 'it' : 'them'}`,
+    `Made before the Chronicle existed. Clear the sockets in the cube (Hel + Town Portal scroll + the item), then socket the runes again. Steps under Make right now.`, '']);
   for (const x of REROLL) { const r = rerollInfo(x);
     if (r.runes > 0 && r.bases.length && (r.best === null || r.best < x.hi))
       ups.push(['Reroll', `Make another ${x.n} for a better ${x.key} roll`, `Best so far ${r.best ?? '?'} (range ${x.lo}-${x.hi}). Runes for ${plural(r.runes, 'more copy').replace('copys', 'copies')}; base on hand: ${r.bases.map(i => `${i.b} (${where1(i)})`).join(', ')}.`, '']); }
@@ -1020,6 +1055,21 @@ function renderFocus() {
   if (sortN) ups.push(['Stash', `Sort ${plural(sortN, 'item')} (move or ditch)`, 'Marked in the stash view with a dot; the Items list has To move / To ditch filters.', '<a href="#stash">Stash</a>']);
   $('#upnext').innerHTML = ups.slice(0, 5).map(([k, t, d, a]) => `<div class="pnl un"><span class="k">${esc(k)}</span><div><div class="t">${esc(t)}</div><div class="d">${esc(d)}</div></div>${a}</div>`).join('') ||
     '<div class="pnl empty">Nothing you can do from the stash right now: the bot and your play feed the goals above.</div>';
+  // make right now: new for the Chronicle (empty base on hand), remakes, then others with a base and the runes
+  const mkRow = (k, t, d, ok) => `<div class="pnl un${ok ? '' : ' short'}"><span class="k">${esc(k)}</span><div><div class="t">${esc(t)}</div><div class="d">${d}</div></div><span></span></div>`;
+  const baseTxt = n => rwBases(n).map(i => `${esc(i.b)} (${esc(where1(i))})`).join(', ');
+  const rows = [];
+  for (const n of mk) rows.push(mkRow('New', `${n} for the Chronicle`, `Base: ${baseTxt(n)}.${runeChips(n)}`, true));
+  for (const x of RM) {
+    const R1 = D.rwdb[x.n].runes;
+    const hel = R('Hel') > (need(x.n).Hel || 0) ? `Hel: have ${R('Hel')}.` : x.steps.length ? `No Hel yet: cube ${x.steps.join(', then ')}.` : `Short of a Hel (have ${R('Hel')}) and of the runes to cube one.`;
+    const head = x.fresh ? `Made ${esc(fmtTime(x.i.nt))}, but the Chronicle in the save doesn't list it yet. Check the in-game Chronicle before remaking it; it may just need a save.`
+      : `You have one (${esc(where1(x.i))}) that the Chronicle never recorded.`;
+    rows.push(mkRow('Remake', `${x.n} again for the Chronicle`, `${head}<ol><li>Cube: Hel + Town Portal scroll + the ${esc(x.i.b)}. This empties the sockets; the runes in them are lost.</li><li>Socket ${esc(R1.split(' ').join(', '))} again, in that order.</li></ol>${esc(hel)}${x.short.length ? ` Short: ${esc(x.short.join(', '))}.` : ''}${runeChips(x.n)}`, x.ok && !x.fresh));
+  }
+  const more = RWN.filter(n => canMake(n) && inChron.has(n) && !REROLL.some(x => x.n === n));
+  if (more.length) rows.push(mkRow('Also', 'Already in the Chronicle, but you could make another', more.map(n => `<b>${esc(n)}</b> (${baseTxt(n)})`).join(' · '), true));
+  $('#makenow').innerHTML = rows.join('') || '<div class="pnl empty">Nothing: no base on hand fits a runeword you have the runes for. Rerolls are below.</div>';
   // rerolls
   $('#rerolls').innerHTML = REROLL.map(x => { const r = rerollInfo(x), top = r.best !== null && r.best >= x.hi;
     return `<div class="pnl rr${top ? ' top' : ''}"><div class="t">${esc(x.n)}</div><div class="v">${r.best ?? '–'}<small> / ${x.hi} ${esc(x.key)}</small></div>
