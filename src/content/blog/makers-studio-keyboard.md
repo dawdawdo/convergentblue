@@ -131,9 +131,8 @@ Every material went through a lot of versions. Here's roughly how each one evolv
   <figcaption>Forest moss. It started as bark, became big flecks, and ended up as finer, grayer flecks.</figcaption>
 </figure>
 
-Getting the sizes right was its own grind. YuZu scales artwork differently depending on the key's shape, so I spent a few long days printing calibration patterns on screen until I had a formula for every key size. I eventually wrote that up as a guide for the YuZu community, since I couldn't find one anywhere. It's hard to understate how boring and time-consuming this part was. For the sake of keeping this interesting, that's all I'll say.
+Getting the sizes right was its own grind. YuZu scales artwork differently depending on the key's shape, so I spent a few long days printing calibration patterns on screen until I had a formula for every key size. I eventually wrote that up as a guide for the YuZu community, since I couldn't find one anywhere. It was absolutely grueling, and for the sake of keeping this interesting, that's all I'll say.
 
-<!-- Would a montage image of the test patterns help to drive this point home? -->
 
 The most interesting failure was Hearthstone, the stone texture on the navigation keys. Stone has pits and pores scattered across it. The first versions had pores bumping into each other and into the key labels, so I changed the code to spread them out as evenly as possible.
 
@@ -154,12 +153,26 @@ It turns out "spread out as evenly as possible" is almost exactly the definition
 
 The hairline cracks that used to run through the stone were cut too. That one wasn't data at all. My wife told me they weren't working, and she was right.
 
-<!-- Claude draft (suede paragraph) - from worklog 7/11, the Round 2 punch list, and color_contrast_methodology.md. Edit freely. -->
-Suede, on the arrow keys, was the other tough one. It was the first texture that needed two layers of strokes to look like fabric with a nap. Too bold and it looked like fur. Too mild and it disappeared. There was also a strange problem with direction: a lighter ink, even with plenty of contrast, made the suede look shiny, like light catching leather. Darker strokes read as soft and brushed. The "blend" version finally got it right.
+<!-- Claude draft (suede section) - from worklog 7/6-7/11, test print 1 photos, Texture_Generators_Reference.md, and color_contrast_methodology.md. Edit freely. -->
+Suede, on the arrow keys, was the second-hardest material after Hearthstone. My first attempts used the same trick as the icons: find a photo of real suede and trace it in Inkscape. That gave me blotches, not fabric. Adding a layer of little fiber strokes on top looked better on screen, but the first test print came back pale and splotchy, and the flame I'd put on the Up arrow nearly vanished on it.
 
 <figure>
-  <img src="/images/2026/11/makers-keyboard/evo_suede.png" alt="Suede texture evolution: sparse directional strokes, a bold version, a mild version, a blended version, and the printed arrow keys">
-  <figcaption>Suede. Directional strokes in July, then a round of bold-versus-mild tests in August before the blend won.</figcaption>
+  <img src="/images/2026/11/makers-keyboard/evo_suede_1.png" alt="Early suede attempts: two blotchy traced photos, a trace with fiber strokes, and two pale, splotchy test-print keys, one with a faint flame">
+  <figcaption>Suede, round one: tracing photos of real suede. The two keys on the right are from the first test print.</figcaption>
+</figure>
+
+In August I switched to generating the strokes in code. Too bold and it looked like fur. Too mild and it disappeared. There was also a strange problem with direction: a lighter ink, even with plenty of contrast, made the suede look shiny, like light catching leather. Darker strokes read as soft and brushed.
+
+<figure>
+  <img src="/images/2026/11/makers-keyboard/evo_suede_2.png" alt="Code-generated suede: a sparse single layer, a bold version, a mild version, and a blended version across the arrow cluster">
+  <figcaption>Round two: strokes generated in code, then a bold-versus-mild test across the whole arrow cluster.</figcaption>
+</figure>
+
+What finally worked is the only texture on the board built from two separate SVGs in two different colors, stacked on the same key: one set of darker strokes and one slightly lighter. Together they read as a nap that catches the light a little differently from spot to spot, which is what real suede does.
+
+<figure>
+  <img src="/images/2026/11/makers-keyboard/evo_suede_3.png" alt="The two suede layers, a darker and a lighter set of strokes, shown separately, combined, and printed">
+  <figcaption>The final suede: two layers, two inks, one key.</figcaption>
 </figure>
 
 ## Working with AI on this
@@ -205,11 +218,9 @@ I really love it. The keyboard itself was also pretty gross underneath, with cat
 </figure>
 
 <figure>
-  <img src="/images/2026/11/makers-keyboard/cats_3.jpg" alt="Two cats in the window beside the desk, one in a bed mounted to the desk and one on the sill">
+  <img src="/images/2026/11/makers-keyboard/cats_strip.jpg" alt="Three photos of two cats in a bed mounted to the desk by the window: one tabby, one black and white, and both together">
   <figcaption>The reason for the cover.</figcaption>
 </figure>
-
-<!-- cats_1.jpg and cats_2.jpg (each cat solo in the desk bed) are also available - could pair them here or near "Cats who approve: 2". -->
 
 <figure>
   <img src="/images/2026/11/makers-keyboard/in_use.jpg" alt="Hands typing on the finished keyboard">
@@ -234,5 +245,8 @@ YuZu lets you publish a design as a "Creation" that anyone can order. I submitte
 
 As for what's next, I've been using a Lofree Flow 2 at coffee shops and at work, and I can already feel it calling. But that'll be another project. Probably. : )
 
-<!-- A photo of the Lofree would be good here? Maybe a stock image?-->
+<figure>
+  <img src="/images/2026/11/makers-keyboard/lofree.jpg" alt="A Lofree Flow 2 low-profile keyboard with gray keycaps and a silver frame">
+  <figcaption>Next victim?</figcaption>
+</figure>
 
