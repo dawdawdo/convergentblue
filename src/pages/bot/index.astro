@@ -673,7 +673,7 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
     </div>
     <div class="ctl">
       <div class="seg" id="tasks" aria-label="What to run">
-        <button data-t="lk">Lower Kurast</button><button data-t="meph">Mephisto</button><button data-t="andy">Andariel</button><button data-t="tunnels">Ancient Tunnels</button><button data-t="pit" title="Route still being built: runs Lower Kurast until it's ready">The Pit</button>
+        <button data-t="lk">Lower Kurast</button><button data-t="meph">Mephisto</button><button data-t="andy">Andariel</button><button data-t="countess" title="Blizzaga, Tower Cellar 5: Terror keys and runes. Keep Cold Rupture in her inventory">Countess</button><button data-t="tunnels">Ancient Tunnels</button><button data-t="pit" title="Route still being built: runs Lower Kurast until it's ready">The Pit</button>
       </div>
       <div class="btns">
         <button class="btn go" id="start">Start</button>
@@ -1510,7 +1510,7 @@ renderFresh(); renderNews(); renderLedger(); renderCube(); initCubeFolds(); rend
   let last = null;
   let owner = false;
   const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const TASK_NAME = { meph: 'Mephisto', andy: 'Andariel', lk: 'Lower Kurast', tunnels: 'Ancient Tunnels', pit: 'The Pit', 'lk,meph': 'LK + Meph', 'lk+meph': 'LK + Meph' };  // the combo: old runs only
+  const TASK_NAME = { meph: 'Mephisto', andy: 'Andariel', countess: 'Countess', lk: 'Lower Kurast', tunnels: 'Ancient Tunnels', pit: 'The Pit', 'lk,meph': 'LK + Meph', 'lk+meph': 'LK + Meph' };  // the combo: old runs only
   const ago = (ms) => {
     const s = Math.max(0, Math.round(ms / 1000));
     if (s < 90) return `${s} s`;
@@ -1640,7 +1640,7 @@ renderFresh(); renderNews(); renderLedger(); renderCube(); initCubeFolds(); rend
       const t = rows[r.task || '?'] ||= { task: r.task || '?', runs: 0, ok: 0, miss: 0, chicken: 0, died: 0, fail: 0, secs: 0, chests: 0 };
       t.runs++; t.secs += Number(r.duration) || 0; t.chests += Number(r.chests) || 0;
       const res = r.result;
-      // miss: the run went fine but the boss wasn't killed (Andariel: ok = a kill)
+      // miss: the run went fine but the boss wasn't killed (Andariel, Countess: ok = a kill)
       if (res === 'ok' || res === 'miss' || res === 'chicken' || res === 'died') t[res]++; else t.fail++;
     }
     const mmss = (s) => { const x = Math.round(s); return `${Math.floor(x / 60)}:${String(x % 60).padStart(2, "0")}`; };
