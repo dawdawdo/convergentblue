@@ -612,7 +612,6 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
 
 <div class="amain">
 <section id="v-plan" hidden>
-  <div id="news"></div>
   <h2 class="first">Goals <small>the big ones, in order</small></h2>
   <div class="gstrip" id="gstrip"></div>
   <h2>Up next <small>a few things you can do right now</small></h2>
@@ -638,6 +637,7 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
 </section>
 
 <section id="v-stash" hidden>
+  <div id="news"></div>
   <details class="pnl fold" id="runefold"><summary>Runes <span id="runesum"></span></summary><div class="runegrid" id="runegrid" style="padding:4px 16px 16px"></div></details>
   <details class="pnl fold" id="matfold" style="margin-top:12px"><summary>Gems and endgame materials <span id="matsum"></span></summary><div class="ledger2" id="ledger2"></div></details>
   <h2>Stash view <small id="gsub"></small></h2>
@@ -744,9 +744,15 @@ const CHARS = D.chars || [];
 const MULES = CHARS.filter(c => c.lv <= 1).map(c => c.n);
 const PLAYERS = CHARS.filter(c => c.lv > 1).sort((a, b) => b.lv - a.lv);
 const CH = D.chron || { u: [0, 1], s: [0, 1], rw: [], rwn: 99, mug: [], msg: [] };
-// What's new since this viewer's last "Got it" (seenT): items carry `nt` (first seen, ms) and D.news logs Chronicle finds
-// and rune changes with times (d2r-bot armory/build.py; the data is rebuilt on every save change since 2026-11-27).
+// What's new since this viewer's last "Got it" (seenT): items carry `nt` (first seen, ms) and D.news logs Chronicle finds,
+// rune changes and (2026-12-01) key / organ / essence / statue changes with times (d2r-bot armory/build.py; the data
+// is rebuilt on every save change since 2026-11-27). Lives on the Stash tab since 2026-12-01 (Stephen: it's about the stash).
 // Older data without them falls back to the last build's delta.
+// endgame materials worth a line in "Since ..." (full rejuvs churn every bot run: left out)
+const MATN = { pk1: 'Key of Terror', pk2: 'Key of Hate', pk3: 'Key of Destruction', mbr: "Mephisto's Brain", dhn: "Diablo's Horn", bey: "Baal's Eye",
+  toa: 'Token of Absolution', tes: 'Essence of Suffering', ceh: 'Essence of Hatred', bet: 'Essence of Terror', fed: 'Essence of Destruction',
+  ua1: 'Talic statue', ua2: 'Korlic statue', ua3: 'Madawc statue', ua4: 'Bul-Kathos statue', ua5: 'Worusk statue',
+  xa1: 'Western shard', xa2: 'Eastern shard', xa3: 'Southern shard', xa4: 'Deep shard', xa5: 'Northern shard' };
 function computeNews() {
   if (!D.news) {
     const dl = D.delta || null;
@@ -758,10 +764,13 @@ function computeNews() {
   const runes = {};
   ev.forEach(e => Object.entries(e.runes || {}).forEach(([r, n]) => { runes[r] = (runes[r] || 0) + n; }));
   Object.keys(runes).forEach(r => { if (!runes[r]) delete runes[r]; });
+  const mats = {};
+  ev.forEach(e => Object.entries(e.mats || {}).forEach(([k, n]) => { if (MATN[k]) mats[k] = (mats[k] || 0) + n; }));
+  Object.keys(mats).forEach(k => { if (!mats[k]) delete mats[k]; });
   const cat = k => [...new Set(ev.flatMap(e => e[k] || []))];
   const times = [...items.map(ix => D.items[ix].nt), ...ev.map(e => e.t)];
   if (!times.length) return [null, new Set()];
-  return [{ since: seen || Math.min(...times), items, runes, u: cat('u'), s: cat('s'), rw: cat('rw') }, new Set(items)];
+  return [{ since: seen || Math.min(...times), items, runes, mats, u: cat('u'), s: cat('s'), rw: cat('rw') }, new Set(items)];
 }
 let [DL, NEW] = computeNews();
 const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
@@ -1083,9 +1092,11 @@ function renderNews() {
   const cu = DL.u.length, cs = DL.s.length, cr = DL.rw.length;
   if (cu + cs + cr) parts.push(`<div class="row"><b>Chronicle</b> ${[...DL.u.map(n => `<span class="q-Unique nm">${esc(n)}</span>`), ...DL.s.map(n => `<span class="q-Set nm">${esc(n)}</span>`), ...DL.rw.map(n => `<span class="q-RW nm">${esc(n)}</span>`)].join(' · ')}</div>`);
   const ni = DL.items.map(ix => D.items[ix]).filter(Boolean);
-  if (ni.length) parts.push(`<div class="row"><b>New items</b> ${ni.slice(0, 10).map(i => `<span class="q-${qkey(i)} nm">${esc(i.n)}</span> <span class="small">(${esc(place(i).grp)})</span>`).join(' · ')}${ni.length > 10 ? ` · <a href="#stash" data-shownew>+${ni.length - 10} more</a>` : ''} · <a href="#stash" data-shownew>see in Stash</a></div>`);
+  if (ni.length) parts.push(`<div class="row"><b>New items</b> ${ni.slice(0, 10).map(i => `<span class="q-${qkey(i)} nm">${esc(i.n)}</span> <span class="small">(${esc(place(i).grp)})</span>`).join(' · ')}${ni.length > 10 ? ` · <a href="#stash" data-shownew>+${ni.length - 10} more</a>` : ''} · <a href="#stash" data-shownew>show only these</a></div>`);
   const rs = Object.entries(DL.runes || {}).sort((a, b) => RUNES.indexOf(b[0]) - RUNES.indexOf(a[0]));
   if (rs.length) parts.push(`<div class="row"><b>Runes</b> ${rs.map(([r, n]) => `${n > 0 ? '+' : '−'}${Math.abs(n)} ${esc(r)}`).join(' · ')}</div>`);
+  const ms = Object.keys(MATN).filter(k => (DL.mats || {})[k]);
+  if (ms.length) parts.push(`<div class="row"><b>Keys etc.</b> ${ms.map(k => `${DL.mats[k] > 0 ? '+' : '−'}${Math.abs(DL.mats[k])} ${esc(MATN[k])}`).join(' · ')}</div>`);
   if (!parts.length) { el.innerHTML = ''; return; }
   el.innerHTML = `<div class="pnl news"><h3><span class="tag t-new"><i></i></span>Since ${esc(fmtTime(DL.since))}</h3>${parts.join('')}<button class="dismiss" id="dismiss">Got it</button></div>`;
 }
