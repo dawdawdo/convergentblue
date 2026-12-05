@@ -94,6 +94,8 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
 .armory .chip small{font-size:13px;color:var(--faint)}
 .armory .chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .armory .chip[aria-pressed="true"] small{color:inherit;opacity:.75}
+.armory .csel{min-height:36px;padding:5px 10px;border-radius:99px;border:1px solid var(--line2);background:var(--panel);cursor:pointer;font-size:15px;max-width:100%}
+.armory .csel.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
 .armory .seg{display:inline-flex;border:1px solid var(--line2);border-radius:99px;background:var(--panel);padding:3px;gap:2px;flex-wrap:wrap}
 .armory .seg button{border:0;background:none;border-radius:99px;padding:6px 14px;min-height:32px;cursor:pointer;font-size:15px;color:var(--mute);white-space:nowrap}
 .armory .seg button b{font-weight:700;color:var(--fg)}
@@ -1136,6 +1138,24 @@ const canMake = n => !!D.rwdb[n] && !gap(n) && rwBases(n).length > 0;
 const cid = (k, n) => 'cx-' + k + '-' + n.replace(/\W/g, '');
 const CSLOTS = ['Helms', 'Body armor', 'Shields', 'Gloves', 'Boots', 'Belts', 'Amulets', 'Rings', 'Charms', 'Jewels', 'Weapons', 'Other'];
 Object.assign(state, { ctab: store.get('ctab', 'u'), hideGot: store.get('hideGot', false), onlyMake: store.get('onlyMake', false), cview: store.get('cview', 'compact') });
+// Runeword filters (Stephen 2026-12-04: "I have a 3 socket helm, so I'd like to see what recipes I haven't done yet with a
+// 3 socket helm"): base, socket count, rune. A base takes every runeword whose types include its own type or a parent of
+// it (D2R itemtypes.txt Equiv chain, read 12-04: a sword also takes melee-weapon and any-weapon runewords, a paladin
+// shield any-shield ones). Runes.txt exclusions (etype) aren't in rwdb, so a rare runeword may still list a base it skips.
+const RWBASE = [['Armor', [['helm', 'Helm / circlet', ['helm']], ['tors', 'Body armor', ['tors']], ['shie', 'Shield', ['shld']],
+    ['ashd', 'Paladin shield', ['ashd', 'pala', 'shld']], ['head', 'Necromancer head', ['head', 'shld']], ['grim', 'Grimoire', ['grim', 'shld']]]],
+  ['Weapons', [['swor', 'Sword', ['swor', 'mele', 'weap']], ['axe', 'Axe', ['axe', 'mele', 'weap']], ['mace', 'Mace', ['mace', 'mele', 'weap']],
+    ['hamm', 'Hammer', ['hamm', 'mele', 'weap']], ['club', 'Club', ['club', 'mele', 'weap']], ['scep', 'Scepter', ['scep', 'mele', 'weap']],
+    ['pole', 'Polearm', ['pole', 'mele', 'weap']], ['spea', 'Spear / javelin', ['spea', 'mele', 'weap']], ['staf', 'Staff', ['staf', 'mele', 'weap']],
+    ['wand', 'Wand', ['wand', 'mele', 'weap']], ['knif', 'Dagger', ['knif', 'mele', 'weap']], ['h2h', 'Claw', ['h2h', 'mele', 'weap']],
+    ['bow', 'Bow', ['miss', 'weap']], ['xbow', 'Crossbow', ['miss', 'weap']], ['orb', 'Sorceress orb', ['weap']]]]];
+const RWFIT = Object.fromEntries(RWBASE.flatMap(([, xs]) => xs.map(([k, , ts]) => [k, ts])));
+Object.assign(state, { cfbase: store.get('cfbase', ''), cfsock: store.get('cfsock', ''), cfrune: store.get('cfrune', '') });
+const rwFits = n => { const w = D.rwdb[n], rs = w.runes.split(' ');
+  return (!state.cfbase || !RWFIT[state.cfbase] || w.types.some(t => RWFIT[state.cfbase].includes(t)))
+    && (!state.cfsock || rs.length === +state.cfsock) && (!state.cfrune || rs.includes(state.cfrune)); };
+const csel = (k, label, opts) => `<select class="csel${state[k] ? ' on' : ''}" data-cs="${k}" aria-label="${label}">${opts}</select>`;
+const copt = (v, l, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(l)}</option>`;
 // full list (Stephen 2026-11-28): every unique / set item with its picture, base, level and properties
 // (d2r-bot armory/chron.py du / ds = {name: [icon, level req, [lines], base]})
 const owned = n => D.items.filter(i => i.n === n && (i.q === 'Unique' || i.q === 'Set') && !i.rw);
@@ -1162,7 +1182,10 @@ function renderChron() {
   const isRW = state.ctab === 'rw', nMake = RWN.filter(canMake).length, full = !isRW && state.cview === 'full';
   $('#cfilt').innerHTML = (isRW ? '' : `<div class="seg" id="cview" aria-label="View">${[['compact', 'Compact'], ['full', 'Full list with pictures']].map(([k, l]) => `<button data-cv="${k}" aria-pressed="${state.cview === k}">${l}</button>`).join('')}</div>`) +
     `<button class="chip" data-cf="got" aria-pressed="${state.hideGot}">Hide ${isRW ? 'recorded' : 'found'}</button>` +
-    (isRW ? `<button class="chip" data-cf="make" aria-pressed="${state.onlyMake}"><span class="bdg mk sm">Can make</span> only <small>${nMake}</small></button>` : '');
+    (isRW ? `<button class="chip" data-cf="make" aria-pressed="${state.onlyMake}"><span class="bdg mk sm">Can make</span> only <small>${nMake}</small></button>` +
+      csel('cfbase', 'Base', copt('', 'Any base', state.cfbase) + RWBASE.map(([g, xs]) => `<optgroup label="${g}">${xs.map(([k, l]) => copt(k, l, state.cfbase)).join('')}</optgroup>`).join('')) +
+      csel('cfsock', 'Sockets', copt('', 'Any sockets', state.cfsock) + [2, 3, 4, 5, 6].map(n => copt(String(n), n + ' sockets', state.cfsock)).join('')) +
+      csel('cfrune', 'Rune', copt('', 'Any rune', state.cfrune) + RUNES.map(r => copt(r, r, state.cfrune)).join('')) : '');
   let html = '', shown = 0, total = 0;
   if (!isRW) {
     const all = state.ctab === 'u'
@@ -1186,7 +1209,7 @@ function renderChron() {
     $('#clede').innerHTML = (full ? `<span class="bdg got">Found</span> and a bright left edge: in your Chronicle. Click a row for its properties. `
       : `<span class="ci got">Found</span> is in your Chronicle; <span class="ci">plain</span> is still to find. `) + `${shown === total ? plural(total, 'item') : `${shown} of ${total} shown`}.`;
   } else {
-    const L = RWN.filter(n => !(state.hideGot && inChron.has(n)) && !(state.onlyMake && !canMake(n)) &&
+    const L = RWN.filter(n => !(state.hideGot && inChron.has(n)) && !(state.onlyMake && !canMake(n)) && rwFits(n) &&
       (!cq.length || hit(n + ' ' + D.rwdb[n].runes + ' ' + D.rwdb[n].mods.join(' ') + ' ' + D.rwdb[n].types.map(t => TY[t] || t).join(' '))));
     const rank = n => (canMake(n) && !inChron.has(n) ? 0 : !inChron.has(n) ? 1 : 2);
     L.sort((a, b) => rank(a) - rank(b) || (WANT[b] ? 1 : 0) - (WANT[a] ? 1 : 0) || gap(a) - gap(b) || topRune(a) - topRune(b) || a.localeCompare(b));
@@ -1475,6 +1498,8 @@ document.addEventListener('click', e => {
   else if (t.matches('.it') && !getSelection().toString()) { t.classList.toggle('open'); t.setAttribute('aria-expanded', t.classList.contains('open')); }
 });
 document.addEventListener('change', e => {
+  const sel = e.target.closest('#cfilt select[data-cs]');
+  if (sel) { state[sel.dataset.cs] = sel.value; store.set(sel.dataset.cs, sel.value); renderChron(); return; }
   const cb = e.target.closest('.step input[data-k]'); if (!cb || !isOwner()) return;
   const t = store.get('ticks', {}); t[cb.dataset.k] = cb.checked; store.set('ticks', t); renderPlan(); IDX = null;
 });
