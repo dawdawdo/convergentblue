@@ -516,6 +516,7 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
 .armory .hz-tabs button[aria-selected="true"]{color:var(--gold);background:var(--gold-ink);box-shadow:inset 0 -3px 0 var(--gold)}
 .armory .hz-tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
 .armory .hz-panel{padding:6px 14px 0}
+.armory .hz-actall{margin:6px 0 2px 44px}
 .armory .hz-key,.armory .hz-row{display:grid;grid-template-columns:34px minmax(0,1fr) 64px minmax(110px,220px) 56px;gap:10px;align-items:center}
 .armory .hz-key{font-size:13px;color:var(--faint);padding:6px 0 4px}
 .armory .hz-key span:first-child{grid-column:1/3;padding-left:44px}
@@ -796,6 +797,7 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
       </div>
       {HZ.route.map((a, i) => (
         <div class="hz-panel" role="tabpanel" id={`hz-act${a.act}`} aria-labelledby={`hz-tab${a.act}`} hidden={i !== 0}>
+          <button class="chip hz-actall" aria-pressed="false">Clear all of Act {['I', 'II', 'III', 'IV', 'V'][a.act - 1]}</button>
           <div class="hz-key" aria-hidden="true"><span>Herald zone</span><span>Monsters</span><span>Next Herald’s tier</span><span>Tier 5 here</span></div>
           <ol class="hz-line">
             {a.stops.map((s, j) => (
@@ -920,6 +922,10 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
       document.getElementById('hz-reach').textContent = now[5] >= 0.5 ? `already ${now[5] >= 0.9995 ? 'at' : 'probably at'} tier 5 this game`
         : r50 ? (r50 === r90 ? `at least 90% sure of tier 5 after ${r50}` : `more likely than not at tier 5 after ${r50}${r90 ? `, and 90% sure after ${r90}` : ''}`) : 'unlikely to reach tier 5 with the stops left';
       for (const a in actT5) { const el = document.getElementById('hz-tabt5-' + a); if (el) el.textContent = actT5[a] >= 0.05 ? `${actT5[a].toFixed(0)} T5 left` : ''; }
+      for (const p of document.querySelectorAll('.hz-panel')) {
+        const all = [...p.querySelectorAll('.hz-stop')].every(isDone), b = p.querySelector('.hz-actall'), act = b.textContent.split(' ').pop();
+        b.textContent = `${all ? 'Unclear' : 'Clear all of'} Act ${act}`; b.setAttribute('aria-pressed', String(all));
+      }
       slog();
     }
     function slog() {
@@ -936,6 +942,15 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
     document.addEventListener('click', e => {
       const d = e.target.closest('.hz-dot'), stop = e.target.closest('.hz-stop');
       if (d) { const id = stop.dataset.id; if (id in G.done) delete G.done[id]; else G.done[id] = null; save(); run(); return; }
+      const aa = e.target.closest('.hz-actall');
+      if (aa) {
+        const ids = [...aa.closest('.hz-panel').querySelectorAll('.hz-stop')].map(x => x.dataset.id);
+        if (ids.every(id => id in G.done)) {
+          if (ids.some(id => G.done[id] !== null) && !confirm('Unclear the whole act? Its Herald counts are lost (Sunders stay in the log).')) return;
+          ids.forEach(id => delete G.done[id]);
+        } else ids.forEach(id => { if (!(id in G.done)) G.done[id] = null; });
+        save(); run(); return;
+      }
       const pm = e.target.closest('.hz-plus, .hz-minus');
       if (pm) { const id = stop.dataset.id, k = G.done[id]; G.done[id] = pm.classList.contains('hz-plus') ? (k === null ? 1 : k + 1) : (k === null || k === 0 ? 0 : k - 1); save(); run(); return; }
       const rm = e.target.closest('#hz-slist button');
