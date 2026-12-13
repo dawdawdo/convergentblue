@@ -1,0 +1,870 @@
+{
+ "source": "desecratedzones.json, levels.txt, strings/levels.json (game data); monster counts: Pavke's Herald guide",
+ "acts": [
+  {
+   "act": 1,
+   "zones": [
+    {
+     "id": "Act1-BurialGrounds",
+     "name": "Burial Grounds, Crypt and Mausoleum",
+     "herald": [
+      {
+       "id": "Act1-BurialGrounds",
+       "areas": [
+        "Burial Grounds",
+        "Crypt",
+        "Mausoleum"
+       ],
+       "monsters": 203,
+       "t5": 1.29
+      }
+     ],
+     "loose": []
+    },
+    {
+     "id": "Act1-Catacombs",
+     "name": "Cathedral and Catacombs",
+     "herald": [
+      {
+       "id": "Act1-Catacombs",
+       "areas": [
+        "Cathedral",
+        "Catacombs Level 1",
+        "Catacombs Level 2",
+        "Catacombs Level 3",
+        "Catacombs Level 4",
+        "Inner Cloister"
+       ],
+       "monsters": 374,
+       "t5": 1.72
+      }
+     ],
+     "loose": []
+    },
+    {
+     "id": "Act1-ColdPlains",
+     "name": "Cold Plains and Cave",
+     "herald": [
+      {
+       "id": "Act1-ColdPlains",
+       "areas": [
+        "Cold Plains"
+       ],
+       "monsters": 209,
+       "t5": 1.3
+      },
+      {
+       "id": "Act1-ColdPlains-Cave",
+       "areas": [
+        "Cave Level 1",
+        "Cave Level 2"
+       ],
+       "monsters": 181,
+       "t5": 1.21
+      }
+     ],
+     "loose": []
+    },
+    {
+     "id": "Act1-DarkWood",
+     "name": "Dark Wood and Underground Passage",
+     "herald": [
+      {
+       "id": "Act1-DarkWood",
+       "areas": [
+        "Dark Wood"
+       ],
+       "monsters": 233,
+       "t5": 1.38
+      },
+      {
+       "id": "Act1-DarkWood-Cave",
+       "areas": [
+        "Underground Passage Level 1",
+        "Underground Passage Level 2"
+       ],
+       "monsters": 255,
+       "t5": 1.44
+      }
+     ],
+     "loose": []
+    },
+    {
+     "id": "Act1-BloodMoor",
+     "name": "Blood Moor and Den of Evil",
+     "herald": [
+      {
+       "id": "Act1-BloodMoor",
+       "areas": [
+        "Blood Moor"
+       ],
+       "monsters": 113,
+       "t5": 0.93
+      },
+      {
+       "id": "Act1-BloodMoor-Cave",
+       "areas": [
+        "Den of Evil"
+       ],
+       "monsters": 67,
+       "t5": 0.65
+      }
+     ],
+     "loose": []
+    },
+    {
+     "id": "Act1-Jail",
+     "name": "Barracks and Jail",
+     "herald": [
+      {
+       "id": "Act1-Barracks",
+       "areas": [
+        "Barracks"
+       ],
+       "monsters": 102,
+       "t5": 0.87
+      },
+      {
+       "id": "Act1-Jail",
+       "areas": [
+        "Jail Level 1",
+        "Jail Level 2",
+        "Jail Level 3"
+       ],
+       "monsters": 252,
+       "t5": 1.43
+      }
+     ],
+     "loose": []
+    },
+    {
+     "id": "Act1-MooMooFarm",
+     "name": "The Secret Cow Level",
+     "herald": [
+      {
+       "id": "Act1-MooMooFarm",
+       "areas": [
+        "The Secret Cow Level"
+       ],
+       "monsters": 501,
+       "t5": 1.94
+      }
+     ],
+     "loose": []
+    },
+    {
+     "id": "Act1-Tristram",
+     "name": "Tristram",
+     "herald": [
+      {
+       "id": "Act1-Tristram",
+       "areas": [
+        "Stony Field",
+        "Tristram"
+       ],
+       "monsters": 229,
+       "t5": 1.37
+      }
+     ],
+     "loose": []
+    },
+    {
+     "id": "Act1-Tower",
+     "name": "Black Marsh and Forgotten Tower",
+     "herald": [
+      {
+       "id": "Act1-Tower-Wilderness",
+       "areas": [
+        "Black Marsh"
+       ],
+       "monsters": 199,
+       "t5": 1.27
+      },
+      {
+       "id": "Act1-Tower-Cave",
+       "areas": [
+        "Hole Level 1",
+        "Hole Level 2"
+       ],
+       "monsters": 178,
+       "t5": 1.2
+      },
+      {
+       "id": "Act1-Tower",
+       "areas": [
+        "Tower Cellar Level 1",
+        "Tower Cellar Level 2",
+        "Tower Cellar Level 3",
+        "Tower Cellar Level 4",
+        "Tower Cellar Level 5"
+       ],
+       "monsters": 260,
+       "t5": 1.45
+      }
+     ],
+     "loose": [
+      "Forgotten Tower"
+     ]
+    },
+    {
+     "id": "Act1-Monastery",
+     "name": "Tamoe Highland and Pit",
+     "herald": [
+      {
+       "id": "Act1-Monastery-Wilderness",
+       "areas": [
+        "Tamoe Highland",
+        "Outer Cloister",
+        "Monastery Gate"
+       ],
+       "monsters": 278,
+       "t5": 1.5
+      },
+      {
+       "id": "Act1-Monastery-Cave",
+       "areas": [
+        "Pit Level 1",
+        "Pit Level 2"
+       ],
+       "monsters": 223,
+       "t5": 1.35
+      }
+     ],
+     "loose": []
+    }
+   ]
+  },
+  {
+   "act": 2,
+   "zones": [
+    {
+     "id": "Act2-Sewers",
+     "name": "Lut Gholein Sewers",
+     "herald": [
+      {
+       "id": "Act2-Sewers",
+       "areas": [
+        "Sewers Level 1",
+        "Sewers Level 2",
+        "Sewers Level 3"
+       ],
+       "monsters": 315,
+       "t5": 1.59
+      }
+     ],
+     "loose": []
+    },
+    {
+     "id": "Act2-RockyWaste",
+     "name": "Rocky Waste and Stony Tomb",
+     "herald": [
+      {
+       "id": "Act2-RockyWaste",
+       "areas": [
+        "Rocky Waste"
+       ],
+       "monsters": 152,
+       "t5": 1.1
+      },
+      {
+       "id": "Act2-RockyWaste-Tomb",
+       "areas": [
+        "Stony Tomb Level 1",
+        "Stony Tomb Level 2"
+       ],
+       "monsters": 115,
+       "t5": 0.94
+      }
+     ],
+     "loose": []
+    },
+    {
+     "id": "Act2-DryHills",
+     "name": "Dry Hills and Halls of the Dead",
+     "herald": [
+      {
+       "id": "Act2-DryHills",
+       "areas": [
+        "Dry Hills"
+       ],
+       "monsters": 147,
+       "t5": 1.08
+      },
+      {
+       "id": "Act2-DryHills-Tomb",
+       "areas": [
+        "Halls of the Dead Level 1",
+        "Halls of the Dead Level 2",
+        "Halls of the Dead Level 3"
+       ],
+       "monsters": 352,
+       "t5": 1.67
+      }
+     ],
+     "loose": []
+    },
+    {
+     "id": "Act2-FarOasis",
+     "name": "Far Oasis and Maggot Lair",
+     "herald": [
+      {
+       "id": "Act2-FarOasis",
+       "areas": [
+        "Far Oasis"
+       ],
+       "monsters": 200,
+       "t5": 1.28
+      },
+      {
+       "id": "Act2-FarOasis-LairA",
+       "areas": [
+        "Maggot Lair Level 1"
+       ],
+       "monsters": 129,
+       "t5": 1.0
+      },
+      {
+       "id": "Act2-FarOasis-LairB",
+       "areas": [
+        "Maggot Lair Level 2"
+       ],
+       "monsters": 98,
+       "t5": 0.85
+      },
+      {
+       "id": "Act2-FarOasis-LairC",
+       "areas": [
+        "Maggot Lair Level 3"
+       ],
+       "monsters": 83,
+       "t5": 0.76
+      }
+     ],
+     "loose": []
+    },
+    {
+     "id": "Act2-LostCity",
+     "name": "Lost City, Valley of Snakes, Claw Viper Temple and Ancient Tunnels",
+     "herald": [
+      {
+       "id": "Act2-LostCity",
+       "areas": [
+        "Lost City"
+       ],
+       "monsters": 168,
+       "t5": 1.16
+      },
+      {
+       "id": "Act2-LostCity-Tomb",
+       "areas": [
+        "Claw Viper Temple Level 1",
+        "Claw Viper Temple Level 2"
+       ],
+       "monsters": 221,
+       "t5": 1.34
+      },
+      {
+       "id": "Act2-LostCity-Sewer",
+       "areas": [
+        "Ancient Tunnels"
+       ],
+       "monsters": 106,
+       "t5": 0.89
+      }
+     ],
+     "loose": [
+      "Valley of Snakes"
+     ]
+    },
+    {
+     "id": "Act2-TalRashas",
+     "name": "Canyon of the Magi and Tal Rasha's Tombs",
+     "herald": [
+      {
+       "id": "Act2-TalRashas",
+       "areas": [
+        "Canyon of the Magi"
+       ],
+       "monsters": 182,
+       "t5": 1.21
+      },
+      {
+       "id": "Act2-TalRashas-Tomb",
+       "areas": [
+        "Each of the 7 Tal Rasha's Tombs (one counter per tomb)"
+       ],
+       "monsters": "124–390",
+       "t5": "0.98–1.75",
+       "note": "Five small tombs (about 124 monsters), one big (about 270) and the real one with Duriel (about 390)."
+      }
+     ],
+     "loose": [
+      "Tal Rasha's Chamber"
+     ]
+    },
+    {
+     "id": "Act2-ArcaneSanctuary",
+     "name": "Arcane Sanctuary, Harem and Palace Cellar",
+     "herald": [
+      {
+       "id": "Act2-ArcaneSanctuary",
+       "areas": [
+        "Arcane Sanctuary"
+       ],
+       "monsters": 469,
+       "t5": 1.89
+      },
+      {
+       "id": "Act2-ArcaneSanctuary-Harem",
+       "areas": [
+        "Harem Level 2"
+       ],
+       "monsters": 84,
+       "t5": 0.77
+      },
+      {
+       "id": "Act2-ArcaneSanctuary-Basement",
+       "areas": [
+        "Palace Cellar Level 1",
+        "Palace Cellar Level 2",
+        "Palace Cellar Level 3"
+       ],
+       "monsters": 247,
+       "t5": 1.42
+      }
+     ],
+     "loose": [
+      "Harem Level 1"
+     ]
+    }
+   ]
+  },
+  {
+   "act": 3,
+   "zones": [
+    {
+     "id": "Act3-SpiderForest",
+     "name": "Spider Forest and Spider Cavern",
+     "herald": [
+      {
+       "id": "Act3-SpiderForest",
+       "areas": [
+        "Spider Forest"
+       ],
+       "monsters": 341,
+       "t5": 1.65
+      },
+      {
+       "id": "Act3-SpiderForest-Cave1",
+       "areas": [
+        "Arachnid Lair"
+       ],
+       "monsters": 63,
+       "t5": 0.63
+      },
+      {
+       "id": "Act3-SpiderForest-Cave2",
+       "areas": [
+        "Spider Cavern"
+       ],
+       "monsters": 61,
+       "t5": 0.61
+      }
+     ],
+     "loose": []
+    },
+    {
+     "id": "Act3-GreatMarsh",
+     "name": "Great Marsh",
+     "herald": [
+      {
+       "id": "Act3-GreatMarsh",
+       "areas": [
+        "Great Marsh"
+       ],
+       "monsters": 326,
+       "t5": 1.61
+      }
+     ],
+     "loose": []
+    },
+    {
+     "id": "Act3-FlayerJungle",
+     "name": "Flayer Jungle and Flayer Dungeon",
+     "herald": [
+      {
+       "id": "Act3-FlayerJungle",
+       "areas": [
+        "Flayer Jungle"
+       ],
+       "monsters": 475,
+       "t5": 1.91
+      },
+      {
+       "id": "Act3-FlayerJungle-Dungeon2",
+       "areas": [
+        "Flayer Dungeon Level 1",
+        "Flayer Dungeon Level 2",
+        "Flayer Dungeon Level 3"
+       ],
+       "monsters": 212,
+       "t5": 1.31
+      },
+      {
+       "id": "Act3-FlayerJungle-Dungeon1",
+       "areas": [
+        "Swampy Pit Level 1",
+        "Swampy Pit Level 2",
+        "Swampy Pit Level 3"
+       ],
+       "monsters": 187,
+       "t5": 1.23
+      }
+     ],
+     "loose": []
+    },
+    {
+     "id": "Act3-Kurast",
+     "name": "Kurast: Lower, Bazaar, Upper, Causeway, Sewers and Temples",
+     "herald": [
+      {
+       "id": "Act3-Kurast2",
+       "areas": [
+        "Kurast Bazaar"
+       ],
+       "monsters": 148,
+       "t5": 1.09
+      },
+      {
+       "id": "Act3-Kurast1",
+       "areas": [
+        "Lower Kurast"
+       ],
+       "monsters": 115,
+       "t5": 0.94
+      },
+      {
+       "id": "Act3-Kurast3",
+       "areas": [
+        "Upper Kurast",
+        "Kurast Causeway"
+       ],
+       "monsters": 135,
+       "t5": 1.03
+      },
+      {
+       "id": "Act3-KurastSewer",
+       "areas": [
+        "Sewers Level 1",
+        "Sewers Level 2"
+       ],
+       "monsters": 188,
+       "t5": 1.24
+      },
+      {
+       "id": "Act3-KurastTemple",
+       "areas": [
+        "Ruined Temple",
+        "Disused Fane",
+        "Forgotten Reliquary",
+        "Forgotten Temple",
+        "Ruined Fane",
+        "Disused Reliquary"
+       ],
+       "monsters": 170,
+       "t5": 1.17
+      }
+     ],
+     "loose": []
+    },
+    {
+     "id": "Act3-Travincal",
+     "name": "Travincal",
+     "herald": [
+      {
+       "id": "Act3-Travincal",
+       "areas": [
+        "Travincal"
+       ],
+       "monsters": 110,
+       "t5": 0.91
+      }
+     ],
+     "loose": []
+    },
+    {
+     "id": "Act3-DuranceOfHate",
+     "name": "Durance of Hate",
+     "herald": [
+      {
+       "id": "Act3-DuranceOfHate",
+       "areas": [
+        "Durance of Hate Level 1",
+        "Durance of Hate Level 2",
+        "Durance of Hate Level 3"
+       ],
+       "monsters": 409,
+       "t5": 1.79
+      }
+     ],
+     "loose": []
+    }
+   ]
+  },
+  {
+   "act": 4,
+   "zones": [
+    {
+     "id": "Act4_OuterSteppes",
+     "name": "Outer Steppes and Plains of Despair",
+     "herald": [
+      {
+       "id": "Act4_OuterSteppes1",
+       "areas": [
+        "Outer Steppes"
+       ],
+       "monsters": 187,
+       "t5": 1.23
+      },
+      {
+       "id": "Act4_OuterSteppes2",
+       "areas": [
+        "Plains of Despair"
+       ],
+       "monsters": 193,
+       "t5": 1.25
+      }
+     ],
+     "loose": []
+    },
+    {
+     "id": "Act4-RiverOfFlame",
+     "name": "City of the Damned and River of Flame",
+     "herald": [
+      {
+       "id": "Act4-RiverOfFlame1",
+       "areas": [
+        "City of the Damned"
+       ],
+       "monsters": 211,
+       "t5": 1.31
+      },
+      {
+       "id": "Act4-RiverOfFlame2",
+       "areas": [
+        "River of Flame"
+       ],
+       "monsters": 231,
+       "t5": 1.37
+      }
+     ],
+     "loose": []
+    },
+    {
+     "id": "Act4-ChaosSanctuary",
+     "name": "Chaos Sanctuary",
+     "herald": [
+      {
+       "id": "Act4-ChaosSanctuary",
+       "areas": [
+        "The Chaos Sanctuary"
+       ],
+       "monsters": 189,
+       "t5": 1.24
+      }
+     ],
+     "loose": []
+    }
+   ]
+  },
+  {
+   "act": 5,
+   "zones": [
+    {
+     "id": "Act5-BloodyFoothils",
+     "name": "Bloody Foothills, Frigid Highlands and Abaddon",
+     "herald": [
+      {
+       "id": "Act5-BloodyFoothils1",
+       "areas": [
+        "Bloody Foothills"
+       ],
+       "monsters": 488,
+       "t5": 1.93
+      },
+      {
+       "id": "Act5-BloodyFoothils2",
+       "areas": [
+        "Frigid Highlands"
+       ],
+       "monsters": 339,
+       "t5": 1.64
+      },
+      {
+       "id": "Act5-BloodyFoothils3",
+       "areas": [
+        "Abaddon"
+       ],
+       "monsters": 117,
+       "t5": 0.95
+      }
+     ],
+     "loose": []
+    },
+    {
+     "id": "Act5-ArreatPlateau",
+     "name": "Arreat Plateau and Pit of Acheron",
+     "herald": [
+      {
+       "id": "Act5-ArreatPlateau1",
+       "areas": [
+        "Arreat Plateau"
+       ],
+       "monsters": 277,
+       "t5": 1.5
+      },
+      {
+       "id": "Act5-ArreatPlateau2",
+       "areas": [
+        "Pit of Acheron"
+       ],
+       "monsters": 87,
+       "t5": 0.78
+      }
+     ],
+     "loose": []
+    },
+    {
+     "id": "Act5-CrystallinePassage",
+     "name": "Crystalline Passage and Frozen River",
+     "herald": [
+      {
+       "id": "Act5-CrystallinePassage1",
+       "areas": [
+        "Crystalline Passage"
+       ],
+       "monsters": 146,
+       "t5": 1.08
+      },
+      {
+       "id": "Act5-CrystallinePassage2",
+       "areas": [
+        "Frozen River"
+       ],
+       "monsters": 203,
+       "t5": 1.29
+      }
+     ],
+     "loose": []
+    },
+    {
+     "id": "Act5-Halls",
+     "name": "Nihlathak's Temple and Halls",
+     "herald": [
+      {
+       "id": "Act5-Halls1",
+       "areas": [
+        "Nihlathak's Temple",
+        "Halls of Anguish"
+       ],
+       "monsters": 414,
+       "t5": 1.8
+      },
+      {
+       "id": "Act5-Halls2",
+       "areas": [
+        "Halls of Pain"
+       ],
+       "monsters": 405,
+       "t5": 1.78
+      },
+      {
+       "id": "Act5-Halls3",
+       "areas": [
+        "Halls of Vaught"
+       ],
+       "monsters": 178,
+       "t5": 1.2
+      }
+     ],
+     "loose": []
+    },
+    {
+     "id": "Act5-GlacialTrail",
+     "name": "Glacial Trail and Drifter Cavern",
+     "herald": [
+      {
+       "id": "Act5-GlacialTrail",
+       "areas": [
+        "Glacial Trail",
+        "Drifter Cavern"
+       ],
+       "monsters": 233,
+       "t5": 1.38
+      }
+     ],
+     "loose": []
+    },
+    {
+     "id": "Act5-AncientsWay",
+     "name": "Ancients' Way and Icy Cellar",
+     "herald": [
+      {
+       "id": "Act5-AncientsWay",
+       "areas": [
+        "The Ancients' Way",
+        "Icy Cellar"
+       ],
+       "monsters": 281,
+       "t5": 1.51
+      }
+     ],
+     "loose": []
+    },
+    {
+     "id": "Act5-FrozenTundra",
+     "name": "Frozen Tundra and Infernal Pit",
+     "herald": [
+      {
+       "id": "Act5-FrozenTundra1",
+       "areas": [
+        "Frozen Tundra"
+       ],
+       "monsters": 374,
+       "t5": 1.72
+      },
+      {
+       "id": "Act5-FrozenTundra2",
+       "areas": [
+        "Infernal Pit"
+       ],
+       "monsters": 115,
+       "t5": 0.94
+      }
+     ],
+     "loose": []
+    },
+    {
+     "id": "Act5-WorldstoneKeep",
+     "name": "Worldstone Keep, Throne of Destruction and Worldstone Chamber",
+     "herald": [
+      {
+       "id": "Act5-WorldstoneKeep",
+       "areas": [
+        "Worldstone Keep Level 1",
+        "Worldstone Keep Level 2",
+        "Worldstone Keep Level 3",
+        "Throne of Destruction"
+       ],
+       "monsters": 580,
+       "t5": 2.07
+      }
+     ],
+     "loose": [
+      "The Worldstone Chamber"
+     ]
+    }
+   ]
+  }
+ ]
+}
