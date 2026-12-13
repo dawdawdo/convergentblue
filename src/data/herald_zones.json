@@ -1,5 +1,47 @@
 {
  "source": "desecratedzones.json, levels.txt, strings/levels.json (game data); monster counts: Pavke's Herald guide",
+ "source_url": "https://www.reddit.com/r/Diablo_2_Resurrected/wiki/pavkes-guides/how-do-heralds-work/",
+ "model": {
+  "tiers": {
+   "1": {
+    "slope": 0.04,
+    "midpoint": 56,
+    "asymptote": 10,
+    "shift": -4.6
+   },
+   "2": {
+    "slope": 0.04,
+    "midpoint": 44,
+    "asymptote": 7,
+    "shift": -3.4
+   },
+   "3": {
+    "slope": 0.04,
+    "midpoint": 44,
+    "asymptote": 7,
+    "shift": -3.4
+   },
+   "4": {
+    "slope": 0.05,
+    "midpoint": 47,
+    "asymptote": 4,
+    "shift": -1.2
+   },
+   "5": {
+    "slope": 0.08,
+    "midpoint": 42,
+    "asymptote": 2.5,
+    "shift": -0.13
+   }
+  },
+  "drop": {
+   "1": 0.009900990099009901,
+   "2": 0.009900990099009901,
+   "3": 0.014705882352941176,
+   "4": 0.014705882352941176,
+   "5": 0.0196078431372549
+  }
+ },
  "acts": [
   {
    "act": 1,
@@ -864,6 +906,779 @@
       "The Worldstone Chamber"
      ]
     }
+   ]
+  }
+ ],
+ "route": [
+  {
+   "act": 1,
+   "stops": [
+    {
+     "id": "Act1-BloodMoor",
+     "tz": "Blood Moor and Den of Evil",
+     "areas": [
+      "Blood Moor"
+     ],
+     "parts": [
+      113
+     ]
+    },
+    {
+     "id": "Act1-BloodMoor-Cave",
+     "tz": "Blood Moor and Den of Evil",
+     "areas": [
+      "Den of Evil"
+     ],
+     "parts": [
+      67
+     ]
+    },
+    {
+     "id": "Act1-ColdPlains",
+     "tz": "Cold Plains and Cave",
+     "areas": [
+      "Cold Plains"
+     ],
+     "parts": [
+      209
+     ]
+    },
+    {
+     "id": "Act1-ColdPlains-Cave",
+     "tz": "Cold Plains and Cave",
+     "areas": [
+      "Cave Level 1",
+      "Cave Level 2"
+     ],
+     "parts": [
+      181
+     ]
+    },
+    {
+     "id": "Act1-BurialGrounds",
+     "tz": "Burial Grounds, Crypt and Mausoleum",
+     "areas": [
+      "Burial Grounds",
+      "Crypt",
+      "Mausoleum"
+     ],
+     "parts": [
+      203
+     ]
+    },
+    {
+     "id": "Act1-Tristram",
+     "tz": "Tristram",
+     "areas": [
+      "Stony Field",
+      "Tristram"
+     ],
+     "parts": [
+      229
+     ]
+    },
+    {
+     "id": "Act1-DarkWood",
+     "tz": "Dark Wood and Underground Passage",
+     "areas": [
+      "Dark Wood"
+     ],
+     "parts": [
+      233
+     ]
+    },
+    {
+     "id": "Act1-DarkWood-Cave",
+     "tz": "Dark Wood and Underground Passage",
+     "areas": [
+      "Underground Passage Level 1",
+      "Underground Passage Level 2"
+     ],
+     "parts": [
+      255
+     ]
+    },
+    {
+     "id": "Act1-Tower-Wilderness",
+     "tz": "Black Marsh and Forgotten Tower",
+     "areas": [
+      "Black Marsh"
+     ],
+     "parts": [
+      199
+     ]
+    },
+    {
+     "id": "Act1-Tower-Cave",
+     "tz": "Black Marsh and Forgotten Tower",
+     "areas": [
+      "Hole Level 1",
+      "Hole Level 2"
+     ],
+     "parts": [
+      178
+     ]
+    },
+    {
+     "id": "Act1-Tower",
+     "tz": "Black Marsh and Forgotten Tower",
+     "areas": [
+      "Tower Cellar Level 1",
+      "Tower Cellar Level 2",
+      "Tower Cellar Level 3",
+      "Tower Cellar Level 4",
+      "Tower Cellar Level 5"
+     ],
+     "parts": [
+      260
+     ]
+    },
+    {
+     "id": "Act1-Monastery-Wilderness",
+     "tz": "Tamoe Highland and Pit",
+     "areas": [
+      "Tamoe Highland",
+      "Outer Cloister",
+      "Monastery Gate"
+     ],
+     "parts": [
+      278
+     ]
+    },
+    {
+     "id": "Act1-Monastery-Cave",
+     "tz": "Tamoe Highland and Pit",
+     "areas": [
+      "Pit Level 1",
+      "Pit Level 2"
+     ],
+     "parts": [
+      223
+     ]
+    },
+    {
+     "id": "Act1-Barracks",
+     "tz": "Barracks and Jail",
+     "areas": [
+      "Barracks"
+     ],
+     "parts": [
+      102
+     ]
+    },
+    {
+     "id": "Act1-Jail",
+     "tz": "Barracks and Jail",
+     "areas": [
+      "Jail Level 1",
+      "Jail Level 2",
+      "Jail Level 3"
+     ],
+     "parts": [
+      252
+     ]
+    },
+    {
+     "id": "Act1-Catacombs",
+     "tz": "Cathedral and Catacombs",
+     "areas": [
+      "Cathedral",
+      "Catacombs Level 1",
+      "Catacombs Level 2",
+      "Catacombs Level 3",
+      "Catacombs Level 4",
+      "Inner Cloister"
+     ],
+     "parts": [
+      374
+     ]
+    },
+    {
+     "id": "Act1-MooMooFarm",
+     "tz": "The Secret Cow Level",
+     "areas": [
+      "The Secret Cow Level"
+     ],
+     "parts": [
+      501
+     ]
+    }
+   ],
+   "loose": [
+    "Forgotten Tower"
+   ]
+  },
+  {
+   "act": 2,
+   "stops": [
+    {
+     "id": "Act2-Sewers",
+     "tz": "Lut Gholein Sewers",
+     "areas": [
+      "Sewers Level 1",
+      "Sewers Level 2",
+      "Sewers Level 3"
+     ],
+     "parts": [
+      315
+     ]
+    },
+    {
+     "id": "Act2-RockyWaste",
+     "tz": "Rocky Waste and Stony Tomb",
+     "areas": [
+      "Rocky Waste"
+     ],
+     "parts": [
+      152
+     ]
+    },
+    {
+     "id": "Act2-RockyWaste-Tomb",
+     "tz": "Rocky Waste and Stony Tomb",
+     "areas": [
+      "Stony Tomb Level 1",
+      "Stony Tomb Level 2"
+     ],
+     "parts": [
+      115
+     ]
+    },
+    {
+     "id": "Act2-DryHills",
+     "tz": "Dry Hills and Halls of the Dead",
+     "areas": [
+      "Dry Hills"
+     ],
+     "parts": [
+      147
+     ]
+    },
+    {
+     "id": "Act2-DryHills-Tomb",
+     "tz": "Dry Hills and Halls of the Dead",
+     "areas": [
+      "Halls of the Dead Level 1",
+      "Halls of the Dead Level 2",
+      "Halls of the Dead Level 3"
+     ],
+     "parts": [
+      352
+     ]
+    },
+    {
+     "id": "Act2-FarOasis",
+     "tz": "Far Oasis and Maggot Lair",
+     "areas": [
+      "Far Oasis"
+     ],
+     "parts": [
+      200
+     ]
+    },
+    {
+     "id": "Act2-FarOasis-LairA",
+     "tz": "Far Oasis and Maggot Lair",
+     "areas": [
+      "Maggot Lair Level 1"
+     ],
+     "parts": [
+      129
+     ]
+    },
+    {
+     "id": "Act2-FarOasis-LairB",
+     "tz": "Far Oasis and Maggot Lair",
+     "areas": [
+      "Maggot Lair Level 2"
+     ],
+     "parts": [
+      98
+     ]
+    },
+    {
+     "id": "Act2-FarOasis-LairC",
+     "tz": "Far Oasis and Maggot Lair",
+     "areas": [
+      "Maggot Lair Level 3"
+     ],
+     "parts": [
+      83
+     ]
+    },
+    {
+     "id": "Act2-LostCity",
+     "tz": "Lost City, Valley of Snakes, Claw Viper Temple and Ancient Tunnels",
+     "areas": [
+      "Lost City"
+     ],
+     "parts": [
+      168
+     ]
+    },
+    {
+     "id": "Act2-LostCity-Sewer",
+     "tz": "Lost City, Valley of Snakes, Claw Viper Temple and Ancient Tunnels",
+     "areas": [
+      "Ancient Tunnels"
+     ],
+     "parts": [
+      106
+     ]
+    },
+    {
+     "id": "Act2-LostCity-Tomb",
+     "tz": "Lost City, Valley of Snakes, Claw Viper Temple and Ancient Tunnels",
+     "areas": [
+      "Claw Viper Temple Level 1",
+      "Claw Viper Temple Level 2"
+     ],
+     "parts": [
+      221
+     ]
+    },
+    {
+     "id": "Act2-ArcaneSanctuary-Harem",
+     "tz": "Arcane Sanctuary, Harem and Palace Cellar",
+     "areas": [
+      "Harem Level 2"
+     ],
+     "parts": [
+      84
+     ]
+    },
+    {
+     "id": "Act2-ArcaneSanctuary-Basement",
+     "tz": "Arcane Sanctuary, Harem and Palace Cellar",
+     "areas": [
+      "Palace Cellar Level 1",
+      "Palace Cellar Level 2",
+      "Palace Cellar Level 3"
+     ],
+     "parts": [
+      247
+     ]
+    },
+    {
+     "id": "Act2-ArcaneSanctuary",
+     "tz": "Arcane Sanctuary, Harem and Palace Cellar",
+     "areas": [
+      "Arcane Sanctuary"
+     ],
+     "parts": [
+      469
+     ]
+    },
+    {
+     "id": "Act2-TalRashas",
+     "tz": "Canyon of the Magi and Tal Rasha's Tombs",
+     "areas": [
+      "Canyon of the Magi"
+     ],
+     "parts": [
+      182
+     ]
+    },
+    {
+     "id": "Act2-TalRashas-Tomb",
+     "tz": "Canyon of the Magi and Tal Rasha's Tombs",
+     "areas": [
+      "Each of the 7 Tal Rasha's Tombs (one counter per tomb)"
+     ],
+     "parts": [
+      124,
+      124,
+      124,
+      124,
+      124,
+      270,
+      390
+     ]
+    }
+   ],
+   "loose": [
+    "Valley of Snakes",
+    "Tal Rasha's Chamber",
+    "Harem Level 1"
+   ]
+  },
+  {
+   "act": 3,
+   "stops": [
+    {
+     "id": "Act3-SpiderForest",
+     "tz": "Spider Forest and Spider Cavern",
+     "areas": [
+      "Spider Forest"
+     ],
+     "parts": [
+      341
+     ]
+    },
+    {
+     "id": "Act3-SpiderForest-Cave1",
+     "tz": "Spider Forest and Spider Cavern",
+     "areas": [
+      "Arachnid Lair"
+     ],
+     "parts": [
+      63
+     ]
+    },
+    {
+     "id": "Act3-SpiderForest-Cave2",
+     "tz": "Spider Forest and Spider Cavern",
+     "areas": [
+      "Spider Cavern"
+     ],
+     "parts": [
+      61
+     ]
+    },
+    {
+     "id": "Act3-GreatMarsh",
+     "tz": "Great Marsh",
+     "areas": [
+      "Great Marsh"
+     ],
+     "parts": [
+      326
+     ]
+    },
+    {
+     "id": "Act3-FlayerJungle",
+     "tz": "Flayer Jungle and Flayer Dungeon",
+     "areas": [
+      "Flayer Jungle"
+     ],
+     "parts": [
+      475
+     ]
+    },
+    {
+     "id": "Act3-FlayerJungle-Dungeon1",
+     "tz": "Flayer Jungle and Flayer Dungeon",
+     "areas": [
+      "Swampy Pit Level 1",
+      "Swampy Pit Level 2",
+      "Swampy Pit Level 3"
+     ],
+     "parts": [
+      187
+     ]
+    },
+    {
+     "id": "Act3-FlayerJungle-Dungeon2",
+     "tz": "Flayer Jungle and Flayer Dungeon",
+     "areas": [
+      "Flayer Dungeon Level 1",
+      "Flayer Dungeon Level 2",
+      "Flayer Dungeon Level 3"
+     ],
+     "parts": [
+      212
+     ]
+    },
+    {
+     "id": "Act3-Kurast1",
+     "tz": "Kurast: Lower, Bazaar, Upper, Causeway, Sewers and Temples",
+     "areas": [
+      "Lower Kurast"
+     ],
+     "parts": [
+      115
+     ]
+    },
+    {
+     "id": "Act3-Kurast2",
+     "tz": "Kurast: Lower, Bazaar, Upper, Causeway, Sewers and Temples",
+     "areas": [
+      "Kurast Bazaar"
+     ],
+     "parts": [
+      148
+     ]
+    },
+    {
+     "id": "Act3-Kurast3",
+     "tz": "Kurast: Lower, Bazaar, Upper, Causeway, Sewers and Temples",
+     "areas": [
+      "Upper Kurast",
+      "Kurast Causeway"
+     ],
+     "parts": [
+      135
+     ]
+    },
+    {
+     "id": "Act3-KurastSewer",
+     "tz": "Kurast: Lower, Bazaar, Upper, Causeway, Sewers and Temples",
+     "areas": [
+      "Sewers Level 1",
+      "Sewers Level 2"
+     ],
+     "parts": [
+      188
+     ]
+    },
+    {
+     "id": "Act3-KurastTemple",
+     "tz": "Kurast: Lower, Bazaar, Upper, Causeway, Sewers and Temples",
+     "areas": [
+      "Ruined Temple",
+      "Disused Fane",
+      "Forgotten Reliquary",
+      "Forgotten Temple",
+      "Ruined Fane",
+      "Disused Reliquary"
+     ],
+     "parts": [
+      170
+     ]
+    },
+    {
+     "id": "Act3-Travincal",
+     "tz": "Travincal",
+     "areas": [
+      "Travincal"
+     ],
+     "parts": [
+      110
+     ]
+    },
+    {
+     "id": "Act3-DuranceOfHate",
+     "tz": "Durance of Hate",
+     "areas": [
+      "Durance of Hate Level 1",
+      "Durance of Hate Level 2",
+      "Durance of Hate Level 3"
+     ],
+     "parts": [
+      409
+     ]
+    }
+   ],
+   "loose": []
+  },
+  {
+   "act": 4,
+   "stops": [
+    {
+     "id": "Act4_OuterSteppes1",
+     "tz": "Outer Steppes and Plains of Despair",
+     "areas": [
+      "Outer Steppes"
+     ],
+     "parts": [
+      187
+     ]
+    },
+    {
+     "id": "Act4_OuterSteppes2",
+     "tz": "Outer Steppes and Plains of Despair",
+     "areas": [
+      "Plains of Despair"
+     ],
+     "parts": [
+      193
+     ]
+    },
+    {
+     "id": "Act4-RiverOfFlame1",
+     "tz": "City of the Damned and River of Flame",
+     "areas": [
+      "City of the Damned"
+     ],
+     "parts": [
+      211
+     ]
+    },
+    {
+     "id": "Act4-RiverOfFlame2",
+     "tz": "City of the Damned and River of Flame",
+     "areas": [
+      "River of Flame"
+     ],
+     "parts": [
+      231
+     ]
+    },
+    {
+     "id": "Act4-ChaosSanctuary",
+     "tz": "Chaos Sanctuary",
+     "areas": [
+      "The Chaos Sanctuary"
+     ],
+     "parts": [
+      189
+     ]
+    }
+   ],
+   "loose": []
+  },
+  {
+   "act": 5,
+   "stops": [
+    {
+     "id": "Act5-BloodyFoothils1",
+     "tz": "Bloody Foothills, Frigid Highlands and Abaddon",
+     "areas": [
+      "Bloody Foothills"
+     ],
+     "parts": [
+      488
+     ]
+    },
+    {
+     "id": "Act5-BloodyFoothils2",
+     "tz": "Bloody Foothills, Frigid Highlands and Abaddon",
+     "areas": [
+      "Frigid Highlands"
+     ],
+     "parts": [
+      339
+     ]
+    },
+    {
+     "id": "Act5-BloodyFoothils3",
+     "tz": "Bloody Foothills, Frigid Highlands and Abaddon",
+     "areas": [
+      "Abaddon"
+     ],
+     "parts": [
+      117
+     ]
+    },
+    {
+     "id": "Act5-ArreatPlateau1",
+     "tz": "Arreat Plateau and Pit of Acheron",
+     "areas": [
+      "Arreat Plateau"
+     ],
+     "parts": [
+      277
+     ]
+    },
+    {
+     "id": "Act5-ArreatPlateau2",
+     "tz": "Arreat Plateau and Pit of Acheron",
+     "areas": [
+      "Pit of Acheron"
+     ],
+     "parts": [
+      87
+     ]
+    },
+    {
+     "id": "Act5-CrystallinePassage1",
+     "tz": "Crystalline Passage and Frozen River",
+     "areas": [
+      "Crystalline Passage"
+     ],
+     "parts": [
+      146
+     ]
+    },
+    {
+     "id": "Act5-CrystallinePassage2",
+     "tz": "Crystalline Passage and Frozen River",
+     "areas": [
+      "Frozen River"
+     ],
+     "parts": [
+      203
+     ]
+    },
+    {
+     "id": "Act5-GlacialTrail",
+     "tz": "Glacial Trail and Drifter Cavern",
+     "areas": [
+      "Glacial Trail",
+      "Drifter Cavern"
+     ],
+     "parts": [
+      233
+     ]
+    },
+    {
+     "id": "Act5-Halls1",
+     "tz": "Nihlathak's Temple and Halls",
+     "areas": [
+      "Nihlathak's Temple",
+      "Halls of Anguish"
+     ],
+     "parts": [
+      414
+     ]
+    },
+    {
+     "id": "Act5-Halls2",
+     "tz": "Nihlathak's Temple and Halls",
+     "areas": [
+      "Halls of Pain"
+     ],
+     "parts": [
+      405
+     ]
+    },
+    {
+     "id": "Act5-Halls3",
+     "tz": "Nihlathak's Temple and Halls",
+     "areas": [
+      "Halls of Vaught"
+     ],
+     "parts": [
+      178
+     ]
+    },
+    {
+     "id": "Act5-FrozenTundra1",
+     "tz": "Frozen Tundra and Infernal Pit",
+     "areas": [
+      "Frozen Tundra"
+     ],
+     "parts": [
+      374
+     ]
+    },
+    {
+     "id": "Act5-FrozenTundra2",
+     "tz": "Frozen Tundra and Infernal Pit",
+     "areas": [
+      "Infernal Pit"
+     ],
+     "parts": [
+      115
+     ]
+    },
+    {
+     "id": "Act5-AncientsWay",
+     "tz": "Ancients' Way and Icy Cellar",
+     "areas": [
+      "The Ancients' Way",
+      "Icy Cellar"
+     ],
+     "parts": [
+      281
+     ]
+    },
+    {
+     "id": "Act5-WorldstoneKeep",
+     "tz": "Worldstone Keep, Throne of Destruction and Worldstone Chamber",
+     "areas": [
+      "Worldstone Keep Level 1",
+      "Worldstone Keep Level 2",
+      "Worldstone Keep Level 3",
+      "Throne of Destruction"
+     ],
+     "parts": [
+      580
+     ]
+    }
+   ],
+   "loose": [
+    "The Worldstone Chamber"
    ]
   }
  ]
