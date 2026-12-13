@@ -7,6 +7,7 @@
 import Base from '../../layouts/Base.astro';
 import Spiral from '../../components/Spiral.astro';
 import HZ from '../../data/herald_zones.json';  // d2r-bot/tools/herald_zones.py, from the game's own data
+const SUNDERS = ['Cold Rupture', 'Flame Rift', 'Crack of the Heavens', 'Rotting Fissure', 'Bone Break', 'Black Cleft'];
 ---
 <Base title="Blizzaga's Armory" description="A Diablo II: Resurrected stash, Chronicle and cube planner, rebuilt from the save files, and the bot that farms it.">
 <link slot="head" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&display=swap" rel="stylesheet" />
@@ -525,14 +526,14 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
 .armory .hz-stop::before{content:"";position:absolute;left:16px;top:0;bottom:0;width:2px;background:var(--gold-dim)}
 .armory .hz-stop:first-child::before{top:50%}
 .armory .hz-stop:last-child::before{bottom:50%}
-.armory .hz-stop.off::before{background:repeating-linear-gradient(var(--gold-dim) 0 4px,transparent 4px 8px)}
 .armory .hz-tz{position:relative;margin:10px 0 0 44px;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--faint)}
 .armory .hz-row{position:relative;padding:5px 0}
-.armory .hz-dot{justify-self:center;width:var(--d);height:var(--d);min-width:18px;min-height:18px;border-radius:50%;border:2px solid var(--gold);background:var(--gold);cursor:pointer;padding:0;position:relative;z-index:1}
+.armory .hz-dot{justify-self:center;width:var(--d);height:var(--d);min-width:18px;min-height:18px;border-radius:50%;border:2px solid var(--gold);background:var(--gold);cursor:pointer;padding:0;position:relative;z-index:1;display:grid;place-items:center;color:var(--gold);font-size:12px;font-weight:700;line-height:1}
 .armory .hz-dot::after{content:"";position:absolute;inset:-8px}
 .armory .hz-dot:hover{box-shadow:0 0 0 3px var(--raise)}
 .armory .hz-dot:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
-.armory .off .hz-dot{background:var(--bg)}
+.armory .done .hz-dot{background:var(--bg);border-color:var(--gold-dim)}
+.armory .done .hz-dot::before{content:"✓"}
 .armory .hz-name{font-size:15px;color:var(--fg);font-weight:600}
 .armory .hz-group{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line2);border-radius:8px;padding:1px 4px;background:var(--panel)}
 .armory .hz-group span{padding:1px 6px}
@@ -550,8 +551,24 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
 .armory .hz-meter .hz-bar span:nth-child(4){background:#7d6f48}
 .armory .hz-meter .hz-bar span:nth-child(5){background:#c7b377}
 .armory .hz-meter b{justify-self:end;align-self:center;margin-right:5px;z-index:1;font-size:12px;font-weight:700;color:var(--fg);background:rgb(10 15 26/.85);padding:0 5px;border-radius:3px;font-variant-numeric:tabular-nums}
-.armory .off .hz-name,.armory .off .hz-n{opacity:.5;text-decoration:line-through}
-.armory .off .hz-meter{opacity:.45}
+.armory .done .hz-name,.armory .done .hz-n{opacity:.55}
+.armory .done .hz-meter{opacity:.4}
+.armory .hz-log{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:0 0 8px 44px;font-size:14px;color:var(--mute)}
+.armory .hz-log[hidden]{display:none}
+.armory .hz-cnt{display:inline-flex;align-items:center;gap:4px}
+.armory .hz-cnt button,.armory .hz-slog button{min-width:32px;height:32px;border:1px solid var(--line2);border-radius:4px;background:var(--panel);color:var(--fg);font-size:17px;cursor:pointer;padding:0 8px}
+.armory .hz-cnt button:hover,.armory .hz-slog button:hover{border-color:var(--gold)}
+.armory .hz-cnt output{min-width:2ch;text-align:center;font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums}
+.armory .hz-log select{height:32px;background:var(--panel);color:var(--fg);border:1px solid var(--line2);border-radius:4px;font-size:14px;margin-left:4px}
+.armory .hz-now{margin:0 0 14px;font-size:15px;color:var(--mute);max-width:85ch}
+.armory .hz-now b{color:var(--fg)}
+.armory .hz-slog{padding:10px 16px;margin:0 0 14px}
+.armory .hz-slog summary{cursor:pointer;font-weight:700;color:var(--fg)}
+.armory .hz-slog ul{list-style:none;margin:8px 0 0;padding:0}
+.armory .hz-slog li{display:flex;align-items:center;gap:10px;padding:4px 0;border-bottom:1px solid var(--line2)}
+.armory .hz-slog li b{color:var(--gold);min-width:12ch}
+.armory .hz-slog li span{flex:1;color:var(--mute)}
+.armory .hz-slog p{color:var(--mute);margin:8px 0 0}
 .armory .hz-loose{font-size:14px;color:var(--mute);margin:8px 0 0 44px}
 .armory .hz-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--faint);padding:12px 14px 6px}
 .armory .hz-legend .hz-meter{width:110px;display:inline-block}.armory .hz-legend .hz-meter .hz-bar{height:14px}
@@ -563,7 +580,7 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
   .armory .hz-key,.armory .hz-row{grid-template-columns:30px minmax(0,1fr) 92px 46px;gap:8px}
   .armory .hz-n,.armory .hz-key span:nth-child(2){display:none}
   .armory .hz-key span:first-child{padding-left:38px}
-  .armory .hz-tz,.armory .hz-loose{margin-left:38px}
+  .armory .hz-tz,.armory .hz-loose,.armory .hz-log{margin-left:38px}
   .armory .hz-stop::before{left:14px}
   .armory .hz-tabs button{font-size:15px;letter-spacing:.04em}
   .armory .hz-panel{padding:6px 8px 0}
@@ -754,14 +771,15 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
 <section id="v-heralds" hidden aria-labelledby="hz-title">
   <div class="hz">
     <h2 id="hz-title">Heralds: the climb to tier 5</h2>
-    <p class="lede">One game, every act terrorized, the Herald tier carried from zone to zone. Each <b>stop</b> on the line below is one <b>Herald zone</b>: the areas in it share a single completion counter (Jail 1 · 2 · 3 is one stop; Barracks is its own). The meter at each stop shows the tier your next Herald will probably be when you leave it. Tap a stop’s dot to skip it, and every number below it recomputes.</p>
+    <p class="lede">One game, every act terrorized, the Herald tier carried from zone to zone. Each <b>stop</b> on the line below is one <b>Herald zone</b>: the areas in it share a single completion counter (Jail 1 · 2 · 3 is one stop; Barracks is its own). The meter at each stop shows the tier your next Herald will probably be when you leave it. <b>Tap a stop’s dot when you’ve cleared it.</b> The totals then cover only what’s left, starting from where you are. Log how many Heralds spawned there and your tier becomes exact instead of a guess.</p>
 
     <div class="hz-sum" id="hz-sum" aria-live="polite">
-      <div class="hz-tile"><span>Tier-5 Heralds</span><b id="hz-t5">–</b><small>expected this game</small></div>
-      <div class="hz-tile"><span>Sunder charms</span><b id="hz-sun">–</b><small>expected this game</small></div>
-      <div class="hz-tile"><span>At least one Sunder</span><b id="hz-p1">–</b><small>chance this game</small></div>
-      <div class="hz-tile"><span>Monsters</span><b id="hz-kills">–</b><small id="hz-stops">on the route</small></div>
+      <div class="hz-tile"><span>Tier-5 Heralds</span><b id="hz-t5">–</b><small>expected in what’s left</small></div>
+      <div class="hz-tile"><span>Sunder charms</span><b id="hz-sun">–</b><small>expected in what’s left</small></div>
+      <div class="hz-tile"><span>At least one more Sunder</span><b id="hz-p1">–</b><small>chance in what’s left</small></div>
+      <div class="hz-tile"><span>Monsters left</span><b id="hz-kills">–</b><small id="hz-stops">on the route</small></div>
     </div>
+    <p class="hz-now" id="hz-now" aria-live="polite"></p>
 
     <details class="pnl hz-plan" open>
       <summary>Suggested order</summary>
@@ -784,12 +802,16 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
               <li class="hz-stop" data-id={s.id} data-parts={s.parts.join(',')}>
                 {(j === 0 || a.stops[j - 1].tz !== s.tz) && <p class="hz-tz">{s.tz}</p>}
                 <div class="hz-row">
-                  <button class="hz-dot" aria-pressed="true" style={`--d:${Math.round(10 + Math.sqrt(s.parts.reduce((x, y) => x + y, 0)) * 0.75)}px`} aria-label={`Include ${s.areas.join(', ')} in the route`}></button>
+                  <button class="hz-dot" aria-pressed="false" style={`--d:${Math.round(10 + Math.sqrt(s.parts.reduce((x, y) => x + y, 0)) * 0.75)}px`} aria-label={`Cleared ${s.areas.join(', ')}`}></button>
                   <div class="hz-name">{s.areas.length > 1 ? <span class="hz-group">{s.areas.map(x => <span>{x}</span>)}</span> : <span>{s.areas[0]}</span>}
                     {s.parts.length > 1 && <span class="hz-sub">7 tombs, one counter each: five small (about 124 monsters), one big (about 270) and the real one with Duriel (about 390)</span>}</div>
                   <div class="hz-n">{s.parts.length > 1 ? `${s.parts.reduce((x, y) => x + y, 0)}` : s.parts[0]}</div>
                   <div class="hz-meter" role="img" aria-label="tier meter"><div class="hz-bar"><span></span><span></span><span></span><span></span><span></span></div><b></b></div>
                   <div class="hz-t5"></div>
+                </div>
+                <div class="hz-log" hidden>
+                  <span class="hz-cnt">Heralds here <button class="hz-minus" aria-label={`One fewer Herald in ${s.areas.join(', ')}`}>−</button><output aria-live="polite">?</output><button class="hz-plus" aria-label={`One more Herald in ${s.areas.join(', ')}`}>+</button></span>
+                  <label>Sunder found<select class="hz-sel"><option value="">none</option>{SUNDERS.map(x => <option>{x}</option>)}</select></label>
                 </div>
               </li>
             ))}
@@ -797,14 +819,21 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
           {a.loose.length > 0 && <p class="hz-loose">Also terrorized in Act {a.act}, but not part of any Herald zone in the game data: {a.loose.join(', ')}.</p>}
         </div>
       ))}
-      <div class="hz-legend" aria-hidden="true"><span class="hz-meter hz-demo"><span class="hz-bar"><span style="flex:1"></span><span style="flex:1"></span><span style="flex:1"></span><span style="flex:1"></span><span style="flex:1"></span></span></span> tier 1 → tier 5 (darkest to brightest), widths are the chance of each tier · dot size = monsters · hollow dot = skipped</div>
-      <button class="chip" id="hz-reset">Include every zone</button>
+      <div class="hz-legend" aria-hidden="true"><span class="hz-meter hz-demo"><span class="hz-bar"><span style="flex:1"></span><span style="flex:1"></span><span style="flex:1"></span><span style="flex:1"></span><span style="flex:1"></span></span></span> tier 1 → tier 5 (darkest to brightest), widths are the chance of each tier · dot size = monsters · ✓ = cleared this game · “?” Heralds = not logged, so the model guesses</div>
+      <button class="chip" id="hz-reset">New game: clear the checkmarks</button>
     </div>
+
+    <details class="pnl hz-slog" open>
+      <summary>Sunder log <span id="hz-scount"></span></summary>
+      <ul id="hz-slist"></ul>
+      <p id="hz-snone">None logged yet. Pick the charm in a cleared stop’s “Sunder found” box. The log is kept in this browser and survives new games.</p>
+    </details>
 
     <details class="pnl hz-how">
       <summary>How the numbers are worked out</summary>
       <p>Every kill in a Herald zone has a chance to spawn a Herald of your next tier. That chance follows a logistic curve in the zone’s completion percentage (monsters killed ÷ monsters in the zone), with its own curve for each tier. When a Herald spawns, your tier goes up one (tier 5 stays at 5) and that zone’s count starts again from zero.</p>
       <p>This page runs the full Markov chain over (tier, kills since the last Herald), kill by kill, through every stop on the route and carries it across the whole game. It isn’t a per-zone shortcut. The Sunder figure weighs each tier’s Herald by its Latent Sunder drop chance (1 in 101 at tiers 1–2, 1 in 68 at tiers 3–4, 1 in 51 at tier 5). With every zone included it gives about 89 tier-5 Heralds, 1.79 Sunder charms and an 84% chance of at least one per full game, in line with the guide’s ~87 and 1.74.</p>
+      <p>Cleared stops are applied first. If you logged how many Heralds spawned in one, your tier moves up by exactly that many (a spawn always raises the tier by one, and every zone’s count starts at zero when you enter it), so after a few logged stops the page knows your tier for certain. A cleared stop without a count falls back on the model. The totals at the top then run the chain over only the stops you haven’t cleared, so “at least one more Sunder” is the chance for the rest of this game.</p>
       <p>The approximations are the guide’s: average monster counts, every Herald killed, and completion as the share of monsters killed (the game really counts populated rooms).</p>
     </details>
 
@@ -839,45 +868,87 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
       return [o, on, E];
     }
     const stops = [...document.querySelectorAll('.hz-stop')];
-    const skip = new Set(JSON.parse(localStorage.getItem('hz-skip') || '[]'));
+    // this game: cleared stops and Heralds logged there (null = not logged); the Sunder log outlives games
+    let G = JSON.parse(localStorage.getItem('hz-game') || 'null') || { gid: Date.now(), done: {} };
+    let L = JSON.parse(localStorage.getItem('hz-sunders') || '[]');
+    localStorage.removeItem('hz-skip');
+    const save = () => { localStorage.setItem('hz-game', JSON.stringify(G)); localStorage.setItem('hz-sunders', JSON.stringify(L)); };
     const pct = x => (x * 100 < 99.5 ? Math.round(x * 100) : (x < 1 - 5e-4 ? '99' : '100')) + '%';
     const names = s => [...s.querySelectorAll('.hz-name > span:first-child span, .hz-name > span:first-child:not(.hz-group)')].map(x => x.textContent).join(' + ');
+    const shift = (d, k) => { const o = [0, 0, 0, 0, 0, 0]; for (let t = 1; t <= 5; t++) o[Math.min(t + k, 5)] += d[t]; return o; };
+    const meter = (s, d, label) => {
+      const m = s.querySelector('.hz-meter'), sp = m.querySelectorAll('.hz-bar span'), seg = d.slice(1);
+      seg.forEach((v, k) => sp[k].style.flexGrow = String(v));
+      const k = seg.indexOf(Math.max(...seg)); m.querySelector('b').textContent = `T${k + 1} · ${pct(seg[k])}`;
+      m.setAttribute('aria-label', `${label}leaving this zone, your next Herald is: ${seg.map((v, k) => `tier ${k + 1} ${pct(v)}`).join(', ')}`);
+    };
     function run() {
-      let tot = [0, 1, 0, 0, 0, 0], ns = [0, 1, 0, 0, 0, 0]; const ET = [0, 0, 0, 0, 0, 0]; let kills = 0, n = 0, r50 = null, r90 = null;
-      const actT5 = {};
-      for (const s of stops) {
-        const off = skip.has(s.dataset.id), act = s.closest('.hz-panel').id.slice(6);
-        s.classList.toggle('off', off); s.querySelector('.hz-dot').setAttribute('aria-pressed', String(!off));
+      const isDone = s => s.dataset.id in G.done;
+      let tot = [0, 1, 0, 0, 0, 0], logged = 0, guessed = 0;
+      // cleared stops first (in route order): logged Heralds move the tier exactly; unlogged ones use the model
+      for (const s of stops.filter(isDone)) {
+        const k = G.done[s.dataset.id];
+        if (k === null) { for (const N of s.dataset.parts.split(',').map(Number)) tot = zone(tot, tot, N)[0]; guessed++; }
+        else { tot = shift(tot, k); logged += k; }
+        s.classList.add('done'); s.querySelector('.hz-dot').setAttribute('aria-pressed', 'true');
+        s.querySelector('.hz-log').hidden = false;
+        s.querySelector('.hz-cnt output').textContent = k === null ? '?' : k;
+        const e = L.find(x => x.gid === G.gid && x.stop === s.dataset.id); s.querySelector('.hz-sel').value = e ? e.charm : '';
+        meter(s, tot, 'Cleared; '); s.querySelector('.hz-t5').textContent = '';
+      }
+      const now = tot.slice(); let ns = tot.slice(); const ET = [0, 0, 0, 0, 0, 0]; let kills = 0, n = 0, r50 = null, r90 = null;
+      const actT5 = {}; for (const s of stops) actT5[s.closest('.hz-panel').id.slice(6)] = 0;
+      for (const s of stops.filter(s => !isDone(s))) {
+        s.classList.remove('done'); s.querySelector('.hz-dot').setAttribute('aria-pressed', 'false'); s.querySelector('.hz-log').hidden = true;
         let e5 = 0;
-        if (!off) {
-          for (const N of s.dataset.parts.split(',').map(Number)) { const [o, on, E] = zone(tot, ns, N); tot = o; ns = on; for (let t = 1; t <= 5; t++) ET[t] += E[t]; e5 += E[5]; kills += N; }
-          n++;
-        }
-        // tot[t] = chance the next Herald is tier t; "T5" = the next one (and every one after) is tier 5
-        const seg = [tot[1], tot[2], tot[3], tot[4], tot[5]];
-        const m = s.querySelector('.hz-meter'), sp = m.querySelectorAll('.hz-bar span');
-        seg.forEach((v, k) => sp[k].style.flexGrow = String(v));
-        const k = seg.indexOf(Math.max(...seg)); m.querySelector('b').textContent = off ? 'skipped' : `T${k + 1} · ${pct(seg[k])}`;
-        m.setAttribute('aria-label', off ? 'Skipped' : `Leaving this zone, your next Herald is: ${seg.map((v, k) => `tier ${k + 1} ${pct(v)}`).join(', ')}`);
-        s.querySelector('.hz-t5').textContent = off || e5 < 0.005 ? '' : '+' + e5.toFixed(2);
-        actT5[act] = (actT5[act] || 0) + e5;
-        if (!off && r50 === null && tot[5] >= 0.5) r50 = names(s);
-        if (!off && r90 === null && tot[5] >= 0.9) r90 = names(s);
+        for (const N of s.dataset.parts.split(',').map(Number)) { const [o, on, E] = zone(tot, ns, N); tot = o; ns = on; for (let t = 1; t <= 5; t++) ET[t] += E[t]; e5 += E[5]; kills += N; }
+        n++;
+        meter(s, tot, ''); s.querySelector('.hz-t5').textContent = e5 < 0.005 ? '' : '+' + e5.toFixed(2);
+        actT5[s.closest('.hz-panel').id.slice(6)] += e5;
+        if (r50 === null && tot[5] >= 0.5) r50 = names(s);
+        if (r90 === null && tot[5] >= 0.9) r90 = names(s);
       }
       const sun = [1, 2, 3, 4, 5].reduce((x, t) => x + ET[t] * M.drop[t], 0), p1 = 1 - ns.reduce((x, y) => x + y, 0);
       document.getElementById('hz-t5').textContent = ET[5].toFixed(1);
       document.getElementById('hz-sun').textContent = sun.toFixed(2);
       document.getElementById('hz-p1').textContent = pct(p1);
       document.getElementById('hz-kills').textContent = kills.toLocaleString();
-      document.getElementById('hz-stops').textContent = `${n} of ${stops.length} stops`;
-      document.getElementById('hz-reach').textContent = r50 ? `more likely than not at tier 5 after ${r50}${r90 ? `, and 90% sure after ${r90}` : ''}` : 'unlikely to reach tier 5 with the zones selected';
-      for (const a in actT5) { const el = document.getElementById('hz-tabt5-' + a); if (el) el.textContent = actT5[a] >= 0.05 ? `${actT5[a].toFixed(0)} T5` : ''; }
+      document.getElementById('hz-stops').textContent = `${n} of ${stops.length} stops left`;
+      const cleared = stops.length - n;
+      document.getElementById('hz-now').innerHTML = cleared === 0 ? 'Nothing cleared yet this game: you start at tier 1.'
+        : `Cleared <b>${cleared}</b> of ${stops.length} stops · <b>${logged}</b> Herald${logged === 1 ? '' : 's'} logged${guessed ? ` (${guessed} cleared stop${guessed === 1 ? '' : 's'} without a count, so this is partly a guess)` : ''} · your next Herald: <b>${(k => now[k] >= 0.9995 ? `tier ${k}` : `probably tier ${k} (${pct(now[k])})`)(now.indexOf(Math.max(...now.slice(1))))}</b>`;
+      document.getElementById('hz-reach').textContent = now[5] >= 0.5 ? `already ${now[5] >= 0.9995 ? 'at' : 'probably at'} tier 5 this game`
+        : r50 ? (r50 === r90 ? `at least 90% sure of tier 5 after ${r50}` : `more likely than not at tier 5 after ${r50}${r90 ? `, and 90% sure after ${r90}` : ''}`) : 'unlikely to reach tier 5 with the stops left';
+      for (const a in actT5) { const el = document.getElementById('hz-tabt5-' + a); if (el) el.textContent = actT5[a] >= 0.05 ? `${actT5[a].toFixed(0)} T5 left` : ''; }
+      slog();
+    }
+    function slog() {
+      const ul = document.getElementById('hz-slist'); ul.replaceChildren();
+      for (const [i, e] of L.entries()) {
+        const li = document.createElement('li'), b = document.createElement('b'), sp = document.createElement('span'), x = document.createElement('button');
+        b.textContent = e.charm; sp.textContent = `${e.where} · ${new Date(e.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}`;
+        x.textContent = '×'; x.dataset.i = i; x.setAttribute('aria-label', `Remove ${e.charm} from ${e.where}`);
+        li.append(b, sp, x); ul.append(li);
+      }
+      document.getElementById('hz-snone').hidden = L.length > 0;
+      document.getElementById('hz-scount').textContent = L.length ? `(${L.length})` : '';
     }
     document.addEventListener('click', e => {
-      const d = e.target.closest('.hz-dot');
-      if (d) { const id = d.closest('.hz-stop').dataset.id; skip.has(id) ? skip.delete(id) : skip.add(id); localStorage.setItem('hz-skip', JSON.stringify([...skip])); run(); return; }
-      if (e.target.closest('#hz-reset')) { skip.clear(); localStorage.removeItem('hz-skip'); run(); return; }
+      const d = e.target.closest('.hz-dot'), stop = e.target.closest('.hz-stop');
+      if (d) { const id = stop.dataset.id; if (id in G.done) delete G.done[id]; else G.done[id] = null; save(); run(); return; }
+      const pm = e.target.closest('.hz-plus, .hz-minus');
+      if (pm) { const id = stop.dataset.id, k = G.done[id]; G.done[id] = pm.classList.contains('hz-plus') ? (k === null ? 1 : k + 1) : (k === null || k === 0 ? 0 : k - 1); save(); run(); return; }
+      const rm = e.target.closest('#hz-slist button');
+      if (rm) { L.splice(Number(rm.dataset.i), 1); save(); run(); return; }
+      if (e.target.closest('#hz-reset')) { if (Object.keys(G.done).length && !confirm('Start a new game? The checkmarks and Herald counts clear. The Sunder log stays.')) return; G = { gid: Date.now(), done: {} }; save(); run(); return; }
       const tab = e.target.closest('.hz-tabs [role=tab]'); if (tab) sel(tab);
+    });
+    document.addEventListener('change', e => {
+      const s = e.target.closest('.hz-sel'); if (!s) return;
+      const stop = s.closest('.hz-stop'), id = stop.dataset.id;
+      L = L.filter(x => !(x.gid === G.gid && x.stop === id));
+      if (s.value) L.push({ charm: s.value, where: names(stop), stop: id, gid: G.gid, date: Date.now() });
+      save(); run();
     });
     function sel(tab) {
       document.querySelectorAll('.hz-tabs [role=tab]').forEach(t => { const on = t === tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; document.getElementById(t.getAttribute('aria-controls')).hidden = !on; });
