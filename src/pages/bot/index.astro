@@ -217,9 +217,17 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
 .armory .gm{background:linear-gradient(#141c2e,#0e1422);border:1px solid var(--line);border-radius:3px;padding:4px 2px 3px;text-align:center;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
 .armory .gm.z{background:transparent;border-style:dashed;color:var(--faint);font-weight:400}
 .armory .matg .ml{gap:6px}
+.armory .sgrid9,.armory .sgrid7,.armory .mtl,.armory .mtr{display:grid;gap:5px;grid-template-columns:repeat(var(--c),56px);grid-auto-rows:56px}
+.armory .sgrid9{--c:9}.armory .sgrid7{--c:7}.armory .mtl{--c:3}.armory .mtr{--c:5}
+.armory .sc{position:relative;background:linear-gradient(#1a2032,#0e1320);border:1px solid #2b3347;border-radius:3px;display:flex;align-items:center;justify-content:center}
+.armory .sc img{width:48px;height:48px;object-fit:contain}
+.armory .sc.z{background:#0b0f19}
+.armory .sc.z img{opacity:.22;filter:grayscale(.6) brightness(.8)}
+.armory .sc .n{position:absolute;right:3px;bottom:1px;font-size:13px;font-weight:700;color:#f2efe6;text-shadow:0 0 3px #000,0 0 2px #000;font-variant-numeric:tabular-nums}
+.armory .sc[data-tip]:hover::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;z-index:20;pointer-events:none;
+  background:#05070c;border:1px solid #4a4436;color:#e9dcb5;font-size:13px;font-weight:600;padding:4px 8px;border-radius:3px;box-shadow:0 4px 12px #000a}
+.armory .sc:hover{border-color:#6b5f42}
 .armory .mtab{display:flex;flex-wrap:wrap;gap:18px;align-content:start;align-items:start}
-.armory .mtl,.armory .mtr{display:grid;gap:6px;grid-template-columns:repeat(3,64px)}
-.armory .mtr{grid-template-columns:repeat(5,64px)}
 .armory .mtab .mc{min-width:0;font-size:12px;line-height:1.25;text-align:center}
 .armory .mtab .mc small{font-size:10.5px}
 .armory .mc{display:flex;flex-direction:column;align-items:center;min-width:62px;padding:4px 4px 3px;border:1px solid var(--line);border-radius:3px;background:linear-gradient(#141c2e,#0e1422);font-size:13px;color:var(--mute)}
@@ -1592,26 +1600,36 @@ function renderChron() {
 
 /* ---------- stash ---------- */
 // icons for the ledger (armory/icon_map.json; the game's own inventory pictures, as on the shared tabs)
-const MIC = {"r01":"rune/el_rune","r02":"rune/eld_rune","r03":"rune/tir_rune","r04":"rune/nef_rune","r05":"rune/eth_rune","r06":"rune/ith_rune","r07":"rune/tal_rune","r08":"rune/ral_rune","r09":"rune/ort_rune","r10":"rune/thul_rune","r11":"rune/amn_rune","r12":"rune/sol_rune","r13":"rune/shael_rune","r14":"rune/dol_rune","r15":"rune/hel_rune","r16":"rune/io_rune","r17":"rune/lum_rune","r18":"rune/ko_rune","r19":"rune/fal_rune","r20":"rune/lem_rune","r21":"rune/pul_rune","r22":"rune/um_rune","r23":"rune/mal_rune","r24":"rune/ist_rune","r25":"rune/gul_rune","r26":"rune/vex_rune","r27":"rune/ohm_rune","r28":"rune/lo_rune","r29":"rune/sur_rune","r30":"rune/ber_rune","r31":"rune/jah_rune","r32":"rune/cham_rune","r33":"rune/zod_rune","gcv":"gem/chipped_amethyst","gcy":"gem/chipped_topaz","gcb":"gem/chipped_saphire","gcr":"gem/chipped_ruby","gcg":"gem/chipped_emerald","gcw":"gem/chipped_diamond","gfv":"gem/flawed_amethyst","gfy":"gem/flawed_topaz","gfb":"gem/flawed_saphire","gfr":"gem/flawed_ruby","gfg":"gem/flawed_emerald","gfw":"gem/flawed_diamond","gsv":"gem/amethyst","gsy":"gem/topaz","gsb":"gem/saphire","gsr":"gem/ruby","gsg":"gem/emerald","gsw":"gem/diamond","gpv":"gem/perfect_amethyst","gpy":"gem/perfect_topaz","gpb":"gem/perfect_saphire","gpr":"gem/perfect_ruby","gpg":"gem/perfect_emerald","gpw":"gem/perfect_diamond","gly":"gem/flawless_topaz","glb":"gem/flawless_saphire","glr":"gem/flawless_ruby","glg":"gem/flawless_emerald","glw":"gem/flawless_diamond","gzv":"gem/flawless_amethyst","pk1":"key/mephisto_key","pk2":"key/mephisto_key","pk3":"key/mephisto_key","mbr":"body_part/brain","dhn":"body_part/fang","bey":"body_part/eye","toa":"quest/token_of_absolution","tes":"quest/twisted_essence_of_suffering","ceh":"quest/charged_essense_of_hatred","bet":"quest/burning_essence_of_terror","fed":"quest/festering_essence_of_destruction","ua1":"shard/talics_anguish","ua2":"shard/korlics_pain","ua3":"shard/madawcs_ire","ua4":"shard/bulkathos_nightmare","ua5":"shard/worusks_end","xa1":"shard/mote_of_anguish","xa2":"shard/mote_of_pain","xa3":"shard/mote_of_hatred","xa4":"shard/mote_of_terror","xa5":"shard/mote_of_destruction","rvl":"potion/full_rejuv_potion","rvs":"potion/rejuv_potion"};
+const MIC = {"r01":"rune/el_rune","r02":"rune/eld_rune","r03":"rune/tir_rune","r04":"rune/nef_rune","r05":"rune/eth_rune","r06":"rune/ith_rune","r07":"rune/tal_rune","r08":"rune/ral_rune","r09":"rune/ort_rune","r10":"rune/thul_rune","r11":"rune/amn_rune","r12":"rune/sol_rune","r13":"rune/shael_rune","r14":"rune/dol_rune","r15":"rune/hel_rune","r16":"rune/io_rune","r17":"rune/lum_rune","r18":"rune/ko_rune","r19":"rune/fal_rune","r20":"rune/lem_rune","r21":"rune/pul_rune","r22":"rune/um_rune","r23":"rune/mal_rune","r24":"rune/ist_rune","r25":"rune/gul_rune","r26":"rune/vex_rune","r27":"rune/ohm_rune","r28":"rune/lo_rune","r29":"rune/sur_rune","r30":"rune/ber_rune","r31":"rune/jah_rune","r32":"rune/cham_rune","r33":"rune/zod_rune","gcv":"gem/chipped_amethyst","gcy":"gem/chipped_topaz","gcb":"gem/chipped_saphire","gcr":"gem/chipped_ruby","gcg":"gem/chipped_emerald","gcw":"gem/chipped_diamond","gfv":"gem/flawed_amethyst","gfy":"gem/flawed_topaz","gfb":"gem/flawed_saphire","gfr":"gem/flawed_ruby","gfg":"gem/flawed_emerald","gfw":"gem/flawed_diamond","gsv":"gem/amethyst","gsy":"gem/topaz","gsb":"gem/saphire","gsr":"gem/ruby","gsg":"gem/emerald","gsw":"gem/diamond","gpv":"gem/perfect_amethyst","gpy":"gem/perfect_topaz","gpb":"gem/perfect_saphire","gpr":"gem/perfect_ruby","gpg":"gem/perfect_emerald","gpw":"gem/perfect_diamond","gly":"gem/flawless_topaz","glb":"gem/flawless_saphire","glr":"gem/flawless_ruby","glg":"gem/flawless_emerald","glw":"gem/flawless_diamond","gzv":"gem/flawless_amethyst","pk1":"key/mephisto_key","pk2":"key/mephisto_key","pk3":"key/mephisto_key","mbr":"body_part/brain","dhn":"body_part/fang","bey":"body_part/eye","toa":"quest/token_of_absolution","tes":"quest/twisted_essence_of_suffering","ceh":"quest/charged_essense_of_hatred","bet":"quest/burning_essence_of_terror","fed":"quest/festering_essence_of_destruction","ua1":"shard/talics_anguish","ua2":"shard/korlics_pain","ua3":"shard/madawcs_ire","ua4":"shard/bulkathos_nightmare","ua5":"shard/worusks_end","xa1":"shard/mote_of_anguish","xa2":"shard/mote_of_pain","xa3":"shard/mote_of_hatred","xa4":"shard/mote_of_terror","xa5":"shard/mote_of_destruction","rvl":"potion/full_rejuv_potion","rvs":"potion/rejuv_potion","skc":"gem/chipped_skull","skf":"gem/flawed_skull","sku":"gem/skull","skl":"gem/flawless_skull","skz":"gem/perfect_skull"};
 const micimg = (k, l) => MIC[k] ? `<img src="/bot/items/${MIC[k]}.webp" alt="${esc(l)}">` : '';
 const GEMT = [['Amethyst', 'v'], ['Topaz', 'y'], ['Sapphire', 'b'], ['Ruby', 'r'], ['Emerald', 'g'], ['Diamond', 'w']];
 const GRD = [['Chipped', 'gc'], ['Flawed', 'gf'], ['Std', 'gs'], ['Flawless', 'gl'], ['Perfect', 'gp']];
 // the in-game Materials tab: keys / organs / potions on the left (3 wide), statues / shards / token + essences on the right (5 wide)
-const MATL = [['pk1', 'Terror'], ['pk2', 'Hate'], ['pk3', 'Destruction'], ['dhn', 'Horn'], ['bey', 'Eye'], ['mbr', 'Brain'], ['rvs', 'Rejuv'], ['rvl', 'Full rejuv']];
-const MATR = [['ua1', 'Talic'], ['ua2', 'Korlic'], ['ua3', 'Madawc'], ['ua4', 'Bul-Kathos'], ['ua5', 'Worusk'],
-  ['xa1', 'Western'], ['xa2', 'Eastern'], ['xa3', 'Southern'], ['xa4', 'Deep'], ['xa5', 'Northern'],
-  ['toa', 'Token'], ['tes', 'Suffering'], ['ceh', 'Hatred'], ['bet', 'Terror'], ['fed', 'Destruction']];
+const MATL = [['pk1', 'Key of Terror'], ['pk2', 'Key of Hate'], ['pk3', 'Key of Destruction'], ['dhn', "Diablo's Horn"], ['bey', "Baal's Eye"], ['mbr', "Mephisto's Brain"], ['rvs', 'Rejuvenation Potion'], ['rvl', 'Full Rejuvenation Potion']];
+const MATR = [['ua1', "Talic's Anguish"], ['ua2', "Korlic's Pain"], ['ua3', "Madawc's Ire"], ['ua4', "Bul-Kathos' Nightmare"], ['ua5', "Worusk's End"],
+  ['xa1', 'Western Worldstone Shard'], ['xa2', 'Eastern Worldstone Shard'], ['xa3', 'Southern Worldstone Shard'], ['xa4', 'Deep Worldstone Shard'], ['xa5', 'Northern Worldstone Shard'],
+  ['toa', 'Token of Absolution'], ['tes', 'Twisted Essence of Suffering'], ['ceh', 'Charged Essence of Hatred'], ['bet', 'Burning Essence of Terror'], ['fed', 'Festering Essence of Destruction']];
 // Stacked tabs (the game's Runes / Gems / Materials stash tabs). Counts: the whole account, as before (shared stash +
 // characters); potions show the stash stack with what's carried on top.
 function stackParts() {
   const tot = RUNES.reduce((a, r) => a + R(r), 0), hi = RUNES.slice(RUNES.indexOf('Ist')).filter(r => R(r)).reverse();
-  const runes = `<div class="runegrid">${RUNES.map((r, i) => `<div class="rn${R(r) ? '' : ' zero'}" title="${r}: ${R(r)}">${micimg('r' + String(i + 1).padStart(2, '0'), r)}<b>${r}</b><span>${R(r) || '–'}</span></div>`).join('')}</div>`;
-  const G = D.gems || {}, gc = (t, g) => G[g === 'gl' && t === 'v' ? 'gzv' : g + t] || 0;
-  const perf = GEMT.reduce((s, [, t]) => s + gc(t, 'gp'), 0);
+  // one stash cell, as in the game: the picture, the count in the corner, a dimmed picture when there are none
+  const cell = (code, name, n, tip, pos) => `<div class="sc${n ? '' : ' z'}" data-tip="${esc(tip || name)}"${pos ? ` style="${pos}"` : ''}>${micimg(code, name)}${n ? `<span class="n">${n}</span>` : ''}</div>`;
+  const at = (x, y) => `grid-column:${x + 1};grid-row:${y + 1}`;
+  // the Runes tab: three rows of 9 (El..Ort, Thul..Ko, Fal..Ohm), then Lo Sur | Ber Jah, then Cham | Zod at the edges
+  const RPOS = [...Array(27)].map((_, i) => [i % 9, Math.floor(i / 9)]).concat([[0, 3], [1, 3], [7, 3], [8, 3], [0, 4], [8, 4]]);
+  const runes = `<div class="sgrid9">${RUNES.map((r, i) => cell('r' + String(i + 1).padStart(2, '0'), r + ' Rune', R(r), `${r} Rune: ${R(r)}`, at(...RPOS[i]))).join('')}</div>`;
+  const G = D.gems || {};
+  // the Gems tab: columns Diamond Emerald Ruby Topaz Amethyst Sapphire Skull, rows chipped .. perfect
+  const GCOL = [['Diamond', 'w'], ['Emerald', 'g'], ['Ruby', 'r'], ['Topaz', 'y'], ['Amethyst', 'v'], ['Sapphire', 'b'], ['Skull', 'sk']];
+  const GROW = [['Chipped', 'gc', 'skc'], ['Flawed', 'gf', 'skf'], ['', 'gs', 'sku'], ['Flawless', 'gl', 'skl'], ['Perfect', 'gp', 'skz']];
+  const gcode = (t, g, sk) => t === 'sk' ? sk : g === 'gl' && t === 'v' ? 'gzv' : g + t;
+  const gn = code => code.startsWith('sk') ? M(code) : G[code] || 0;
+  const gems = `<div class="sgrid7">${GROW.map(([gl, g, sk]) => GCOL.map(([n, t]) => { const code = gcode(t, g, sk), nm = `${gl ? gl + ' ' : ''}${n}`, v = gn(code);
+    return cell(code, nm, v, `${nm}: ${v}`); }).join('')).join('')}</div>`;
+  const perf = GCOL.reduce((s, [, t]) => s + gn(gcode(t, 'gp', 'skz')), 0);
   const TM = (D.tabs || {}).mats || {}, mc = (k, l) => { const n = M(k), st = (k === 'rvl' || k === 'rvs') && k in TM ? TM[k] : n, rest = n - st;
-    return `<span class="mc${n ? '' : ' faint'}" title="${esc(l)}: ${n}${rest ? ` (${st} in the stash, ${rest} in belts and inventories)` : ''}">${micimg(k, l)}<b>${st}</b>${esc(l)}${rest ? `<small>+${rest} carried</small>` : ''}</span>`; };
-  const gems = `<div class="gemg">${GRD.map(([l]) => `<div class="gh">${l}</div>`).join('')}${GEMT.map(([n, t]) => GRD.map(([gl, g]) => { const v = gc(t, g), code = g === 'gl' && t === 'v' ? 'gzv' : g + t, nm = `${gl === 'Std' ? '' : gl + ' '}${n}`;
-      return `<div class="gm${v ? '' : ' z'}" title="${nm}: ${v}">${micimg(code, nm)}${v || '–'}</div>`; }).join('')).join('')}</div>`;
+    return cell(k, l, st, `${l}: ${n}${rest ? ` (${st} in the stash, ${rest} in belts and inventories)` : ''}`); };
   const mats = `<div class="mtab"><div class="mtl">${MATL.map(([k, l]) => mc(k, l)).join('')}</div><div class="mtr">${MATR.map(([k, l]) => mc(k, l)).join('')}</div></div>`;
   return { runes, gems, mats, rsum: `${tot} runes${hi.length ? ' · ' + hi.map(r => `${r} ${R(r)}`).join(' · ') : ''}`,
     msum: `${perf} perfect gems · ${M('toa')} tokens · ${Math.min(M('pk1'), M('pk2'), M('pk3'))} key sets` };
