@@ -230,9 +230,12 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
 .armory .rn span{display:block;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.2}
 .armory .rn.zero{background:transparent;border-style:dashed}
 .armory .rn.zero b,.armory .rn.zero span{color:var(--faint);font-weight:400}
-.armory .ledger2{display:flex;flex-wrap:wrap;gap:16px 24px;padding:4px 16px 16px}
-.armory .ledger2>.gemg{flex:1 1 300px}
-.armory .ledger2>.mtab{flex:0 1 auto}
+.armory .ledger2{display:flex;flex-wrap:wrap;gap:16px 24px}
+.armory .ledger2>.stk:first-child{flex:1 1 300px}
+.armory .ledger2>.stk{flex:0 1 auto}
+.armory .stk{margin-bottom:14px}
+.armory .stk h3{margin:6px 0 8px}
+.armory .stk .gemg{max-width:640px}
 .armory .ledger2 table{width:100%;border-collapse:collapse;font-size:15px}
 .armory .ledger2 th,.armory .ledger2 td{padding:5px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
 .armory .ledger2 th:first-child,.armory .ledger2 td:first-child{text-align:left}
@@ -764,8 +767,6 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
 
 <section id="v-stash" hidden>
   <div id="news"></div>
-  <details class="pnl fold" id="runefold"><summary>Runes <span id="runesum"></span></summary><div class="runegrid" id="runegrid" style="padding:4px 16px 16px"></div></details>
-  <details class="pnl fold" id="matfold" style="margin-top:12px"><summary>Gems and endgame materials <span id="matsum"></span></summary><div class="ledger2" id="ledger2"></div></details>
   <h2>Stash view <small id="gsub"></small></h2>
   <div class="controls"><div class="seg" id="gtop" aria-label="Show"></div><div class="seg" id="gsec" aria-label="Page or character"></div></div>
   <div class="sgwrap" id="sgrid"></div>
@@ -1600,19 +1601,20 @@ const MATL = [['pk1', 'Terror'], ['pk2', 'Hate'], ['pk3', 'Destruction'], ['dhn'
 const MATR = [['ua1', 'Talic'], ['ua2', 'Korlic'], ['ua3', 'Madawc'], ['ua4', 'Bul-Kathos'], ['ua5', 'Worusk'],
   ['xa1', 'Western'], ['xa2', 'Eastern'], ['xa3', 'Southern'], ['xa4', 'Deep'], ['xa5', 'Northern'],
   ['toa', 'Token'], ['tes', 'Suffering'], ['ceh', 'Hatred'], ['bet', 'Terror'], ['fed', 'Destruction']];
-function renderLedger() {
+// Stacked tabs (the game's Runes / Gems / Materials stash tabs). Counts: the whole account, as before (shared stash +
+// characters); potions show the stash stack with what's carried on top.
+function stackParts() {
   const tot = RUNES.reduce((a, r) => a + R(r), 0), hi = RUNES.slice(RUNES.indexOf('Ist')).filter(r => R(r)).reverse();
-  $('#runesum').textContent = `${tot} runes${hi.length ? ' · ' + hi.map(r => `${r} ${R(r)}`).join(' · ') : ''}`;
-  $('#runefold').open = store.get('runefold', false);
-  $('#runegrid').innerHTML = RUNES.map((r, i) => `<div class="rn${R(r) ? '' : ' zero'}" title="${r}: ${R(r)}">${micimg('r' + String(i + 1).padStart(2, '0'), r)}<b>${r}</b><span>${R(r) || '–'}</span></div>`).join('');
+  const runes = `<div class="runegrid">${RUNES.map((r, i) => `<div class="rn${R(r) ? '' : ' zero'}" title="${r}: ${R(r)}">${micimg('r' + String(i + 1).padStart(2, '0'), r)}<b>${r}</b><span>${R(r) || '–'}</span></div>`).join('')}</div>`;
   const G = D.gems || {}, gc = (t, g) => G[g === 'gl' && t === 'v' ? 'gzv' : g + t] || 0;
   const perf = GEMT.reduce((s, [, t]) => s + gc(t, 'gp'), 0);
-  $('#matsum').textContent = `${perf} perfect gems · ${M('toa')} tokens · ${Math.min(M('pk1'), M('pk2'), M('pk3'))} key sets`;
   const TM = (D.tabs || {}).mats || {}, mc = (k, l) => { const n = M(k), st = (k === 'rvl' || k === 'rvs') && k in TM ? TM[k] : n, rest = n - st;
     return `<span class="mc${n ? '' : ' faint'}" title="${esc(l)}: ${n}${rest ? ` (${st} in the stash, ${rest} in belts and inventories)` : ''}">${micimg(k, l)}<b>${st}</b>${esc(l)}${rest ? `<small>+${rest} carried</small>` : ''}</span>`; };
-  $('#ledger2').innerHTML = `<div class="gemg">${GRD.map(([l]) => `<div class="gh">${l}</div>`).join('')}${GEMT.map(([n, t]) => GRD.map(([gl, g]) => { const v = gc(t, g), code = g === 'gl' && t === 'v' ? 'gzv' : g + t, nm = `${gl === 'Std' ? '' : gl + ' '}${n}`;
-      return `<div class="gm${v ? '' : ' z'}" title="${nm}: ${v}">${micimg(code, nm)}${v || '–'}</div>`; }).join('')).join('')}</div>
-    <div class="mtab"><div class="mtl">${MATL.map(([k, l]) => mc(k, l)).join('')}</div><div class="mtr">${MATR.map(([k, l]) => mc(k, l)).join('')}</div></div>`;
+  const gems = `<div class="gemg">${GRD.map(([l]) => `<div class="gh">${l}</div>`).join('')}${GEMT.map(([n, t]) => GRD.map(([gl, g]) => { const v = gc(t, g), code = g === 'gl' && t === 'v' ? 'gzv' : g + t, nm = `${gl === 'Std' ? '' : gl + ' '}${n}`;
+      return `<div class="gm${v ? '' : ' z'}" title="${nm}: ${v}">${micimg(code, nm)}${v || '–'}</div>`; }).join('')).join('')}</div>`;
+  const mats = `<div class="mtab"><div class="mtl">${MATL.map(([k, l]) => mc(k, l)).join('')}</div><div class="mtr">${MATR.map(([k, l]) => mc(k, l)).join('')}</div></div>`;
+  return { runes, gems, mats, rsum: `${tot} runes${hi.length ? ' · ' + hi.map(r => `${r} ${R(r)}`).join(' · ') : ''}`,
+    msum: `${perf} perfect gems · ${M('toa')} tokens · ${Math.min(M('pk1'), M('pk2'), M('pk3'))} key sets` };
 }
 const OPENG = new Set(store.get('openg', null) || (PLAYERS[0] ? [PLAYERS[0].n] : []));  // first visit: the top character is open
 const notable = rs => { const n = rs.filter(([i, ix]) => NEW.has(ix)).length, m = rs.filter(([i]) => ['move', 'ditch'].includes(status(i)[0])).length;
@@ -1656,7 +1658,7 @@ function renderStash() {
 // A character: worn gear (both weapon sets) and the merc's, inventory, belt, personal stash and cube, and the stat
 // totals d2r-bot's bot/gear.py adds per character as D.cs, under the inventory.
 const icimg = ic => ic ? `<img src="/bot/items/${esc(ic)}.webp" alt="">` : '';
-Object.assign(state, { gtop: store.get('gtop', 'shared'), gpage: store.get('gpage', 'all'), gchar: store.get('gchar', '') });
+Object.assign(state, { gtop: store.get('gtop', 'stacked'), gstk: store.get('gstk', 'all'), gpage: store.get('gpage', 'all'), gchar: store.get('gchar', '') });
 const posS = (x, y, w, h) => `grid-column:${x + 1}/span ${w};grid-row:${y + 1}/span ${h}`;
 function tileHTML(i, ix, style, extra = '') {
   const sk = status(i)[0], nw = NEW.has(ix);
@@ -1703,9 +1705,16 @@ const SHPAGES = [1, 2, 3, 4, 5];
 function renderGrid() {
   const chars = [...PLAYERS, ...CHARS.filter(c => c.lv <= 1)];
   if (!chars.some(c => c.n === state.gchar)) state.gchar = chars[0] ? chars[0].n : '';
-  $('#gtop').innerHTML = [['shared', 'Shared stash'], ['char', 'Characters']].map(([k, l]) => `<button data-gt="${k}" aria-pressed="${state.gtop === k}">${l}</button>`).join('');
+  $('#gtop').innerHTML = [['stacked', 'Stacked'], ['char', 'Characters'], ['shared', 'Shared stash']].map(([k, l]) => `<button data-gt="${k}" aria-pressed="${state.gtop === k}">${l}</button>`).join('');
   let html = '';
-  if (state.gtop === 'shared') {
+  if (state.gtop === 'stacked') {
+    $('#gsec').innerHTML = [['all', 'All'], ['runes', 'Runes'], ['gems', 'Gems'], ['mats', 'Materials']].map(([k, l]) => `<button data-gk="${k}" aria-pressed="${state.gstk === k}">${l}</button>`).join('');
+    const P = stackParts(), k = state.gstk;
+    const sec = (h, sub, body) => `<div class="stk"><h3>${h} <small>${esc(sub)}</small></h3>${body}</div>`;
+    html = k === 'runes' ? sec('Runes', P.rsum, P.runes) : k === 'gems' ? sec('Gems', P.msum.split(' · ')[0], P.gems) : k === 'mats' ? sec('Materials', '', P.mats)
+      : sec('Runes', P.rsum, P.runes) + `<div class="ledger2">${sec('Gems', P.msum.split(' · ')[0], P.gems)}${sec('Materials', '', P.mats)}</div>`;
+    $('#gsub').textContent = `${P.rsum.split(' · ')[0]} · ${P.msum}`;
+  } else if (state.gtop === 'shared') {
     $('#gsec').innerHTML = [['all', 'All pages'], ...SHPAGES.map(p => [String(p), 'Page ' + p])].map(([k, l]) => `<button data-gs="${k}" aria-pressed="${state.gpage === k}">${l}</button>`).join('');
     const pages = state.gpage === 'all' ? SHPAGES : [+state.gpage];
     let n = 0;
@@ -1841,7 +1850,6 @@ document.addEventListener('click', e => {
   const sm = e.target.closest('details.goal>summary'); if (sm) store.set('open:' + sm.parentElement.dataset.g, !sm.parentElement.open);
   const cs = e.target.closest('details.csec>summary'); if (cs) store.set('cube:' + cs.parentElement.dataset.c, !cs.parentElement.open);
   if (e.target.id === 'cubeall' || e.target.id === 'cubenone') { setCube(e.target.id === 'cubeall'); return; }
-  const rf = e.target.closest('#runefold>summary'); if (rf) store.set('runefold', !rf.parentElement.open);
   const gs = e.target.closest('details.ig>summary'); if (gs) { const g = gs.parentElement.dataset.grp; gs.parentElement.open ? OPENG.delete(g) : OPENG.add(g); store.set('openg', [...OPENG]); }
   const t = e.target.closest('button, a, .it, input');
   if (!t) return;
@@ -1853,7 +1861,7 @@ document.addEventListener('click', e => {
   else if (t.matches('#hk .chip')) { state.ist = state.ist === t.dataset.st ? null : t.dataset.st; renderStash(); }
   else if (t.matches('#iqual button')) { state.iqual = t.dataset.q; renderStash(); }
   else if (t.matches('#gtop button')) { state.gtop = t.dataset.gt; store.set('gtop', state.gtop); gtipHide(); renderGrid(); }
-  else if (t.matches('#gsec button')) { if (t.dataset.gs) { state.gpage = t.dataset.gs; store.set('gpage', state.gpage); } else { state.gchar = t.dataset.gc; store.set('gchar', state.gchar); } gtipHide(); renderGrid(); }
+  else if (t.matches('#gsec button')) { if (t.dataset.gk) { state.gstk = t.dataset.gk; store.set('gstk', state.gstk); } else if (t.dataset.gs) { state.gpage = t.dataset.gs; store.set('gpage', state.gpage); } else { state.gchar = t.dataset.gc; store.set('gchar', state.gchar); } gtipHide(); renderGrid(); }
   else if (t.id === 'clearf') { Object.assign(state, { ch: 'all', iqual: 'all', ist: null, iq: '' }); $('#iq').value = ''; renderStash(); }
   else if (t.id === 'dismiss') { store.set('seen', D.snap); store.set('seenT', D.built || Date.now()); [DL, NEW] = computeNews(); renderNews(); renderStash(); renderChron(); }
   else if (t.matches('[data-goal]')) { e.preventDefault(); const g = GOALS.find(x => x.id === t.dataset.goal); if (g) goStep(g, g.steps.find(s => stepState(g, s, isOwner() ? store.get('ticks', {}) : {}) === 'now') || g.steps[0]); }
@@ -1920,7 +1928,7 @@ let tc; $('#cq').addEventListener('input', e => { clearTimeout(tc); tc = setTime
 let tq; $('#iq').addEventListener('input', e => { clearTimeout(tq); tq = setTimeout(() => { state.iq = e.target.value.trim(); renderStash(); }, 120); });
 addEventListener('hashchange', show); addEventListener('popstate', show);
 
-renderFresh(); renderNews(); renderLedger(); renderCube(); initCubeFolds(); renderChron(); renderPlan(); renderStash(); renderGrid(); initGrid(); renderGear(); show();
+renderFresh(); renderNews(); renderCube(); initCubeFolds(); renderChron(); renderPlan(); renderStash(); renderGrid(); initGrid(); renderGear(); show();
 
 })();
 </script>
