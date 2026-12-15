@@ -224,7 +224,7 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
 .armory .sc.z{background:#0b0f19}
 .armory .sc.z img{opacity:.22;filter:grayscale(.6) brightness(.8)}
 .armory .sc .n{position:absolute;right:3px;bottom:1px;font-size:13px;font-weight:700;color:#f2efe6;text-shadow:0 0 3px #000,0 0 2px #000;font-variant-numeric:tabular-nums}
-.armory .sc[data-tip]:hover::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 6px);transform:translateX(-50%);white-space:nowrap;z-index:20;pointer-events:none;
+#sctip{position:fixed;z-index:60;pointer-events:none;white-space:nowrap;
   background:#05070c;border:1px solid #4a4436;color:#e9dcb5;font-size:13px;font-weight:600;padding:4px 8px;border-radius:3px;box-shadow:0 4px 12px #000a}
 .armory .sc:hover{border-color:#6b5f42}
 .armory .mtab{display:flex;flex-wrap:wrap;gap:18px;align-content:start;align-items:start}
@@ -1864,6 +1864,20 @@ function show() {
 }
 
 /* ---------- events ---------- */
+// Stash cell tooltips: one fixed element outside the scroll box, kept inside the window.
+{
+  const tip = document.createElement('div'); tip.id = 'sctip'; tip.hidden = true; document.body.appendChild(tip);
+  document.addEventListener('mouseover', e => {
+    const c = e.target.closest?.('.sc[data-tip]');
+    if (!c) { tip.hidden = true; return; }
+    tip.textContent = c.dataset.tip; tip.hidden = false;
+    const r = c.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    const x = Math.max(6, Math.min(r.left + r.width / 2 - w / 2, innerWidth - w - 6));
+    const y = r.top - h - 6 < 6 ? r.bottom + 6 : r.top - h - 6;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  });
+  addEventListener('scroll', () => { tip.hidden = true; }, true);
+}
 document.addEventListener('click', e => {
   const sm = e.target.closest('details.goal>summary'); if (sm) store.set('open:' + sm.parentElement.dataset.g, !sm.parentElement.open);
   const cs = e.target.closest('details.csec>summary'); if (cs) store.set('cube:' + cs.parentElement.dataset.c, !cs.parentElement.open);
