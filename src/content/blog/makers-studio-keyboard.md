@@ -239,7 +239,7 @@ The most expensive thing in the whole project was actually the KVM, which I don'
 
 ## Making it available to anyone
 
-YuZu lets you publish a design as a "Creation" that anyone can order. I submitted a texture-only version of the board (no story graphics, so it works with whatever legends you want) on November 29, and it was approved on December 15 with a review note I kind of love: "It's a bit unusual but ticked the boxes in our system." You can find it here: [Maker's Studio (Texture Only)](https://yuzukeycaps.com/creations/makers-studio-texture-only).
+YuZu lets you publish a design as a "Creation" that anyone can order. I submitted a texture-only version of the board (no story graphics, so it works with whatever legends you want) on November 29, and it was approved on December 15 with a review note that does a pretty good job of summarizing the way I tend to interact with systems: "It's a bit unusual but ticked the boxes in our system." You can find it here: [Maker's Studio (Texture Only)](https://yuzukeycaps.com/creations/makers-studio-texture-only).
 
 As for what's next, I've been using a Lofree Flow 2 at coffee shops and at work, and I can already feel it calling. But that'll be another project. Probably. : )
 
