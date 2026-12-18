@@ -1,6 +1,6 @@
 ---
-title: "The Lying Screen: How my KVM purchase turned into a crash course in color theory and graphic design"
-description: "I started with a simple goal - a better ergonomic setup for my home office - and ended with something completely different - a keyboard design that anyone can now order. In between, I learned a lot about design, how to effectively use AI, and even a little about my own vision."
+title: "So a Legally Blind Guy Picks the Colors for a Keyboard..."
+description: "Stop me if you've heard this one. I started with a simple goal - a better ergonomic setup for my home office - and ended with something completely different - a keyboard design that anyone can now order. In between, I learned a lot about design, how to effectively use AI, and even a little about my own vision."
 pubDate: 2026-11-29
 tags: [project, keyboards, design, color]
 draft: true
