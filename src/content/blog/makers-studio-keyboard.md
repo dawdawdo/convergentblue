@@ -208,10 +208,11 @@ The keys arrived in mid-November and sat next to my desk for a few days until I 
 
 I really love it. The keyboard itself was also pretty gross underneath, with cat hair, human hair, and some grease.
 
-<div class="pair">
+<figure>
   <img src="/images/2026/11/makers-keyboard/dirty_1.jpg" alt="Blue mechanical switches under the removed keycaps, surrounded by dust and hair">
-  <img src="/images/2026/11/makers-keyboard/dirty_2.jpg" alt="Close-up of a switch tangled in cat hair and crumbs">
-</div> I cleaned what I could, and within a week the new keys had already collected so much cat hair that I ordered a cover.
+</figure>
+
+I cleaned what I could, and within a week the new keys had already collected so much cat hair that I ordered a cover.
 
 <figure>
   <img src="/images/2026/11/makers-keyboard/cover_on.jpg" alt="The finished keyboard under a clear acrylic cover">
