@@ -22,7 +22,8 @@ Stephen Abrams's showcase site: restored posts from his old blog (2006–2020) p
 - `draft: true`: hidden everywhere.
 - `legacy: true`: adds "originally published on divergentblue.com" note.
 - `cover: "/images/..."`: thumbnail (default: first image, then spiral fallback). `coverFit: contain` stops charts being cropped.
-- `demo: /path/`: "Live demo" badge; makes the post the home page's featured card.
+- `demo: /path/`: "Live demo" badge; makes the post the home page's featured card unless another post sets `featured`.
+- `featured: true`: pins the post as the home page's featured card (wins over `demo`).
 
 Tag `project` marks things Stephen built (`/tags/project/`). There is deliberately **no separate Projects section**.
 

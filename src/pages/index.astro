@@ -5,7 +5,7 @@ import PostCard from '../components/PostCard.astro';
 import Spiral from '../components/Spiral.astro';
 import { getPosts } from '../lib';
 const posts = await getPosts();
-const featured = posts.find((p) => p.data.demo);
+const featured = posts.find((p) => p.data.featured) ?? posts.find((p) => p.data.demo);
 const recent = posts.filter((p) => p !== featured).slice(0, 6);
 ---
 <Base>

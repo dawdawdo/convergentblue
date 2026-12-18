@@ -3,6 +3,7 @@ title: "So a Legally Blind Guy Picks the Colors for a Keyboard..."
 description: "Stop me if you've heard this one before. I started with a simple goal - a better ergonomic setup for my home office - and ended with something completely different - a keyboard design that anyone can now order. In between, I learned a lot about design, how to effectively use AI, and even a little about my own vision."
 pubDate: 2026-12-17
 tags: [project, keyboards, design, color]
+featured: true
 cover: "/images/2026/11/makers-keyboard/hero.jpg"
 ---
 

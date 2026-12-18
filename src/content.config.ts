@@ -13,6 +13,7 @@ const blog = defineCollection({
     legacy: z.boolean().default(false),
     cover: z.string().optional(),            // thumbnail; defaults to the first image in the post
     coverFit: z.enum(['cover', 'contain']).default('cover'),  // 'contain' for charts that shouldn't be cropped
+    featured: z.boolean().default(false),   // pins the post as the home page's featured card
     demo: z.string().optional(),             // link to an interactive demo; shows a 'Live demo' badge // imported from the old divergentblue.com blog
   }),
 });
