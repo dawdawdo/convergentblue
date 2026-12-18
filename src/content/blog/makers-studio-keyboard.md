@@ -14,12 +14,13 @@ cover: "/images/2026/11/makers-keyboard/hero.jpg"
 
 I bought a KVM switch (a box that lets one keyboard and monitor jump between several computers) to make switching between my admittedly excessive number of laptops a little simpler. I disovered that I could attach a little keypad and program the keys to make the jumps for me. The keypad was boring. I'd seen that you could order custom printed keycaps for about a dollar each, so I figured I'd make four nice ones and be done with it in an afternoon.
 
-<div class="pair">
-  <img src="/images/2026/11/makers-keyboard/keypad_blank.jpg" alt="A small blank white four-key macro keypad held in a hand">
-  <img src="/images/2026/11/makers-keyboard/keypad_keys.jpg" alt="The keypad with four custom keys: a robot, a D-pad, a twenty-sided die with a dragon, and a ninja at a laptop">
-</div>
-
-<!-- Claude: blank keypad photo is the Amazon listing image (about $16, amazon.com/dp/B09PDF6ZNM). Swap for your own photo if you can, or credit/link it. -->
+<figure>
+  <div class="pair">
+    <img src="/images/2026/11/makers-keyboard/keypad_blank.jpg" alt="A small blank white four-key macro keypad held in a hand">
+    <img src="/images/2026/11/makers-keyboard/keypad_keys.jpg" alt="The keypad with four custom keys: a robot, a D-pad, a twenty-sided die with a dragon, and a ninja at a laptop">
+  </div>
+  <figcaption>Before and after. Left photo from the keypad's <a href="https://www.amazon.com/dp/B09PDF6ZNM">Amazon listing</a>.</figcaption>
+</figure>
 
 That was April. And I did finish that design, however, the KVM is now gone and these keys are just a decorative artifact. Between then and now I learned more about color than I ever expected to, found out my own eyes work differently than I thought, discovered how to use AI for writing code, and printed dozens of keycaps in order to get my design just right.
 
