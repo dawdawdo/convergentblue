@@ -107,7 +107,7 @@ So I started measuring it. For every texture and graphic, I calculated the lumin
 
 So I had to get creative, and Claude was a huge help here. For instance, no brown in YuZu's color picker had enough brightness difference from the walnut base to read as grain. The one that did was actually a dark red. On screen it looks a little suspect, but on the actual keys, from where you sit, it reads as wood. I gave YuZu some feedback about the brightness gaps in their color swatches, and they seemed receptive. I'm hoping we see some of those closed in the future, but it is also an interesting design constraint, even if atrificial.
 
-This is also where the project took a detour I didn't expect. Once I could talk about hue, saturation, and luminance, I started wondering about my own vision and whether this could help me understand it better. That turned into its own project, [mapping my own color vision](/blog/mapping-my-own-color-vision/). The short version: my brightness perception is completely normal, and my hue and saturation perception isn't. Without knowing it, I'd been designing this keyboard around the one channel that works perfectly for me.
+This is also where the project took a detour I didn't expect. Once I could speak comfortably about hue, saturation, and luminance, I started wondering about my own vision and whether this could help me understand it better. That turned into its own project, [mapping my own color vision](/blog/mapping-my-own-color-vision/). The short version: my brightness perception is completely normal, and my hue and saturation perception isn't. Without knowing it, I'd been designing this keyboard around the one channel that works perfectly for me.
 
 ## Making textures out of code
 
