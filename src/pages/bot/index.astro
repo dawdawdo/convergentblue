@@ -320,6 +320,7 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
 .armory .tbl td.z{color:var(--faint)}
 .armory .tbl .chip{min-height:0;padding:1px 9px;font-size:13px;cursor:default;margin-left:6px}
 .armory table.craft td,.armory table.craft th{white-space:nowrap}
+.armory table.todo td{font-size:14px}.armory table.todo .z{color:var(--faint)}.armory table.todo td:nth-child(n+2):nth-child(-n+5){white-space:nowrap}.armory table.todo .dtag{display:inline-block;min-width:2.2em;text-align:center;padding:0 5px;margin:0 3px 2px 0;border:1px solid var(--line2);border-radius:4px;font-size:12px;font-weight:700;color:var(--accent)}
 .armory .rw-runes{color:var(--rw);font-weight:700}
 .armory .cubegrid{display:grid;gap:10px;max-width:900px}
 .armory .csec .tbl{border:0;border-radius:0 0 12px 12px;border-top:1px solid var(--line)}
@@ -764,6 +765,9 @@ main:has(.armory) { background: radial-gradient(70rem 26rem at 50% -8rem, #1b254
     <div id="goals"></div>
   </div><aside class="rail" id="rail" aria-label="At a glance"></aside></div>
   </details>
+  <h2 id="loose">Loose ends <small>unclaimed quest rewards, unfinished quests and missing waypoints, read from the save files</small></h2>
+  <div class="tbl"><table class="todo"><thead><tr><th>Character</th><th title="Larzuk, Harrogath">Socket</th><th title="Akara, Rogue Encampment">Respec</th><th title="Charsi, Rogue Encampment">Imbue</th><th title="Anya, Harrogath">Personalize</th><th>Also</th><th>Missing waypoints</th></tr></thead><tbody id="todo"></tbody></table></div>
+  <p class="small" id="todonote"></p>
 </section>
 
 <section id="v-chronicle" hidden>
@@ -1479,6 +1483,16 @@ function renderFocus() {
     return `<div class="pnl rr${top ? ' top' : ''}"><div class="t">${esc(x.n)}</div><div class="v">${r.best ?? '–'}<small> / ${x.hi} ${esc(x.key)}</small></div>
       <div class="d">${r.own.length ? 'Yours: ' + r.own.map(([i, v]) => `${v ?? '?'} (${esc(where1(i))})`).join(', ') : 'None made yet.'}</div>
       <div class="d">${top ? '<b>Top roll already.</b> ' : ''}Runes for ${r.runes} more · ${r.bases.length ? `base: ${r.bases.map(i => esc(i.b)).join(', ')}` : `no base yet (${esc(x.base)})`}</div></div>`; }).join('');
+  // Stephen 2026-12-17: loose ends per character (d2r-bot bot/questlog.py adds D.todo at every armory build)
+  const T = D.todo, dif = a => a && a.length ? a.map(d => `<span class="dtag">${esc(d)}</span>`).join('') : '<span class="z">–</span>';
+  $('#todo').innerHTML = T ? T.chars.map(c => {
+    const also = [...c.quests.map(q => `<b>Unfinished:</b> ${esc(q)}`), ...c.other.map(o => esc(o))];
+    const wpH = c.wp.H ? `<b>Hell:</b> ${esc(c.wp.H.join(', '))}` : '<span class="z">Hell: none</span>';
+    const wpLo = ['NM', 'N'].filter(d => c.wp[d]).map(d => `<span class="small" title="${esc(c.wp[d].join(', '))}">${d}: ${c.wp[d].length}</span>`).join(' · ');
+    return `<tr><td><b>${esc(c.n)}</b><br><span class="small">${c.lvl} ${esc(c.cls)}</span></td><td>${dif(c.socket)}</td><td>${dif(c.respec)}</td><td>${dif(c.imbue)}</td><td>${dif(c.name)}</td>
+      <td>${also.length ? also.join('<br>') : '<span class="z">–</span>'}</td><td>${wpH}${wpLo ? '<br>' + wpLo : ''}</td></tr>`; }).join('')
+    : '<tr><td colspan="7" class="z">Not in this snapshot yet: it appears after the next save scan.</td></tr>';
+  $('#todonote').textContent = T ? `N / NM / H: the difficulty the reward is waiting in. Characters below level ${T.min_level} aren't listed. Hover a Normal or Nightmare waypoint count for the list.` : '';
 }
 function renderNews() {
   const el = $('#news');
