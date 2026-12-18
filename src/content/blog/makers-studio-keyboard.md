@@ -33,7 +33,7 @@ I used [YuZu](https://yuzukeycaps.com), which has a browser editor that lets you
 
 ## Phase one: AI art and a lot of tracing
 
-The first problem was getting artwork onto the keys. YuZu wants vector images (SVGs), which are made of shapes rather than pixels. AI image generators make pixels. Every online converter and every chatbot I tried produced files YuZu either rejected or mangled.
+The first problem was getting artwork onto the keys. YuZu wants vector images (SVGs), which are made of shapes rather than pixels. AI tools can make SVGs, but every online converter and every chatbot I tried produced files YuZu either rejected or mangled.
 
 What finally worked every time was actually quite tedious: generate an image, open it in Inkscape, run "Trace Bitmap" with a brightness cutoff, clean up the paths, and save as plain SVG. Gemini made better icons than ChatGPT, so most of the early ones came from there.
 
