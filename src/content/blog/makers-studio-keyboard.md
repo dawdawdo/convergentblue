@@ -12,7 +12,7 @@ cover: "/images/2026/11/makers-keyboard/hero.jpg"
   <figcaption>The finished board. Every texture on it was generated, printed, judged, and usually printed again.</figcaption>
 </figure>
 
-I bought a KVM switch (a box that lets one keyboard and monitor jump between several computers) to make switching between my admittedly excessive number of laptops a little simpler. I disovered that I could attach a little keypad and program the keys to make the jumps for me. The keypad was boring. I'd seen that you could order custom printed keycaps for about a dollar apiece, so I figured I'd make four nice ones and be done with it in an afternoon.
+I bought a KVM switch (a box that lets one keyboard and monitor jump between several computers) to make switching between my admittedly excessive number of laptops a little simpler. I disovered that I could attach a little keypad and program the keys to make the jumps for me. The keypad was boring. I'd seen that you could order custom printed keycaps for about a dollar each, so I figured I'd make four nice ones and be done with it in an afternoon.
 
 <div class="pair">
   <img src="/images/2026/11/makers-keyboard/keypad_blank.jpg" alt="A small blank white four-key macro keypad held in a hand">
@@ -27,9 +27,9 @@ I think this story is interesting even if you don't care about keyboards at all,
 
 ## What a custom keycap even is
 
-A keycap is the plastic cap you press on a keyboard. On most mechanical keyboards they just pull off and push back on, so you can swap them out. A few companies will print whatever you want on them using dye sublimation, which means the ink is baked into the plastic instead of painted on top, so it won't wear off.
+A keycap is the plastic cap you press on a keyboard. On most mechanical keyboards they just pull off and push back on, so you can swap them out. A few companies will print whatever you want on them using dye sublimation. The design is printed onto a sheet of transfer paper, which is wrapped tightly around the keycap and heated. The heat turns the ink into a gas that soaks into the plastic itself, so it won't wear off. The catch is that the ink spreads a little as it soaks in, so dark marks come out slightly fatter and thin light lines get squeezed. That will matter later.
 
-I used [YuZu](https://yuzukeycaps.com), which has a browser editor that lets you color each key, drop in your own artwork, and order a print to be delivered to your house. You pay roughly a dollar per key with a small minimum, which is cheap enough to experiment with. That turned out to be important sinace I'm an engineer - not a designer - by trade and on top of that, I'm a visually impaired one, : ).
+I used [YuZu](https://yuzukeycaps.com), which has a browser editor that lets you color each key, drop in your own artwork, and order a print to be delivered to your house. You pay roughly a dollar per key with a small minimum, which is cheap enough to experiment with. That turned out to be important since I'm an engineer - not a designer - by trade and on top of that, I'm a visually impaired one, : ).
 
 ## Phase one: AI art and a lot of tracing
 
@@ -181,7 +181,7 @@ I used AI heavily for this, and I think it's worth being honest about how that w
 
 I started in ChatGPT, which was great for color palettes, mood boards, and talking through ideas. As the conversations got longer, though, it slowed to a crawl, and by mid-July it was, in my words, "brooding." I tried Claude and found it could write SVGs that dropped straight into YuZu, and its project features helped me keep things organized across shorter chats. I ended up moving over.
 
-It wasn't magic. Claude was great at generating textures from code, but bad at the story graphics. For those, the best process ended up being completely low-tech: find a detailed coloring page, erase the background by hand, shrink it to just the right size, and trace it in Inkscape. There was also a real cost in organization. At one point I had so many notes, decision logs, and reference documents that I spent a whole day just cleaning them up, and the AI was actually quite helpful there.
+It wasn't magic. Claude was great at generating textures from code, but bad at the story graphics. For those, the best process ended up being completely low-tech: find a detailed coloring page, erase the background by hand (using a mouse, freehand, in Microsoft Paint), shrink it to just the right size, and trace it in Inkscape. There was also a real cost in organization. At one point I had so many notes, decision logs, and reference documents that I spent a whole day just cleaning them up, and the AI was actually quite helpful there.
 
 When it was really at its best, it did math and analysis I couldn't have done alone. During the size calibration, I wrote: "It seems we've had a breakthrough, although I don't understand the math anymore. I feel like I'm pushing a genius way in front of me and just following her parade." That's pretty much how it felt.
 
@@ -210,7 +210,7 @@ I really love it. The keyboard itself was also pretty gross underneath, with cat
 <div class="pair">
   <img src="/images/2026/11/makers-keyboard/dirty_1.jpg" alt="Blue mechanical switches under the removed keycaps, surrounded by dust and hair">
   <img src="/images/2026/11/makers-keyboard/dirty_2.jpg" alt="Close-up of a switch tangled in cat hair and crumbs">
-</div> I cleaned what I could, and within a week the new keys had collected so much cat hair that I ordered a cover.
+</div> I cleaned what I could, and within a week the new keys had already collected so much cat hair that I ordered a cover.
 
 <figure>
   <img src="/images/2026/11/makers-keyboard/cover_on.jpg" alt="The finished keyboard under a clear acrylic cover">
@@ -231,7 +231,9 @@ I really love it. The keyboard itself was also pretty gross underneath, with cat
 - **Keycaps printed:** 185 across five orders (three test rounds, the first batch, and the full board)
 - **Spent on keycaps:** about $260, and $100 of that was shipping
 - **Hours:** somewhere north of 300, by my best guess
-- **Test print rounds:** 3
+- **Test keys printed:** 30, ten in each of three rounds
+- **Textures generated:** about 480, and 62 of them made it onto the board
+- **Graphics created:** over 200, and 28 of them made it onto the board
 - **Texture generators written:** 6, including one for marble that never made it onto the board
 - **Cats who approve:** 2, judging by the hair
 
