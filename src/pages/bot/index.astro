@@ -1531,9 +1531,15 @@ function renderNews() {
 const RWB = D.rwb || {};
 const rwBases = n => (RWB[n] || []).map(ix => D.items[ix]).filter(Boolean);
 const canMake = n => !!D.rwdb[n] && !gap(n) && rwBases(n).length > 0;
+// Stephen 2026-12-18: runewords whose runes are all on hand but that still need a base, and whether the loot filter
+// would show one (d2r-bot bot/rwneed.py `rwf` {runeword: {f: filter bases that fit, e: easy bases to look for}}).
+const RWF = D.rwf || {};
+const needBase = n => !!RWF[n] && !canMake(n);
+const rwfTxt = n => { const x = RWF[n]; if (!x) return '';
+  return x.f.length ? `the loot filter shows ${x.f.map(esc).join(', ')}` : `<b class="warn">no base in the loot filter</b> · look for ${x.e.map(esc).join(', ')}`; };
 const cid = (k, n) => 'cx-' + k + '-' + n.replace(/\W/g, '');
 const CSLOTS = ['Helms', 'Body armor', 'Shields', 'Gloves', 'Boots', 'Belts', 'Amulets', 'Rings', 'Charms', 'Jewels', 'Weapons', 'Other'];
-Object.assign(state, { ctab: store.get('ctab', 'u'), hideGot: store.get('hideGot', false), onlyMake: store.get('onlyMake', false), cview: store.get('cview', 'compact') });
+Object.assign(state, { ctab: store.get('ctab', 'u'), hideGot: store.get('hideGot', false), onlyMake: store.get('onlyMake', false), onlyBase: store.get('onlyBase', false), cview: store.get('cview', 'compact') });
 // Runeword filters (Stephen 2026-12-04: "I have a 3 socket helm, so I'd like to see what recipes I haven't done yet with a
 // 3 socket helm"): base, socket count, rune. A base takes every runeword whose types include its own type or a parent of
 // it (D2R itemtypes.txt Equiv chain, read 12-04: a sword also takes melee-weapon and any-weapon runewords, a paladin
@@ -1579,6 +1585,7 @@ function renderChron() {
   $('#cfilt').innerHTML = (isRW ? '' : `<div class="seg" id="cview" aria-label="View">${[['compact', 'Compact'], ['full', 'Full list with pictures']].map(([k, l]) => `<button data-cv="${k}" aria-pressed="${state.cview === k}">${l}</button>`).join('')}</div>`) +
     `<button class="chip" data-cf="got" aria-pressed="${state.hideGot}">Hide ${isRW ? 'recorded' : 'found'}</button>` +
     (isRW ? `<button class="chip" data-cf="make" aria-pressed="${state.onlyMake}"><span class="bdg mk sm">Can make</span> only <small>${nMake}</small></button>` +
+      `<button class="chip" data-cf="base" aria-pressed="${state.onlyBase}">Runes ready, need a base <small>${RWN.filter(n => needBase(n) && !inChron.has(n)).length}</small></button>` +
       csel('cfbase', 'Base', copt('', 'Any base', state.cfbase) + RWBASE.map(([g, xs]) => `<optgroup label="${g}">${xs.map(([k, l]) => copt(k, l, state.cfbase)).join('')}</optgroup>`).join('')) +
       csel('cfsock', 'Sockets', copt('', 'Any sockets', state.cfsock) + [2, 3, 4, 5, 6].map(n => copt(String(n), n + ' sockets', state.cfsock)).join('')) +
       csel('cfrune', 'Rune', copt('', 'Any rune', state.cfrune) + RUNES.map(r => copt(r, r, state.cfrune)).join('')) : '');
@@ -1605,7 +1612,7 @@ function renderChron() {
     $('#clede').innerHTML = (full ? `<span class="bdg got">Found</span> and a bright left edge: in your Chronicle. Click a row for its properties. `
       : `<span class="ci got">Found</span> is in your Chronicle; <span class="ci">plain</span> is still to find. `) + `${shown === total ? plural(total, 'item') : `${shown} of ${total} shown`}.`;
   } else {
-    const L = RWN.filter(n => !(state.hideGot && inChron.has(n)) && !(state.onlyMake && !canMake(n)) && rwFits(n) &&
+    const L = RWN.filter(n => !(state.hideGot && inChron.has(n)) && !(state.onlyMake && !canMake(n)) && !(state.onlyBase && !needBase(n)) && rwFits(n) &&
       (!cq.length || hit(n + ' ' + D.rwdb[n].runes + ' ' + D.rwdb[n].mods.join(' ') + ' ' + D.rwdb[n].types.map(t => TY[t] || t).join(' '))));
     const rank = n => (canMake(n) && !inChron.has(n) ? 0 : !inChron.has(n) ? 1 : 2);
     L.sort((a, b) => rank(a) - rank(b) || (WANT[b] ? 1 : 0) - (WANT[a] ? 1 : 0) || gap(a) - gap(b) || topRune(a) - topRune(b) || a.localeCompare(b));
@@ -1617,10 +1624,10 @@ function renderChron() {
       const state1 = mk ? '' : g && bases.length ? `${plural(g, 'rune')} short · base ready` : g ? plural(g, 'rune') + ' short' : 'runes ready · no base';
       const baseTxt = bases.length ? `Base: ${bases.slice(0, 3).map(i => `${esc(i.b)} (${esc(where1(i))})`).join(', ')}${bases.length > 3 ? ` +${bases.length - 3}` : ''}` : '';
       return `<details class="pnl rw${mk ? ' mkrow' : ''}${got ? ' gotrow' : ''}" id="${cid('rw', n)}"><summary><span class="nm">${esc(n)}${WANT[n] ? '<span class="star">★ wanted</span>' : ''}</span>${runeChips(n)}<span class="bdgs">${badges}${state1 ? `<span class="tag t-short">${esc(state1)}</span>` : ''}</span>` +
-        `<span class="meta">${rs.length} sockets · ${esc(w.types.map(t => TY[t] || t).join(' / '))} · level ${lvl}${baseTxt ? ' · ' + baseTxt : ''}${made(n) && !got ? ' · you own one (made before it was recorded)' : ''}${mk && conflict(n) ? ` · <b class="warn">${esc(conflict(n))}</b>` : ''}</span></summary>
+        `<span class="meta">${rs.length} sockets · ${esc(w.types.map(t => TY[t] || t).join(' / '))} · level ${lvl}${baseTxt ? ' · ' + baseTxt : ''}${made(n) && !got ? ' · you own one (made before it was recorded)' : ''}${needBase(n) && !got ? ' · ' + rwfTxt(n) : ''}${mk && conflict(n) ? ` · <b class="warn">${esc(conflict(n))}</b>` : ''}</span></summary>
         <div class="body">${WANT[n] ? `<p><b>Why:</b> ${esc(WANT[n])}</p>` : ''}${g ? `<p>${esc(shortText(n))}</p>` : ''}${bases.length > 1 && mk ? `<p>Bases that fit: ${bases.map(i => `${esc(i.b)} (${esc(where1(i))})`).join(', ')}. One base makes one runeword.</p>` : ''}<p class="mods">${esc(w.mods.join(' · '))}</p></div></details>`;
     }).join('') || '<div class="pnl empty">Nothing matches.</div>') + '</div>';
-    $('#clede').innerHTML = `<span class="bdg got">Recorded</span> is in your Chronicle. <span class="bdg mk">Can make now</span>: a base with the right number of empty sockets and every rune are on hand. ${shown === total ? plural(total, 'runeword') : `${shown} of ${total} shown`}.`;
+    $('#clede').innerHTML = `<span class="bdg got">Recorded</span> is in your Chronicle. <span class="bdg mk">Can make now</span>: a base with the right number of empty sockets and every rune are on hand. <b>Runes ready, need a base</b>: every rune on hand, no base yet; each says whether the loot filter would show a base that fits. ${shown === total ? plural(total, 'runeword') : `${shown} of ${total} shown`}.`;
   }
   $('#clist').innerHTML = html || '<div class="pnl empty">Nothing matches.</div>';
 }
@@ -1870,7 +1877,7 @@ function pick(j) { const e = hits[j]; if (!e) return; $('#results').hidden = tru
 function flash(el) { if (!el) return; el.scrollIntoView({ block: 'center', behavior: 'smooth' }); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
 function go(tab) { if (location.hash !== '#' + tab) { history.pushState(null, '', '#' + tab); } show(); }
 function goItem(ix) { Object.assign(state, { ch: 'all', iqual: 'all', ist: null, iq: D.items[ix].n }); $('#iq').value = D.items[ix].n; renderStash(); go('stash'); const el = $('#it-' + ix); if (el) { el.classList.add('open'); flash(el); } }
-function chronTo(tab, n, open) { Object.assign(state, { ctab: tab, hideGot: false, onlyMake: false, cq: '' }); $('#cq').value = ''; renderChron(); go('chronicle');
+function chronTo(tab, n, open) { Object.assign(state, { ctab: tab, hideGot: false, onlyMake: false, onlyBase: false, cq: '' }); $('#cq').value = ''; renderChron(); go('chronicle');
   const el = $('#' + cid(tab, n)); if (el) { if (open) el.open = true; flash(el); } }
 function goRW(n) { chronTo('rw', n, true); }
 function goMissing(n, list) { chronTo(list === 'mslist' ? 's' : 'u', n); }
@@ -1916,7 +1923,7 @@ document.addEventListener('click', e => {
   else if (t.matches('#mode button')) { state.mode = t.dataset.mode; saveState(); renderPlan(); }
   else if (t.matches('#ctab button')) { state.ctab = t.dataset.ct; store.set('ctab', state.ctab); renderChron(); }
   else if (t.matches('#cview button')) { state.cview = t.dataset.cv; store.set('cview', state.cview); renderChron(); }
-  else if (t.matches('#cfilt .chip')) { const k = t.dataset.cf === 'got' ? 'hideGot' : 'onlyMake'; state[k] = !state[k]; store.set(k, state[k]); renderChron(); }
+  else if (t.matches('#cfilt .chip')) { const k = { got: 'hideGot', make: 'onlyMake', base: 'onlyBase' }[t.dataset.cf]; state[k] = !state[k]; store.set(k, state[k]); renderChron(); }
   else if (t.matches('#hk .chip')) { state.ist = state.ist === t.dataset.st ? null : t.dataset.st; renderStash(); }
   else if (t.matches('#iqual button')) { state.iqual = t.dataset.q; renderStash(); }
   else if (t.matches('#gtop button')) { state.gtop = t.dataset.gt; store.set('gtop', state.gtop); gtipHide(); renderGrid(); }
@@ -1927,7 +1934,7 @@ document.addEventListener('click', e => {
   else if (t.matches('[data-shownew]')) { e.preventDefault(); Object.assign(state, { ch: 'all', iqual: 'all', ist: 'new', iq: '' }); $('#iq').value = ''; go('stash'); renderStash(); window.scrollTo({ top: $('#hk').getBoundingClientRect().top + scrollY - 90 }); }
   else if (t.matches('.results button')) pick(+t.dataset.j);
   else if (t.matches('[data-farm]')) { const f = RAILMAP[t.dataset.farm]; if (f) { state.mode = 'farm'; saveState(); renderPlan(); const el = $(`#st-${f.g.id}-${f.s.id}`); if (el) { const h = $('details.how', el); if (h) h.open = true; flash(el); } } }
-  else if (t.matches('[data-rwready]') || t.matches('[data-cmake]')) { Object.assign(state, { ctab: 'rw', onlyMake: true, hideGot: false }); renderChron(); }
+  else if (t.matches('[data-rwready]') || t.matches('[data-cmake]')) { Object.assign(state, { ctab: 'rw', onlyMake: true, onlyBase: false, hideGot: false }); renderChron(); }
   else if (t.id === 'freshbtn') { const p = $('#freshpop'); p.hidden = !p.hidden; t.setAttribute('aria-expanded', String(!p.hidden)); }
   else if (t.matches('.it') && !getSelection().toString()) { t.classList.toggle('open'); t.setAttribute('aria-expanded', t.classList.contains('open')); }
 });
