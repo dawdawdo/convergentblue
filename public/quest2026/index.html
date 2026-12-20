@@ -41,9 +41,6 @@ input[type=text]:focus{outline:none;border-color:var(--gold)}
 .notes span.done{background:#f2d34b;color:#1b1400}.notes span.A.done{background:#4c8de8;color:#fff}
 .reveal{text-align:center;white-space:pre-line;font-size:1.1rem}
 .reveal b{display:block;font:800 1.5rem system-ui,sans-serif;color:var(--gold);letter-spacing:.1em;margin-bottom:8px}
-.pass{border:3px solid var(--pink);border-radius:16px;padding:16px;background:repeating-linear-gradient(45deg,#2a1420,#2a1420 10px,#311827 10px,#311827 20px)}
-.chest{border:3px solid #4fae6c}
-.lights{border:3px solid #8fb7e5}
 .pop{animation:pop .6s ease}
 @keyframes pop{0%{transform:scale(.8);opacity:0}70%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
 .snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
@@ -51,13 +48,26 @@ input[type=text]:focus{outline:none;border-color:var(--gold)}
 @keyframes fall{to{transform:translateY(110vh)}}
 footer{text-align:center;margin-top:30px}
 footer button{background:none;border:0;color:#5d6f63;font:.8rem system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+.choice{font-size:1.2rem;padding:18px;background:#0c1712;color:var(--ink);border:2px solid var(--pink)}
+.choice.no{opacity:.35}
+.music{margin:14px 0 4px}.music .play{color:var(--gold);border:2px solid var(--gold);font-weight:600}
+.music p{margin:0 0 6px;font:.85rem system-ui,sans-serif;text-align:center}.music a{color:var(--mute)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.trio label{font:600 .95rem system-ui,sans-serif;text-align:center}
+.trio input[type=text]{padding:12px 4px;margin-top:6px;text-transform:uppercase;letter-spacing:.2em}
+.word{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:12px 0}
+.word span{height:46px;border-radius:8px;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;font:800 1.3rem system-ui,sans-serif;color:var(--gold)}
+.word span.on{border-style:solid;border-color:var(--gold)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tiles button{width:54px;height:54px;border:0;border-radius:10px;background:var(--gold);color:#1a1206;font:800 1.4rem system-ui,sans-serif;cursor:pointer}
+.tiles button:disabled{opacity:.2}
+.signs{display:flex;justify-content:space-around;text-align:center;font:600 1rem system-ui,sans-serif}.signs b{display:block;font-size:2.6rem;line-height:1.2}
 </style>
 </head>
 <body>
 <div class="snow" id="snow"></div>
 <main id="app"></main>
 <script>
-const DATA = {"intro": "Ho ho ho! Another year, another quest.\nYou two have proven you're truly the best.\nBut this year the trail splits into two:\none path for Jack and a path just for you, Marv.\n\nJack, you're the Hero; your ocarina's in hand.\nThree temples await across this land.\nMarv, you're on tour; three stops on the bill.\nSing every chorus and climb every hill.\n\nEach of you earns three letters, not more.\nBring them together to find what's in store.\nMom comes along (she's earned a surprise),\nso keep her close for the final prize.\n\n        \u2014 S.C.", "word_len": 6, "jack": {"first": {"title": "Temple of the Falls", "riddle": "Where the Ohio River tumbles and spills,\nwe raided with trainers and tested our skills.\nBut under our sneakers, so ancient and gray,\na reef from a long-vanished sea lies today.\nThree hundred and ninety million years old,\nwhat creatures are pressed in the stone, now cold?", "hint": "Not Pok\u00e9mon. The OTHER thing people come to the Falls of the Ohio to see in the rocks."}, "locks": [["1MSwzyCcngFno5P6W15kdz8WTrtMnVH/C2e/sPM3p24obyBU+WfIJ3zLcNYETlBFXtcjMp2r17lYKstIM6WtZ6bCXKXIusqIAdIR0SPfschNa7wHPVSBe3zPolRg/uObo4cGwOn8VwY5h72N/UOmBD2MFMv1BM/3h4602Fga/tBxFKFKwtgeyMtClGLGDYJghnHMFJOpVuKUENyx6Y6QJKsaqCCUBxmI0zkHpZi0RysiMocrw71ehl9FrqiN0c1euApUWTxi6F/GAU6Llky1zF8tcrSCupqpgE9KXTEgeU0OaSiw8HsFy+FoZHYSkhIq9cdG+HaQ+/2tG7G6AixP2GD9PTLj1r+R2g7XfvPKNzI8uTjHEIet0bZTGoI9J2o9+eS7zgbGvBJ4jK28TF3crJWL2G2xlhzTOrM6931DTfjNS8VDmYLAc7KJO4oXv9q4pcJBVr8ScaJEvEg+1lW8SOhHVnqmXF6wEwgm1f1xx9vFDHNNlvof1W2Abb5/tyxauJhd8CDKWvSRfm7HkLRfof34gvR+psI5ip80v3d3zhH/a9A3SU9qeeycgmR1ir4kFlos0INWNWoX0jxoI+TerP8qUopyhh0+W+IlxzVGjOo80eVZxmzGJ1dnTsI9LUJgqWlpCuRh3EbrrXBVTeXGXLB6bXXfWsp/8aUUzY65FQLSIBnmR1Cbqkf6IQ==", "niMWQgHc12YnMy221D9W6M5M6gav+rTlnTndB7DXpYWNdgkCFfNHtHjehMiLjY1fs5xiXcqd/tkf+jgSvLKrE10WiGlg7FbRslCqMUNse/AE9Y+Mc6dHHnqVpZ/wP64O/TcJhKth+uqOfURHO0mzszZaQb9K2fbK19JNOlDzKvV90Qen62tlD+Xz8IbQhPkkDKsoHxtsk6sN5DYSFALCPbJTWyhr9FSV3oRCZwc4Lz2lEOm6yE3q30XoGa57Y7lwTWPHK8oxdSl+0ij5juOUkKJbL2UoXXyRNRkdv3w0bpgACiL+oGwX2yO42CqH16TJ5wNShS7IHN9WJwYOMz01+GNLDu6+MmCk9AXY15sVPi6+oWdAcMel5BcbPmnikR3Dj2hmRSGNbSNHc7TmdSBlhKPZjZPSHmOmJnIBJnc7w2FDHWoMImkSe5Fq2dWCi0INSZS+UuQ+1F/eG6di8F/HtRilaX4Pc5wAhvXQpXN5YWt1+mcyLIaPKAln2kA25Rdj9IKqrLAbGDQCOfQcOJhukknQ5fv1kI+5JGaozY/NAZ3NlzMVPLoxYjnO0UWPUG4uOgcPhMOpmlG2FNdzxXchE7k4Fm6iMHlZxzpEYt6MyqcD82xpZ4m2kwJFBWo/nT9QaTHbX7V35Yyodzl5yQeCSyQBpVz7b3gArBSkwwB/wX0yI7OX1atf+uXiQw=="], ["HY+r29amRJRmXUXZdYq8T7QMUdABpofLrVHIWkDl6Tl/gk6Xzc57dPu8zCmQD5QW2Fe/XIf6mzqIFMcizW6iCbiuragaZWc0Fe+Ro4F92qjxVA8WwWpcOJHiyahh5ClJWWOmgjK1vGU9ZJrrXluViAoR1/cbsSyJFUBFlsDoPZuTQT26JEAarKz99LRmBvaMY6VYnlMK0eoJk153nJS2KfSOZDjTUHm6feKpqLDnzVwZpQmr/tVgvgggOt7ZuD85BdIo6vDdJKZPRTerSYzVYq0zik7CigcYvd5Gdqd4i/ZEqWnLwTeWjwmc1lxhVZy6z3C1HYR7XkrhGH9YXcPgki3xElrHjx0fRRP6zSC3r1gZnDJE6pJR1X8LJKQstRPL+DIcKJdKBn6mzCLI3pwmkHI2FGZ1HKo0yYaD2Y1sctl9HHlxdh90fCxKUAx7x2aqZZ8cPnIAYTWA3IQi7ZmYc+TTTz5Zt8qGtRk8WVQ7W/uk51GvUl4ITFtT6RQRiJ3w1XQZK5gCn4q8yk+OBow74eMv0OYLT0GJEHIRwqQ2xsF7TrQAI6B9g7ksLcIve0+nYRGwRAFMH38FmSGG8OJzWsZ15JQuHiD361YkcMRAKRvO6GPo/9ozugRTqjPJupIqkKfA05IR8WpNBpr6xn8gOeXSK2d3amXK5yGa", "9j28yBKXibVjC0VxprIvw5CraPAAz6Z4tFuy5esJH8av7Nu8Pw0vTcc0/zl7roiqY7KGneYTFu3FfZedNq1cVCDwngs3x2ttvfpt14RHyMBOqYhTZJpi+iSBuKnGFjePOiij4xwVRSQC1VKcZxe5L1BABqOR/pRJrsJAVqLg4ThsapQNrCuX4e7HXsAI4JioQ8+NlVUdsq+mP35CrMx04YDlt/xz2Y+Ql+N4fri1JzzgLwL9uIN9d8/t1XxHLHItr/Yx/69rG5TDZOO+9AzVeyC/m/Aig0D6uXf9XVeAErCKSJKqA531ynXqfrhkasOleYOWpJ4jWGvBYMEFWiAB4t4v8NhdnDI3lGN/eA1duYZHYlWSPdFIN1xwyp+LVTMjTCkwqH1fJxNNQEsEmtz6VM4hkaIJyW4RPicS/IHxSjLUZfV9xanuJmgTCLdZWXIb2p3mLR4g3mkkRO/O9EHWZ+OevHb5w0phzfU/09M/goJ6P74o3Xv3RogZRjIcjHT3h9CM3Njj6NNXns4Js1hDiKV+LlXpYM5pTMxPq8H8iJsXC0049Pg9SMCqihuEYQpiOkTwStIsh3atHYgXyfEDJu2lfNP2iJGgWCUEBoMX30sKZZrkcznOn7drjN4wt2gj/eObR7ntu7U8wjxjqPw2wRJYJW389iafNDYJ"], ["RENt7O2eQaUKKs+WVwkYFxDKHGBfS2QIrKfrfQo/2wVFVimWZQfxaqOeCSeURgMggBj0ALG25wZmLUYV9Ci1a6PsSJnSb4tXErbhNhkydn2+oMgLeKmlHq9ZKzOm0YK1iXNz2B3NE3cZeQDpH6jB9ze3nJOUw5Iu5I7Tyxz4g+I6XohBkdOVLutkHGh019bnpKuRIO4fI2dCVpHWkDb4TnQrwZA0bVZbGr/twXCs6ZCaQwFk6aC1IBNVHXxb6KL7c6iQB9F1Dq2nxai2GmR0B6ogk5CH02PbKQF99gJfceb5Dukks8IuSxU="]]}, "marv": {"first": {"title": "Stop 1: Sign of the Times", "riddle": "No ink and no needles, you tell us, no way!\nNot a stud, not a hoop, not a single tattoo, okay.\nBut a queen in a play by the bard, if you please,\n\"doth protest too much,\" as the saying decrees.\nA prince of Denmark gave that play its name.\nWhat is it called? That's the key to this game.", "hint": "To be, or not to be..."}, "locks": [["HgvIqTw+bnVYiDDJ9KT3i1ZVlx/3D+tbnIteLWIvPKZo1tWAYIQTdfhZgarXqoCAxIsvrhbqvjHX6/Cjy3yq7dtHXaugx6o5EyDdv60mGCnAtcO15IdoggYBP0WPM21FPK/JJQ/J7jeYIM+EBurdl5RFF2sGxvjqMAk6T8NCX+8pb/taPZ2lH5xUyhOUV1G5f5BF00EJiHWLfSIG1kdwvXFz+WJWmiwsyohEISxQYE6SizJccEdvKxr50YkCkOdy7yInPhlESrCeFmdZ+RDPbWBaJDGijG8lFQ7bo57wikFVIdiihjxPE0HgQwR27RoxZdzZpRiYgJdamxSqi+MSk/Ao7yCvl7ntE0yC1cmeQgKr6eb+sxbRR7Nyp2zAZMQb14XR5US56imIdACIZ9iAmQM74IM8suG48BQNApPjMUzJSKjl5W6RnLkJzVocDp7F4k2+aRno8Gz/9mNrvxwMoeCsQ2UwekiXimKMnbJ/ZHyb66qCkBLmYXdsQbU03CwWXEfwNJSXRTl4x6jn8NzjexpgNVaujGA7Un4/g9PoRvJTshsfUDD5trETMzpltWYRgeSF/bsykn7+c8tYaMjGLiU4M7cwD9H+uweJYOj/euOgpICBdYFdEjm/OBNSkxtPXlw5kQJqqte+tTg="], ["cZXDHAghRv+e3BgzVpxqEB4xl3pynpMsSBZBKppeqA7l04aiMUGpzwSkzL6qnN6h+2jgp/olE0rSUTI1LQsdnldYRqyP0i1n31YugfmQGScdFgwI6IO/DDUfthuNz6TID7ryCv+94OtPLu1WNKoduZVssvhuAO0nkuUNNtJpGWzkgyam2ciV6P7Yt5RaKXcX84jp2AnHY9a0F+B45zj+cOC3Ks8e7KgfW2QMVIgevydm7rEuIWrVya4ie1zanwQ3rWhAgy4Mpla7KM3b68H6vAYfvdzOZSwFl9OKKDVK061yeINbt8Fge5K/BnU1mWqz708PNy88ILvup/csOb9On43nqkyOg+N1wyRc8fItdETwZ1Cm7qneJJ0RZFvrMmW7gq+cWE/vE5GF8hVLxNMV8wixFCjfIbO6bnBhCmrmkxK+m1tEiQU3uN711kNvQ5S4qJQU8auip5MH4rUt9c5SGERZgKqoJbWI0wB81nhLN8Q8u/0ugec1gcKE/+xlqlQGh+U7Tx0/9yZAc2d6eIFTE9ebFW9vaFJZMVdfc5cggrCDAnjRUqVLfbLd+3vc7JHmUCDMN1lyabaT4IGFrMjHol/GxaJM4TWQHijpYIWdaMaa3Gs5UiM3cElAzPFu+Un/ExtUAKnlR3TpWxgd9Ir/5b+YUO8edJum"], ["SFzmmkZBqOkowFRzy8NPnhvltFtP5w9I+Cj9LTGcja9NJHunwApwLFLEoG5ayPOihzsWMW2vAfCZd3eTbiXpN76C3nTQK+N5BnWZ5uKh/cv4lEuBzwWvvzt9a2fPEo1Ozble2ItQr4JUu8/FCw6p9YdNMjpvMGlhCanil4BvsmxKsOb3JHnNR27NPC8asLWTo1SWtxaBCFd4s7m/xRFrs40uDg=="]]}, "reunion": ["jIAiXkyOuKD6c2f7+itSlrUX47uPCDt1PImv/Q2p+3D7T5XoIiYpSCxfDc9Sc1/bo2YFlNSUsUAOZ7C+WjJ0Mo5RsskkSmWSZluZd88PpfICuNvWRuzTKBdCNRY1yyKeQd+YYwhj+aHRxvP/IqisJvEcZ0U57HZ9z2l9IO0jGF8qUEpQP94G5PaA1htO/eRPmW2MxIvImUAkSE37mLgLsWk5R9wI5rvkNwYuZjK3ZNCISC3g09v/50u6VWL6HxyPCaby2SMpodn/PRhfqgO6VGSJ3JD2CtnjAmvXL9mp0l4HeoyPNXowehSepO19YelcWpec6xZ0qCHLHfbJTdIIFHVzVtGUYbdd91wBqjiUQclif5BALv6m6nvN3QJiqSeika0SNcUqL2pKVzzwcYtHLA7GKNFUZ+czKXQZx+gIAXfEP7N9TIzM2EzVDdx537k3cm7LPEQuwmegMCYwjJ5kIzmrE8h8HQwalQAPvyy9F3GIJ6x2Oup5mnkpjO1BcBB0t1YRhgTCKa78VGbnsy5RV1o9VkW2uUWOhrWpOo8VxoyyIGUn7s/I6b0zSWv8oVbOgttiXGvhGtMHz1D5VnaPAoSWUmHWMyHtvPAa0MoPbi3hvPSxqdNnrYg5UPp2XntSYWgGvBZhZHzhcM5CwaWyEAf2jTx2Hgpl31+nfJDlQmz5O3sw9f9t0Wz3yXVsIkK24rz2XwwhNs8i/0esriMr8+weR5FPPTkVjGU+IaidnLGq6Sq8E164+LY9AZUWrQhT6GIdBsIT78e+dHvjFOu/SFkENPbf6pBE3KveQx6A0HCIM8wGltS4t9ILDSV3gkdQh5ph0KYZpEtkdNmcwRbbU7k/THEvj9Qts+4v01SGsNpIMJYqh733awNmRbDyYp0kJ4OrRMugPdzpamzMwUVERFI9hukRMcTkes6Ori9b1Q3iOUyXXxNk/4bkdtkJj6//iQkjtk1iFnHTRVkX/dyx4NATcHckVI9ncBeDMZtU4fEqEBXHF6uHEqI9GXtd3H3iiXy2+jMpCx/Ig+TsknDA4hdOhQqnlPz6TKeTC7xeZNKg7vEyeMnBY6NyH+p3yZV0MXBRwI1bOk19fIB9uvp//KXbPWn6QpTRFPs+OhhhZtu9cXCsIo4GKG3ip9jj1QxEIi1Py09lyRh+ldix4Cqa9cIN/Gp4JmbYRuTTp92S2YP1HeAb5VzxWu+FanAHjkh8xw+kdW9x70/HfHzqCbm+8b7RcXYiDVATkbjaJXyncL52CjhT9wUl8sJ9rqx5EzSiRP/q8LjppaycvYNTb2CTIWESCvP4hSGPD8XihvQWm2yCSGo2Pv2LlFklyaAU+yGk7mUxhxENeW9mhLj0CcCqH09dw3bL6++VJifjRDXMcBc="], "liz": ["1r6YHd+YNPjUTJqIebhoR2inn08+PZ0q8a7elvEie6/aRDX4hjvdWRSZeV6UTs2OXX257lFXYGWLdkCf1OIVDdAw/6GmK6f26FsTB2VTC1wepulN4Ad2zClbandTunVeH2A+E9PmrOdkOwa05c61bewwiTKVqrt8g2A98HEXw1N5dBj8nhksjh8xzWtGqssMA6NpuT8fwoCkp4bMEtLLWzIQGJh6c4NJpOyCZQEK3OoCiDzkqLuLaT/zJu4n6Ktn5T6el9I49LHLs5EGJhzoiSaAq1hGBTtq3ReOt95d1aeTdnZ7C0ArVbvvWTGoz2M=", "6V2IVD9q4GyN6dUwIgd//AfqMSpySLuwiu5dH3sQyWS18PoPdy8zJNqb+KQ2AnCAXNUHoi9zoQ2dYBpCvorbk4ZYeKzRLMActm4hwjenATbEwnvnmOnRvTvrD9RaWztilWP4Gkjh4rZgr9Y3MrXJqr752dd3XYm99eNgqPNew/3oLvrPXokUhEY1hDXofqmq0MFgkPIq18SwKgfNd20BJUXdOYgjOoSnnUgkpoB6KCROVcBRYdy8qrjCppMJN7EkSLp6acgUaaV+POT+qVQdkWQIFXys/qxGZP9IQhClsDJXs12ABRW3/LCpAKSJxgE="]};
+const DATA = {"intro": "Ho ho! Another year has flown,\nand look how tall you boys have grown!\nThis year the trail divides in three:\nfor Jack, for Marv, for Mom, from me.\n\nJack, playing Zelda, experts say,\nmakes real-life heroes. Save the day!\nSo grab your ocarina, kid:\nthree temples hide what Santa hid.\n\nMarv, grab the mic and take the stage.\nYour world tour is the latest rage!\nThree stops, three songs, so sing out loud,\nand take a bow before the crowd.\n\nLiz, follow where the cat has led,\nand don't let Jack race on ahead.\nThree paw prints mark the way for you:\none glowing hot, one high, one blue.\n\nThree letters each is what you'll earn,\nthen meet back here when you return.\nNo one can solve the end alone.\nNow go! And each bring your own phone.\n\n        \u2014 S.C.", "jack": {"first": {"title": "Temple of the Falls", "riddle": "Where the Ohio River tumbles and spills,\nwe raided with trainers and tested our skills.\nBut under our sneakers, so ancient and gray,\na reef from a long-vanished sea lies today.\nThree hundred and ninety million years old,\nwhat creatures are pressed in the stone, now cold?", "hint": "Not Pok\u00e9mon. The OTHER thing people come to the Falls of the Ohio to see in the rocks."}, "locks": [["1MSwzyCcngFno5P6W15kdz8WTrtMnVH/C2e/sPM3p24qbyBU+XnIIDvTasYKOgBFTN08c8KrmosKAMJSM6evIuuIXMTUoNaORI0ThiGTo8pGLqQdP3XGeXnD4AV6krStqooA2OyjV2gihKWJ7Bi+CD/iWvGhM5yZnfu2xlpj/qAzPeBrwLAc7oRClHGESMk4hHnAT4DxH6WlCIOn6Y6qJL4e5n+UE13cziUO4On6BnsFdcZ7jaoXjV0Jv+LS0bxlt1hGW30nuUyPDETHsQH6gBkHbrjD85nsg0cEX3JjVE4UdymxoiRRzeEtOEMSilwg/8Vd42CAqK6qAKq7V1BVw2a0Kzf+2r/FxkCEfu7LJ2BoviqJTbCq/bEAVYpyJnB1/PPv1RTasiB3qLzvFVTG+YrHzSi2lhDNdv0p/3sCWPuCN8ZszeGeRva3e4oGu8uvrMpbZb98KIkM3RINlhnxdfRlW3umfRD5FEAlmvgw5dafOXJ3n/MTuw7Jd+05vjEI1rpM9zvBSbThMH/HkLRfof34guV+u9M9itAA/wUAzwOrLcgqG3kvbeaYgyd0yr4HFl54scsbay4V3TpjJOaN4v0XTsgh51Z0EuJrziVNiuhpl+dx2zmVc0tuX8ImPlp1qGlnHqt121DrrXBRGbLZQb1vPiXSSctv6+8WxMr8FxHVIRChXQCZvkXzKMVxIRuaonP3ERVdUkrLPXJnjQ==", "niMWQgHc12YnMy221D9W6M5M6gav+rTlnTndB7DXpYWPdgkCFe1Hsz/GntiF+d1foZZ9HJWds+tN0DEIvLCpVhBciAh89krX9w+oZkEgafIPsJeWcYYAHH+Z587qU/k49DoPnK4++oSVflxDKhKrvzQ0D4Ue7qWkzadPJFKKKoU/+EaG6QNnKarz8JWSwbJ8DqMkRAg02uw8/GkEFAL4PadXFXdr4BDBw5hLInZ2bm2CV6jqhlqj1EekCOQkY8hLQjHVKYt0JDo33yK1qa7b3ORxM2lpFH/UNhFTvT93Q5saFCP/8jND3SP9hB+Hz+rD7QFJnjjYT4xRPB0PZkEv42UCGOujPmDw6EuL14YULnzqpnUOLfCiyBBIcWGtkAeLin8yXjORYxFIV6W1LCl/0byVmNbVHm+4ajwSLnF61mIMYWkjdgpMTtVUmdWTj1MaQJykYeRQjXSWev1RsBOKiASHZH8PUtJJgb3T6nY4Q2Yvz2YIJY+DRmouwBNw7AoxmqC7q6sQC3Ryd+UcOJhukknQ5er1jZ69JCmcjf26AI+Z0SsIbox0djPK0AaOEG4NOgNb5YvkxBW0G9F4wnVyXbsFCizxUTITjjoKa86HzKVWtW5Betzlxx5MFGokjidFaDHVS/pj4pqodzl9nVCdVikU9gz2fHkQtl6mykQ6w241IrrQz/td7ufrSm0bbdIz6UdiCWkfNUJhHRdOHw=="], ["HY+r29amRJRmXUXZdYq8T7QMUdABpofLrVHIWkDl6Tljgk6XzdB7c7yk1jiee8QWyl2gHdj61gjaKsg+22KqC/vor4wceGR5Qu3Goc1v2KO0TBUU6SlAMJ2gmLISqRRPCSbnhy/6m28gIYLnXD3btV44hJEBwy6BFz5F+ILJfL2RNz+caEAav+64vuxkDfrXcP0R2GISjvwJk2R3iZD4dvSaIGzOTHD/DKzo7YGgjAxXskCg/Jlx9FcgS/PXqnppRpZvuO3WYIlCDm7qDLqWN+c0ll6H0xwCvfxAe+Rgg+waqW7R32/qmBKG1l5nVNmxgHGmUYJ9XQGdGWldGMP8hGirU0DCwxsTTgD61iq4pxdNgX1M+olUmX8dYPkinRXh+3scNZAFACuu02/n3fxmv30XE3csQ555ns+Ey8NZPfFnCjQ/bB5/NVw0Hgdg0ii3YJtINCpIdzLVyogfo5mMc7DLQnsft8zOowR2TwAyEveis0qhRB0bUUxdxhU1mZq40H8Kf5ISn8moyk+AGM5S07wv+K9fcgqnDQUY0bU284IpbLhECOku6uMYJrUDOkjzdxCmAEdHAiVW/jyY8OJeDpVgpY44R2i6tUkmX8RYOBmdvGHLvto1r09R4HyZ8qQbu9rausM/8XBdRN2njDBwfdXjERptA3jT6iODPebPBhVw6k9oNajFFisg4YyK", "9j28yBKXibVjC0VxprIvw5CraPAAz6Z4tFuy5esJH8az7Nu8PxMvSoAs5Sh12tiqcbiZ3LkTW9+XQ5iBIKFUVmO2nC8x2mgg6vg61chVyssLsZJRTNl+8ijD6bO1WwqJam3i5gFaYi4fkEqQZXH3EgRpVcWLjJZBrLxAOODBoB5uHJYr4CuX8qyCFJgK65TzUJfE02QF7bmmP0RCucg6voDx86huxYbV5q05O4nyZmyuOEv2us9sPZDtpFFJPjd97LJ2rbJgX7vOL7r/sTqWLmq4h+Bn2lvguVX7UBSYGqrUSJWwHcWJ3W7wfrpia4auNoKF6JglWyC9YdcAHyAd9Jt1scJY0DQ7n3B/YwdSsckTfxqaLcpNe1xmjsKFfTUJT2AwtXoQIUZFXwYrmby6e8EAlrNQllpcaW4V7s/EBRrOc7gz36jlbxhtRrxCTDwG35myJ0ZoyG5xUuPzukHCZ7eGsTO/w0wp2+h1xYc2y458a6UmyzjkW58XaTM4nXO/gtufiNLz6JBDns4HrRoquvp+Bhy9XYVHUbtGuND8vdhFKUF837FuIZqegWyoIA02LEXmDpQnmiz+epUJyfEucr6wPcng0dntBjoGKYMPzklZMZjHMjnIivxpxpFg/14S1p6BLujDu68sgHs+4rNmhSJpHxDmnzuGOTQQc6HWxQ7SR2olkViTvOdLlCeT"], ["RENt7O2eQaUKKs+WVwkYFxDKHGBfS2QIrKfrfQo/2wVQVimWZRnxbeSGEzWaMlMgkhLrQe62qjQ0FE8N4znyZ+yoG6bTf8wfEOHjegswfTimusojNamjU6UdMUft74j5wnM+0FLtH2leYQzrb+bvoxbk7In1wYQsiY61iSu5tuBEXK4OkdODbK4uRGp825im5OePXbEGYCkFGs6Oxk2tGz0oyNx7IRFeB7Tswyvgp+KLRhZs7uWzZQdKBGsIverPf6PUS/lgCL711+jyfH1vF6otlIDVnHvWOAc48AYQKanqA/gi9sB1HUjKHrtHPpWV92FCqp31Gpz6F2i7QA=="]]}, "marv": {"first": {"title": "Stop 1: Golden, Colorado", "riddle": "We ate at a place called the Golden Mill.\nIt had a big wall where you pour your own fill!\nWhat came out of the wall?", "hint": "Grown-ups drink it. It has foam on top.", "choices": ["\ud83c\udf7a Beer", "\ud83c\udf55 Pizza", "\u2744\ufe0f Snow"]}, "locks": [["EVRGhBjpDxm5ic23Ohvxbb731Nf+OuV7VHHIlIRouKGrNR7vUf3pRCmBMhDS7j0UQa4x5GDa2jit+VCpEZh4cFZSys2MoFPlVcDxhB1zM/xRpNx0wgjM3OTLkuXkEtxJJvPfvQgA0BSBabnN6IUu1t/9XFCVU7FkmzmSRlGHwO7s+AgUCVGW6sf00ZJSA4u0wW+FAqZHJGjsJrK9BySveB5kk1VR/YzzS981jatvNsM0AbovxvszAcjTtFVmFeGPYkjP7dKQgiuIz1AV64p/jTGDSy4k0NUKdChmsYgsuHerHWelzzCOL2h9jSkaCf8bEmhDRLlMlJ6O9wHq0GGjd+f8quXoQEtLLZ+5iFCfS+m9Hr+dM6LvlCrVuQGbUyyNvoLVu2g0i3HU5jauv/OO03bs9vzObyGuNbtv4GoYEZk3/I/kFPjd89BpS1V/Imq+I8QbJ29GriE/FkbPuSzTVX7lkosWqxgYGnn65JKoTFvH9f744v7BeP+7GrNDS57jrtQQtWZIDoEvBL+y7L1+VBv+5goJL7C9ju9A4UednQ0pogwrivKwNvIlhIbuegCs6Fc0TMxQvi1O5AYrVbyClCdXi5v5K4yRzxw0NJrwh/hwKPIBV8BkSLha66FGQZnloOTLUrPkNgNALRsHfdeF55mae94Jwhm1G6ez+gSk/WHKCPiavApIhtReThAu6uE6Q5ueEpFdfSsxGDZpx36ZTn77Gsay98RYyt2/eW5/h+jbjWX6zhHti7jKdLJ/CNOwVLpbW3Pj8CJaoYi1lZLm3PVy18lfX2jSBE2PyFsfeEe2+fqSGFxLqZPuI/btudNybnebQAPDVB2O+M0vkvqLgeeTe1HUKAWiQ8eNolDlfa9QNuZVPAysyKykCr7aaf/2J1vGXh5S7tJ9FFtIoExzDdOtrGvRaHPMVVJhuZYzec8I6lZKgfmBh2/FwShMYyzvub76LonGqHJtNoHj"], ["cZXDHAghRv+e3BgzVpxqEB4xl3pynpMsSBZBKppeqA7w04aiMViy2Uu81q+k4In6uTS+p+wlE3jIF2EuJAlCmj0PW73X1n04i0hikb7EOy0fQklP35u1DzQFrhfsnun0CPPGSba/t+kDPelXcvxYufgt5Mp5TesnlOZPAMMuDHGxznTgm8Xft/64mplEKCIXwZD8lAHVM5X7W7Nj6jqwOKf/Lc4As85eA20QXIRR3zt4rr80PXDJ2P1jfAzFixh+q2kBjCQXplS6NcfOuNr+vhAQmtzEIh87ttncJT9Kj7wsMZNP7JFhdM2yXHgn1zu5/V4ENGl9aLGov+toYPwblIDW/kzPj/NNmmBX4aI0MhixaF+//KnMW9tDJUm1biLmw7GOHBWzU82UtUoWysIQ9FvoFDqcYrb3a2R0WjOjw1CLm3kSlFY1vsvsw1R1CtSn/YZd4OqgvM9L5rss88RdAlkTzeazP62AyA0o1WNINoYPu4c1neM805navLpw5QVHnrp6T1RRp2tYLytqK9YBBJmDCTUqan1POUYTadU+yK2EEjqWXL9JN4jH4CnG/4mOayLEN357JZSxz7eH4YaB8FeCw6dO43reVQrjf9a8c9PWymwpGnQzMVlGivYv5lO2ClpIBebjDDK6K1Z39cXi9/TMF/JLd5n7Ue5AaXcWNLAp31QlHQ7nupVAu1/yPPilde79CgIqeVPY8nl8eVBZ8VOFw4veqfFyeTppdbYvPFZ+C4no+xBOkkkzpFiRmio9HS+G3lFKRShCVRagrP8hacbjIsfUL013W3U5lwder2Du5DOlDE9fYxqYzN9T0hkCaiFHKUjzdRqPkHIjFUKsjkZ4e1M9xwW17Mlsv9Tavn4nLXlj2HcqQ0VPoqHXz5Pu6cvMbMWxOsr7DRLihhRfuAA3uq+ePb0TWCDt0DN5gA2AvtC1"], ["gLw1CgD6fIPO4YM7QhYo6znkO/z5WTalXSnL9loBEsMHd9XFBaKPsx+BPBZpGRWQtL5P36XWdXRBhTp5doMRW1wIVrKrp6ccQwzeUVv3RTbc4RnfXVAa5Oia2ecTZ/EwWId7SPQYInDe9x6v6dVwWlYsAn98rD+ldX129yk8ohvXHSN8uOeaLw3O1NOHh+/K5ncXLwVXE2eRpkW5DJ/FNtDcXqhzt/vVqrwP8OkyvteXkUKXN05hdWZmjGibLJblRLROsA+70qnxSUJ13fajqGNnPCKdzaNpETQoX5hJofFLB8Nfuc8EbcacLOhOPtFM7Rlmgbo8KLrcw92nEjXURNcSWrZNcBq2HfCL9rPDOzLt9TtB1pnl847HlQLHoHTDVnuSSlrC7XBRMSkX9LLV4cQnw14tPqWUr1JyEazhmLi+8MIK/uJywsy3cncOE5sOrgtzf6S3cjnqG5WkDHlNuKL6ZNT/MCt05vnYk9DuBWxHIHkBrmupohqzNo9iWqC8Zfmz+4d9hOI3Z5Rq1a8Uw2226thbnr56GIuOgkA/9sXvFWyS1/CvghbdtDi67CLdDNBWcNviFXgi9DHF2pv/RllRQcD+I/Axkpu0SAehrjQnopQnmns9Ovpgwit9Eif9GxNHTLPFVTvDFg=="]]}, "liz": {"first": {"title": "Paw print 1: The hot one", "riddle": "In Denver, by a roaring flame,\nwe puffed and turned and all took aim.\nIt starts as sand. It glows like sun.\nIt shatters if you drop just one.\nThe cats would love to knock it down.\nWhat did we blow in Denver town?", "hint": "A window is made of it, too."}, "locks": [["b3iKE063zAeRTU7On2VeY2U9ppW4XnzvXIL4YziSIA9l16FMpN6AwM/wQIACj1iErN8HHz4RtSiHwcM68qTmdHQytDsUGayXyV9qOYyV+5zTVVuTSkX9J1Z1ImyBePQdKnPjuDokFqrgv9cSLqjSBu4CECdUgbCSL7M1SwI5+iMGTPpHT2d6dMhbm0LY5w/pJqsNTjf6uLyt6dy2xs/WHIeCtus53m2bryvubbCqEYHosJsJczmMixMqv+AYe0dxxmGCiu/0EsL9wTsb2zggo3znV9keMKuKud1wU7G5dl/PityZVREsB9VvOATi6ZzoLmK1d3NebMojC6fqdPz0qmoi3gQ19D7dr2cY7s3Pge61XHMP8IlZgur9bWHpvktZX0mGvh5JDYfLrXq6REPtggNnaBs1JUytSjlK1SzabNfdd9mRnPp5LV4xLqDIb5lolcjkoEH5twWdIJcVP+e2NOimuKN01uiCoIfQ1u2i2z4pv1zZdkRvJe4W0GnXxUlBnYhZAXKC6Irh8uAzoKLL0IWuEpFB1eg2OZvlILKDxjgBgC7K3tqMgtKSbzIK", "fDIaw1bkHjJ33NSMBn2puu2YXFCjKpNkpiGAprpwXNp4fIne1+O8vpD8j9UB9SJpLaTMsvFW7SJX8gkuD2qPz/jXepchahD/S0qFZGWnfylkX6NF2IjSDAQgwoX1eO4yume2Ql17szqGyQMpqZc8K5SIti6G6cOx95//hGN82lq/9XDRhLUwb30L1vp5CjbfwmfpK06zr5zl0dEwqBwBgNWiYLmBYEkguSiuwGbtqmTV+0kIyiFz/YITu7CAPhANE/YuAcvQdXQWfnZ01CVB7C1jVOUio6DITJ9q18AeGIm32+iAJCHkfVeK0n6jSpbUW2hFQ4JtyP90Kl4ydzBUXLIEFJMlfNw7crNTcJu7MLRAelR92d+1rU4mT4Xmoheaul6HveyB0RUzFfevTzZiJmMkD88aJct25s9DZYLGd8v12v9zGWXhrdfyMCR1ny8XrOCChQZDcnonY66RmYddjs1D+yoKW7OWTN62F+Gu+J4cY7j7DnsZTCtA/cWw1JP9fel+/iTG/2eg+tAXDd7CljzYXqD53ZrBCSE7nVDGBsiVkaLQ6xsSr6MQ1iOV", "H8zGiVmIOkyPDy4EsYM9+HKyxxneXyF2coQQEw4tEDVrogjPXxy8i1nTVBe1PcPzCYX3ff4HH34gVgYzx+rs8gO2+ttnn7zkOnYfd9Q9YW3GMEDqQomhyxuYMmA+4m6mQdG3B6AbmlZOrr1CaqijOtboGiBZOaEED1ioV4w9KcLZQhbIobJka3GLxGoQHNS2exyGaCdXWfDkfeDqoBRo81V55lWGXewnkqEBZnKGX5kCUP9zwBuqTTLUnJFfVMMZrYXwHVQSqdoNRfkbB6RvTimPHYA0AlmPS7uOZgZCMQQ0WAFS6kSivaiyW+0hf5+GwwzHs1p2tcK3Ys6qrLUYoz7YhYTQFf78QzEOvymI7ecz/l2wanM43RN+WAWP/hceoqwgn5AMpypQYeikx+mSojdJQbu1J4TzkDKY/cy79E7Y3BdYpJ9bRMQzOSS6omk6C7gfba0m3GpHl8ogRUUOb1Ne6qbSiuYsUAhVghCk5jBSeuFT1jS8UFHmc785gO5Rhc4/k6fk3Wo5gWigF8scmMP+JYmce0S9GQQ/MOiBY5GIbelFdRcnNDO1NK2X"], ["SFzmmkZBqOkowFRzy8NPnhvltFtP5w9I+Cj9LTGcja9eJHunwBNrOh3cunxUtKSvy20fTyLrQJ+JMWOAKBfzJ7iS0naPRaI4AzCA5uD6/dbollTEjUuu8DR0PTSbRb1Dgu8Eh4sT4ZBerp3fRBur9YZcfisifztieY782ZQ9kWNd+/WsakmFUjvbcCMQ5ajdqhPO41GBEhNosLv4i1ksjs1pUwtDOzXgL7rtfGi9TQ9n3bhHfmSfa8z7eEkRLQc0CLpfeNjgDcCTRgVnf+4EVy5EcEeSC/q/csJWq0eIMDQwYl1vTktK0b7ISZtBTNbvto5q4EgjzQFJpPnMMJ8Nww4Iw5wLc/ZSKBbQ6zq++Oo07EhpdaatQo6+lQ7kFxA1RC2iYzZ+Zo47nhg0NFT4TJTtv99Uis9MfgBCxqy8zL4W0138EAtg6TKFcGd1zCztQ4EKYWkAhs2SP/j6EGwAqK1WvEHBKaMWXGe4o8Jyt10Wrv4JxjWq7p34L/EfO29n0vBTQYwgPTHehV2BHhwncSsJQZz0ktOTxwkr0LIG7ZEWtErkpIqErBUmcmmCtXMYjSgCWIM3Jcw6", "jMRF1xQd1zXn03BzzookoFpPS2Do7HGAW5x4QN+6ja09Lgmm90E2n3rZSSyD8sJdxxkaJI4RPQxQhbgSrTGhsv0utyb0aeMx32K3HV6C1tprAb64HnM/EZxnMpQmperP8TsShg5zZcZbrbX62LLwLj6CDtZiNuDfgqlO7+sCM6gDFaEUPaFWl4k+/QPGtCfnJsCejZ1SB5R0oxwl88WEcrgRSyTcx7G3iYayE7X2LFfaLv1iQJc/uwFWio8YUCCJgn13opb849oWBfkcgn6uRb+7oOwJn4uEHO07tl+AdOOtDjoo8jE/9ZygziKoRMjtRTLx5GpSPf2u1Ezofs1A6buP8QZY7ry4dW9K/KAtC1IrzTVuV/h4xi/MISrljA7qHYVg6Ft7K7X+WwqHQuaWwmW8tRHUGHgnFiqemnl/yQpQZQ5Ticz6h0lVQekPT4YuGrI5sGnomuKVEG3dGEsnFhVBHbLEETPAYRx2xw+LneBH5r1QGy57ja+iGMfCctVkqB7x0n7fOmsjGkGsxROvSyAjuDNxJE3sjgIx6oDzIxs9PVq3dZpV5v2SCwgqCFNbg07eUD3cQ3qu", "2QkA7mLVwtlWP6+HYG309Hne+NBq4LEhixYYWh8UUrbZY/Egcd6d9rTnO9x8RARiHaFBqTFnXuuJDU+Sp+4VZbB5b/IKlSSxvr0WGF776QXEOksLMz3W0TX3wMJVzm7ujjbIrClwNdq/mwtVcRuE13rW7gQkvcJEMAvp9OAy4Htr6FOJXrm1hkuFmWNJLwbW5fvptzHQ2OFj/4NaSJJryh8PGbfTWphMssvcRrfJYZJJeGZyFq4sXhKNLMXQIuaCIjJpK/SUS5vD78BNTKI+hEyKCzM2aJcJI+Be/32ZQlVGUAsu+loFRgVhwsvC/3ysl2jplUPF4nxE6RrMEmw4R25lrOy/3JCxbSX/61fUcTCq0eVl1Wv8wA8MTSZz/E82xCx3AVxb7zWSIEn4dIKzVnyPqBIuuRI9guHjcGPpwHNAQ2znZPQ+ICFHZyRTrRfLQ5S7I/GwDpZtLAdBJGPkFj1ysMBAt0FLvVEBYnzMVpobKOQqLqN87waslyM5SmgVaIxRX8t8U4EPtx3hoy98/EkKYai7yP9ANn2tsOI9nIeE3LTCjV5uobp/lnV/h3sgZdqbzQAslSmA"], ["mbY93ph78eHhjLzFs4HD7sRA+yTOn/xAfkih6vthJilVhzqI9UgyJaE2T2TbOhpfxqzY9P3UpgFUzr6sA87Xnvhxv8WyUcHVRgLHcFtxsBD3hvev9GJUFggpaTw8ZCXW9+sQLYamAJcf/ATrPQ7GNDmGHPan0VOQ/X9nuTdmav/c6q4iQZcoy+tAuIf2GV3O3HsiQzCwT645srt7ahBODDUfe54Z/MYT2BxHseEnOv4Z8iCSXtlT/T/GmUMWVvUlKoqQNjj6NJi8o2SYpUYUbOAdKnKrFxn6qUu26q6apqbWed40BmwLpHsG6wUlskMk2Xwd1ICLxhUkK+Y5m51z9YOZQ65MEJF4s3ojsbicY2TbH6wZy1KqXpw3DeRAvjd69p8WiD6y+Caq+t4qsCCqmAWImolg5Jm7BgNE3Smzak2XrLwrpGhjfe5f2czZfu0Sk9OVaMu0zKeAqfLiVYiRxwRYY4qQ1q/HFJIWva3maIjJ+iwoppTD9pp3C7dD+KzW06bxdPYkKMwH/JIQdoU1EB7994BJtxoK6KmJuBtW3XWpjeGjbTYzC4VI/0S3lvv16D27kCH19TeUXw1y84kETG5AE9+erM+QF8wV/M42fFBnWcLGRgk8fm01Unk8vDUgR1cn/n+t2bBR", "FzNoGKiyEBrx5291gqScoA1hf/3MCX+BfXF1ISM4eqTZYOMNTkYMT6nNVwD7X1YU3VM32KD3lROD0BF8CY7iE/cEvhk/rGX2KG6JXBuHAMcE/IuKop6TZt9EChJui1za8FqsLgIeJnhrXG1zPLWrILAiEI5MM0ZnKKGgvh7bq7D5eHRZC6D4ZImmtZ6hJH97DAu0TfNIq/osQR/GuL/gbK5MiOXgPBqIzCeI2i8XEFOAW6TKGA8oogwBMtlzVTXUuSIgFZyxebdneVY6+bUvzs/r+RPRSTbHtJcOtZ99pHXaQBSKCuy57cx4+uGE/fDsMCAJbnyOAWJdrSh0VbjA0dPqKQWlwNXpAE7bRDhMO3Zb6tKmxBpiv5VpWs0LWU/ArLmYHcQm4INkCHS3G4uET/yQocbBy8n4IhDHhOXxaKWpvu66pKaKzJmMdZa+pGRYw8SJ3DmVwsGrXdPr/1cjLJZQZbiv0ceMjYDMAiojHNaWn3/abnigk9nKThwMvKbPz45087RVrolIwnGf3Wpc/44ohjWYCkrWfZZ3yA3mYFWI+1K9JDlFUdd5RrWCDF3vEgRXWivUrHvWiJA/HKPZParOBzM2v+10Ib6VrfkoZMLSRPwrYdhHByhzK8Owux3SJUQ4fFLCs/Gw"]]}, "letters": ["uMq1rBGswBQySOCLMC6eCeQnbBgsbgcjRSJyRpB5f0pv+ErLWUA4fSpZY5fDB+lU3EZMVXhKsm1qZQFhXKhm1mZ/eEkWGQRZP5pyNW/ktEJXgIcxCx459q9aRU/PvoZQCMvX9BQYj8jeRMsxXhD0mmZ7ei25JoFdejuZANdXwPcGXHbO+Eb++kNcYCsn2a/0+R/TqgemSs6TrPaL3zSOZA1uv6VJ+M1mMBGLbnc5wFWCRUD07r9V6wgiujykJYWcM1qXmcFpadISzUv3LSrkPUI63u6QAVB/oodGgNitFjLDOI2u0g=="], "word": ["fyYaWZDXd1QNuyQhMTxjXqY4eFrsw9JAd8/fP9M4Ss9nIO8KJcXRhXBZDfPsaJ1bWOUpGQlYWtT3nPwkkXGlEu3W+qkztdiupF35Buk4JahDKfJd8Mt+zIMvzxePCS725ukIWbn2eRBH2D7dixTzvB5N9CEvLKef3Fmy0wkOp9JMob4HiStJXm4T9LC88shsLxIEQw/o9ZCN0LGQIuGYBTRUQtHREbJ8lVJVhAw9WwAhhOBFpW70XXgy04ztIu1gmbdeH7p4JwTdlAqUn0VHUxhHWeeS59DCAV2bHSnSxHW1Ng=="], "place": ["jIAiXkyOuKD6c2f7+itSlrUX47ucCHAwL47mr0qnrnK7DsToZnxxSjQLSvZKPUWP6U0PhNSduBUZbOX7Dm87ZpJc9/wAOFC6RB+xce0Sq9oEkcbcDbjaIAAWJBwylSKMRNTWOUBI87GD2rW2KOetYMhSTEQy63YygHZoK6NsKkgCVnRfMYpf5+3c1jtO/eRPmX/E2JaRlRQ4TFP7grgLrT12RN0I8KbiJgxhZHzyKt6ZEmq+0cO1pGKwFDPgHSaoO6bd81EE46q+Xjh/izjGU1bH4pr4DdnpBH+Sde2iv0sHadfcNGk+P1eX4fxmOJsSQpafv1VyrzOPUfPCF5czUX5zA5CuL69d4AMP8H6tD/ZtUt9eYPy+vi/R0Ec1jyGggOgIOMdvUkFNfzHVNMsVfXTgLMdcNKduPG8Y2uhGSCGBbeA8HqmZrxiNTZVFn9NFPnI=", "9o94Wr85Es30VfQYZyMdIT38EQrl5M3999ee0CE9Ol/k+dTR+FVzgy0Zu7JbUSgEig+JswqhcwZ8X1vWqr7iOecz2tKVsEFoGQLBAuH/1FoNFdzQwHbzmmoWFHeWaO9eOZySyKF1LPcpZjO1D130/yUaUtEElQWOnqzUDB2ra89fG5Q9pPxi8545J8hjDGlt1evHhXQbqUpZVLL/m8mukxbLp2B2j7trkRwXWDIymH4Zmn3kTTIeg8P7cYOUpgiKx0SQlqlh6SUNAUuQKX/niybCZ1qV7pboVZOlMgzyRE5OIU64ylMtF6C1yc67oOFKLvHTw3Hnw1xrw4ypwUFu0yM+j3xWKPG/90NIoZbj7z5NCAM1i5tl56WSpfnt6ORIGnu1kE+eUlSVGGDh+uzKrvGzvg7WpqwjiwFKcZMhrmH+4tbIcl2wCgbGnilGp2kj1Do=", "m39P6rCcl4t/CDyzfajMiGmKQ0EnToO9w+ezL//1JAj2/155C0L/3hUrHb6wtRWh64oOLxh7q/zjBH6EMLrbfNuD4RT6RmPL8G7OsgjsyxjsUiI9d8Ecp9XlweD+BfeXgUTa3BgBe7r0VxSKTGdQKJolnQlayMxna1gc1k2LvvSekOHx/CGGNeab9eYy/6JK+vB+x1wdFrIBp/BPRqYdQxVk7bGiHI7kmfOeO8n7b8T+IzOzqVxrcXoFomZhkdWgNtsM7cZlz+Bng2c+IUKXNHmbpgi2+7uQscSzZnNlH/TnOktHid/fyJ6O7lo8tZedry/rL61JwkeLYrcchVtFVE+vv3i10HSkJAN3jHDjmzfpDZ7fG9gUpWXYHNDpAosSjozIYWXU+2ljtTzNE2ucOAzyzBLP1+bZvEQLW9eQHEoceq4GCFr/GJIxF6s050OZHh4=", "B+s79d56Vd1EDn8U0VtimBJhrrL3j3NVjW3PsE9D19xycv9rdVaOk/6bILOmflR7A7bBn0Zz32lX59wTi9lMToC0CCmnOEYIWux0K3Tg3UNHJ+sb1YnayJ7TBG2pKxFbIcwaHH//P6E7cFt0nxbs2ui69f1Z0uFPL6qOA10hIwhRoygw6sojkLbh4T6euEey5v0y9RBoQy44f4/S+kLOnFiH/zkHAi0+ySVO4fx/0q7YTnDGGR76AkGa6qq+yZzceKBkwDkj8bEhG9e7zv8Wo3aoLhYimEtFuArXqwdt66HuaCgkPqIu6jd/jQQsCio4NqaRdj6haiOfSDzD4dE9Xhczsp6zCJhtec4ekhurKR7KDeotZF5DwLqZ2vRG7FJ+ijBD6zK6v4Ee5+Veom0LOW4axq/zaCnFzj+wcks1vCN+l0+fh5cceWkEKfUVOmVPVvA="]};
 const te = new TextEncoder(), td = new TextDecoder();
 const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g,'');
 async function sha(b){return new Uint8Array(await crypto.subtle.digest('SHA-256',b))}
@@ -77,12 +87,17 @@ async function dec(ct, ans){
 async function tryLock(list, ans){ for(const ct of list){const o=await dec(ct,ans); if(o) return o;} return null; }
 
 // ---------- state ----------
-const KEY='quest2026';
-let S = JSON.parse(localStorage.getItem(KEY)||'null') || {jack:[],marv:[],played:0,word:'',liz:''};
+const KEY='quest2026v2', BLANK=()=>({jack:[],marv:[],liz:[],played:0,letters:'',word:'',place:''});
+let S = Object.assign(BLANK(), JSON.parse(localStorage.getItem(KEY)||'{}'));
 const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
 const app=document.getElementById('app');
-const h=(html)=>{app.innerHTML=html;window.scrollTo(0,0)};
+const h=(html)=>{if(window.speechSynthesis)speechSynthesis.cancel();app.innerHTML=html;window.scrollTo(0,0)};
+const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WHO={
+  jack:{h:'🗡️ The Three Temples',sub:'Hero in training: Jack',got:'YOU GOT A PIECE OF THE TRIFORCE!',next:'Take out the ocarina 🎵',no:"Hey! Listen! That's not it.",end:'All temples cleared!'},
+  marv:{h:'🎤 The Tour',sub:'Now headlining: Marv',got:'NEW TATTOO UNLOCKED!',next:'Next stop ➜',no:'Good try! Pick another one.',end:"That's a wrap! Great show!"},
+  liz:{h:'🐾 The Three Paw Prints',sub:'On the trail: Liz',got:'YOU FOUND A PAW PRINT!',next:'Follow the cat ➜',no:'The cat blinks slowly. Not that.',end:'The cat is impressed. (Briefly.)'}};
 
 // ---------- audio ----------
 let AC; const ac=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
@@ -108,57 +123,53 @@ function home(){
   <div class="card poem">${esc(DATA.intro)}</div>
   <button class="btn jack" onclick="trail('jack')">🗡️ Jack: The Three Temples</button>
   <button class="btn marv" onclick="trail('marv')">🎤 Marv: The Tour</button>
-  <button class="btn ghost" onclick="reunion()">🤝 We're back together (enter the word)</button>
+  <button class="btn liz" onclick="trail('liz')">🐾 Liz: The Three Paw Prints</button>
+  <button class="btn ghost" onclick="reunion()">🤝 We all have our letters</button>
   <footer><button onclick="resetAll()">reset this phone</button></footer>`);
 }
+const TRI='<svg class="tri" viewBox="0 0 30 26"><polygon points="15,1 29,25 1,25" fill="#e6c35c"/></svg>';
 function slotsHTML(name, rewards){
-  let out='<div class="slots">';
-  for(let i=0;i<3;i++){const r=rewards[i];
-    if(name==='jack') out+=`<div class="slot ${r?'on':''}">${r?`<svg class="tri" viewBox="0 0 30 26"><polygon points="15,1 29,25 1,25" fill="#e6c35c"/></svg>${esc(r.letter)}<small>${esc(r.item.split(' ').pop())}</small>`:'?'}</div>`;
-    else out+=`<div class="slot ${r?'on':''}">${r?`<span style="font-size:1.4rem">${r.item}</span>${esc(r.letter)}`:'?'}</div>`;
-  }
-  return out+'</div>';
+  return '<div class="slots">'+[0,1,2].map(i=>{const r=rewards[i];
+    return `<div class="slot ${r?'on':''}">${r?(name==='jack'?TRI:`<span style="font-size:1.4rem">${r.item}</span>`)+esc(r.letter):'?'}</div>`}).join('')+'</div>';
 }
-function pattern(name, rewards){
-  const n=DATA.word_len, arr=Array(n).fill('_'); const off=name==='jack'?0:1;
-  rewards.forEach((r,i)=>arr[off+2*i]=r.letter); return arr.join('');
-}
+const musicHTML=m=>m?`<div class="music"><button class="btn ghost play" id="play">▶ Play the song clip</button><audio id="au" preload="auto" src="${esc(m.src)}"></audio><p><a href="${esc(m.link)}" target="_blank" rel="noopener">“${esc(m.name)}” by ${esc(m.by)} on Apple Music</a></p></div>`:'';
+const headHTML=(name,rewards)=>`<h1>${WHO[name].h}</h1><p class="sub">${WHO[name].sub}</p>${slotsHTML(name,rewards)}`;
 async function trail(name){
-  const st=await trailState(name); const isJ=name==='jack';
-  const head=`<h1>${isJ?'🗡️ The Three Temples':'🎤 The Tour'}</h1><p class="sub">${isJ?'Hero of Time: Jack':'Now headlining: Marv'}</p>${slotsHTML(name,st.rewards)}`;
-  // Jack: song owed for the last temple cleared?
-  if(isJ && st.rewards.length>S.played) return ocarina(st.rewards[st.rewards.length-1], head);
+  const st=await trailState(name), W=WHO[name], head=headHTML(name,st.rewards);
+  if(name==='jack' && st.rewards.length>S.played) return ocarina(st.rewards[st.rewards.length-1], head);
   if(!st.cur){
-    return h(head+`<div class="card pop"><h2>${isJ?'All temples cleared!':"That's a wrap!"}</h2><p>${esc(st.done||'')}</p>
-      <p>Your letters fill these spaces. The other trail fills the rest:</p><div class="pattern">${pattern(name,st.rewards)}</div></div>
-      <button class="btn" onclick="reunion()">🤝 We're together, enter the word</button><button class="btn ghost" onclick="home()">← Back</button>`);
+    return h(head+`<div class="card pop"><h2>${W.end}</h2><p>${esc(st.done||'')}</p></div>
+      <button class="btn" onclick="reunion()">🤝 We all have our letters</button><button class="btn ghost" onclick="home()">← Back</button>`);
   }
-  h(head+`<div class="card"><h2>${esc(st.cur.title)}</h2><div class="poem">${esc(st.cur.riddle)}</div>
-    <div id="hint"></div></div>
-    <input type="text" id="ans" placeholder="Your answer" autocomplete="off" autocapitalize="off">
+  const c=st.cur.choices;
+  h(head+`<div class="card"><h2>${esc(st.cur.title)}</h2><div class="poem">${esc(st.cur.riddle)}</div><div id="hint"></div></div>
+    ${c?c.map((x,i)=>`<button class="btn choice" data-i="${i}">${esc(x)}</button>`).join(''):'<input type="text" id="ans" placeholder="Your answer" autocomplete="off" autocapitalize="off">'}
     <div class="msg" id="msg"></div>
-    <button class="btn ${name}" id="go">Submit</button>
+    ${c?'':`<button class="btn ${name}" id="go">Submit</button>`}
+    ${c&&window.speechSynthesis?'<button class="btn ghost" id="say">🔊 Read it to me</button>':''}
     <button class="btn ghost" id="hb">Need a hint?</button>
     <button class="btn ghost" onclick="home()">← Back</button>`);
-  const go=async()=>{
-    const v=document.getElementById('ans').value; if(!norm(v))return;
+  const go=async(v,b)=>{
+    if(!norm(v))return;
     const o=await tryLock(DATA[name].locks[st.rewards.length], v);
-    const m=document.getElementById('msg');
-    if(!o){buzz();m.className='msg bad';m.textContent=isJ?'Hey! Listen! That\'s not it.':'Wrong note! Try again.';return}
-    S[name].push(v); save(); fanfare(); rewardScreen(name,o.reward,head);
+    if(!o){buzz();$('msg').className='msg bad';$('msg').textContent=W.no;if(b)b.classList.add('no');return}
+    S[name].push(v); save(); fanfare(); rewardScreen(name,o.reward);
   };
-  document.getElementById('go').onclick=go;
-  document.getElementById('ans').onkeydown=e=>{if(e.key==='Enter')go()};
-  document.getElementById('hb').onclick=()=>{document.getElementById('hint').innerHTML=`<p class="hint">💡 ${esc(st.cur.hint)}</p>`};
+  if(c) document.querySelectorAll('.choice').forEach(b=>b.onclick=()=>go(c[b.dataset.i],b));
+  else{$('go').onclick=()=>go($('ans').value);$('ans').onkeydown=e=>{if(e.key==='Enter')go($('ans').value)}}
+  if($('say')) $('say').onclick=()=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(st.cur.riddle.replace(/\n/g,' ')+' '+c.map(x=>x.replace(/[^\w\s'-]/g,'')).join(', or ')+'?');u.rate=.9;speechSynthesis.speak(u)};
+  $('hb').onclick=()=>{$('hint').innerHTML=`<p class="hint">💡 ${esc(st.cur.hint)}</p>`};
 }
-function rewardScreen(name,r,head){
-  const isJ=name==='jack';
-  h(`<h1>${isJ?'🗡️ The Three Temples':'🎤 The Tour'}</h1>
-    <div class="card pop reveal"><b>${isJ?'YOU GOT A PIECE OF THE TRIFORCE!':'NEW TATTOO UNLOCKED!'}</b>
-    <div style="font-size:3rem">${isJ?'🔺':r.item}</div>${isJ?esc(r.item):'(temporary. Relax.)'}
+function rewardScreen(name,r){
+  const W=WHO[name], isJ=name==='jack';
+  h(`<h1>${W.h}</h1>
+    <div class="card pop reveal"><b>${W.got}</b>
+    <div style="font-size:3rem">${isJ?'<svg width="64" viewBox="0 0 30 26"><polygon points="15,1 29,25 1,25" fill="#e6c35c"/></svg>':r.item}</div>${esc(r.note)}
     <p>Your letter: <span style="font:800 2rem system-ui;color:var(--gold)">${esc(r.letter)}</span></p>
-    ${isJ?'<p>Now the path is sealed by music. Play the song to continue.</p>':''}</div>
-    <button class="btn ${name}" onclick="trail('${name}')">${isJ?'Take out the ocarina 🎵':'Next stop ➜'}</button>`);
+    ${isJ?'<p>The way forward is sealed by music.</p>':''}</div>${musicHTML(r.music)}
+    <button class="btn ${name}" onclick="trail('${name}')">${W.next}</button>`);
+  const au=$('au'); if(au){const b=$('play'); b.onclick=()=>au.paused?au.play().catch(()=>{b.textContent='The clip would not load. Try the link below.'}):au.pause();
+    au.onplay=()=>b.textContent='⏸ Pause'; au.onpause=au.onended=()=>b.textContent='▶ Play the song clip';}
 }
 function ocarina(r, head){
   const seq=r.song.notes.split(' '); let k=0;
@@ -176,45 +187,63 @@ function ocarina(r, head){
     const n=b.dataset.n; tone(NOTE[n],0,.45,'sine',.3);
     if(n===seq[k]){spans[k].classList.add('done');k++;m.textContent='';
       if(k===seq.length){m.className='msg good';m.textContent='✨ The seal is broken! ✨';
-        setTimeout(()=>{[0,1,2,3,4,5].forEach(i=>tone([587,659,740,880,988,1175][i],i*.09,.3,'sine',.15));S.played++;save();setTimeout(()=>trail('jack'),1200)},400)}}
+        setTimeout(()=>{let at=0;[...seq,...seq].forEach((n,i)=>{const d=r.song.beat[i%seq.length]*.3;tone(NOTE[n],at,d*1.5,'sine',.3);at+=d});S.played++;save();setTimeout(()=>trail('jack'),at*1000+500)},400)}}
     else{k=0;spans.forEach(s=>s.classList.remove('done'));m.className='msg bad';m.textContent='Wrong note, start the song over.'}
   });
 }
+const msg=(text,ok)=>{$('msg').className='msg '+(ok?'good':'bad');$('msg').textContent=text;if(!ok)buzz()};
+const trioKey=a=>a.map(s=>norm(s).split('').sort().join('')).join('|');
 async function reunion(){
-  if(S.word){const o=await tryLock(DATA.reunion,S.word); if(o) return finale(o);}
-  h(`<h1>🤝 Reunited</h1><p class="sub">Jack has letters 1, 3, 5. Marv has 2, 4, 6.</p>
-    <div class="card"><p>Put your letters together into one word. It names where you go next, all three of you.</p></div>
-    <input type="text" id="ans" placeholder="The word" autocomplete="off" autocapitalize="characters">
-    <div class="msg" id="msg"></div><button class="btn" id="go">Unlock</button>
+  let o;
+  if(S.letters && (o=await tryLock(DATA.letters,S.letters))){
+    let w; if(S.word && (w=await tryLock(DATA.word,S.word))){
+      let p; if(S.place && (p=await tryLock(DATA.place,S.place))) return finale(p);
+      return placeScreen(w);
+    }
+    return wordScreen(o);
+  }
+  h(`<h1>🤝 Back together</h1><p class="sub">You need all three of you for this.</p>
+    <div class="card"><p>Type in everybody's three letters. Any order is fine.</p><div class="trio">
+    <label>🗡️ Jack<input type="text" id="l0" maxlength="3" autocomplete="off"></label>
+    <label>🎤 Marv<input type="text" id="l1" maxlength="3" autocomplete="off"></label>
+    <label>🐾 Liz<input type="text" id="l2" maxlength="3" autocomplete="off"></label></div></div>
+    <div class="msg" id="msg"></div><button class="btn" id="go">Put them together</button>
     <button class="btn ghost" onclick="home()">← Back</button>`);
-  const go=async()=>{const v=document.getElementById('ans').value;const o=await tryLock(DATA.reunion,v);
-    if(!o){buzz();const m=document.getElementById('msg');m.className='msg bad';m.textContent='Not quite. Check your letters, and check with your brother.';return}
-    S.word=v;save();fanfare();finale(o)};
-  document.getElementById('go').onclick=go;document.getElementById('ans').onkeydown=e=>{if(e.key==='Enter')go()};
+  $('go').onclick=async()=>{const k=trioKey([0,1,2].map(i=>$('l'+i).value));const o=await tryLock(DATA.letters,k);
+    if(!o) return msg('Not quite. Check all nine letters.');
+    S.letters=k;save();fanfare();wordScreen(o)};
+}
+function wordScreen(o){
+  let pick=[];
+  h(`<h1>🤝 Nine letters, one word</h1><div class="card"><p>${esc(o.text)}</p><div class="word" id="w"></div></div>
+    <div class="tiles" id="t">${o.tiles.map((c,i)=>`<button data-i="${i}">${esc(c)}</button>`).join('')}</div>
+    <div class="msg" id="msg"></div><button class="btn ghost" id="undo">⌫ Take one back</button>
+    <button class="btn ghost" id="hb">Need a hint?</button><button class="btn ghost" onclick="home()">← Back</button>`);
+  const draw=()=>{$('w').innerHTML=o.tiles.map((_,i)=>`<span class="${pick[i]!=null?'on':''}">${pick[i]!=null?esc(o.tiles[pick[i]]):''}</span>`).join('');
+    document.querySelectorAll('#t button').forEach(b=>b.disabled=pick.includes(+b.dataset.i))};
+  document.querySelectorAll('#t button').forEach(b=>b.onclick=async()=>{if(pick.includes(+b.dataset.i))return;pick.push(+b.dataset.i);tone(330+40*pick.length,0,.2);draw();
+    if(pick.length<o.tiles.length)return;
+    const v=pick.map(i=>o.tiles[i]).join(''), r=await tryLock(DATA.word,v);
+    if(!r){msg('Not that word. Take some back and try again.');return}
+    S.word=v;save();fanfare();placeScreen(r)});
+  $('undo').onclick=()=>{pick.pop();$('msg').textContent='';draw()};
+  $('hb').onclick=()=>msg(o.hint,true); draw();
+}
+function placeScreen(o){
+  h(`<h1>✨ ${esc(o.title)} ✨</h1><div class="card poem pop">${esc(o.riddle)}</div>
+    <input type="text" id="ans" placeholder="Where?" autocomplete="off" autocapitalize="off"><div class="msg" id="msg"></div>
+    <button class="btn" id="go">That's the place!</button><button class="btn ghost" id="hb">Need a hint?</button>`);
+  const go=async()=>{const v=$('ans').value;if(!norm(v))return;const r=await tryLock(DATA.place,v);
+    if(!r)return msg('Nope! Think bigger.'); S.place=v;save();fanfare();finale(r)};
+  $('go').onclick=go;$('ans').onkeydown=e=>{if(e.key==='Enter')go()};$('hb').onclick=()=>msg(o.hint,true);
 }
 function finale(o){
   h(`<h1>🎁 ${esc(o.title)}</h1><div class="card poem pop">${esc(o.text)}</div>
-    <button class="btn jack" id="bj">🗡️ Jack</button><div id="rj"></div>
-    <button class="btn marv" id="bm">🎤 Marv</button><div id="rm"></div>
-    <button class="btn liz" id="bl">💡 ...and Mom?</button><div id="rl"></div>`);
-  const first=s=>s.split('\n')[0], rest=s=>s.split('\n').slice(1).join('\n');
-  document.getElementById('bj').onclick=()=>{fanfare();document.getElementById('rj').innerHTML=`<div class="card reveal chest pop"><b>${esc(first(o.jack))}</b>${esc(rest(o.jack))}</div>`};
-  document.getElementById('bm').onclick=()=>{fanfare();document.getElementById('rm').innerHTML=`<div class="card reveal pass pop"><b>${esc(first(o.marv))}</b>${esc(rest(o.marv))}</div>`};
-  document.getElementById('bl').onclick=()=>liz(o);
+    <div class="card signs"><div><b><svg width="44" viewBox="0 0 30 26"><polygon points="15,1 29,25 1,25" fill="#e6c35c"/></svg></b>Jack</div><div><b>🎤</b>Marv</div><div><b>🐾</b>Liz</div></div>
+    <div id="after"><button class="btn" id="done">We opened them!</button></div>`);
+  $('done').onclick=()=>{fanfare();$('after').innerHTML=`<div class="card poem pop">${esc(o.after)}</div>`};
 }
-async function liz(o){
-  const box=document.getElementById('rl');
-  if(S.liz){const r=await tryLock(DATA.liz,S.liz); if(r){box.innerHTML=lizReveal(r);return}}
-  box.innerHTML=`<div class="card pop"><div class="poem">${esc(o.liz_riddle)}</div><p class="hint" id="lh"></p>
-    <input type="text" id="la" placeholder="Where?" autocomplete="off"><div class="msg" id="lm"></div>
-    <button class="btn liz" id="lg">Go</button><button class="btn ghost" id="lhb">Hint</button></div>`;
-  document.getElementById('lhb').onclick=()=>document.getElementById('lh').textContent='💡 '+o.liz_hint;
-  document.getElementById('lg').onclick=async()=>{const v=document.getElementById('la').value;const r=await tryLock(DATA.liz,v);
-    if(!r){buzz();const m=document.getElementById('lm');m.className='msg bad';m.textContent='Lower...';return}
-    S.liz=v;save();fanfare();box.innerHTML=lizReveal(r)};
-}
-function lizReveal(r){const l=r.text.split('\n');return `<div class="card reveal lights pop"><b>${esc(l[0])}</b>${esc(l.slice(1).join('\n'))}</div>`}
-function resetAll(){if(confirm('Erase all progress on this phone?')){localStorage.removeItem(KEY);S={jack:[],marv:[],played:0,word:'',liz:''};home()}}
+function resetAll(){if(confirm('Erase all progress on this phone?')){localStorage.removeItem(KEY);S=BLANK();home()}}
 
 // snow
 (()=>{const s=document.getElementById('snow');for(let i=0;i<30;i++){const e=document.createElement('i');e.textContent='❄';e.style.left=Math.random()*100+'%';e.style.fontSize=(8+Math.random()*12)+'px';e.style.animationDuration=(8+Math.random()*12)+'s';e.style.animationDelay=(-Math.random()*20)+'s';s.appendChild(e)}})();
