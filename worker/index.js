@@ -12,6 +12,7 @@
 // RESULTS_FROM (a sender on the onboarded domain) lives in wrangler.jsonc.
 
 import { bot } from './bot.js';
+import { quest } from './quest.js';
 export { BotState } from './bot.js';
 
 const MAX_BYTES = 2_000_000;              // full threshold runs are ~0.3–0.6 MB
@@ -88,6 +89,7 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === '/api/submit') return submit(request, env);
     if (url.pathname.startsWith('/api/bot/')) return bot(request, env, url.pathname.slice('/api/bot/'.length));
+    if (url.pathname === '/api/quest/song') return quest(request, env);
     if (url.pathname.startsWith('/api/')) return json(404, { ok: false, error: 'not found' });
     return env.ASSETS.fetch(request);
   },
